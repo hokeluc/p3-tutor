@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: what makes an agent is the loop, where the model picks an action, it gets run, and the result comes back. A longer prompt or a bigger model changes what one call can do, but it doesn't create that cycle."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model only outputs a request, here the tool name check_calendar plus its arguments (the values it passes in: the machine and the date). Your program reads that request and runs the function. Keep this answer in mind when you read the feedback on q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Leaving it running isn't a safeguard: after 40 steps of the same edit and the same failing test, there is no sign it is getting closer, and every extra step costs model budget. The answer is b, a step limit in the program that stops the loop and reports what happened. Think of a washing machine that keeps retrying a blocked drain: it needs a cutoff that stops it and tells you. Every agent you design needs a stopping rule besides the model saying it's done."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is right: three calls that each request a tool, then a fourth that writes the answer. The wrong part is your reason that the model runs a tool itself: in each of the first three calls it only writes a request, as you chose in q2. Your program runs check_calendar, search_manuals or check_training_record, then calls the model again with the result."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, with both halves: the result goes back in as input, and the reason is so the model can decide what to do next. Your group chat picture works if you remember that your program is the one posting the tool's result into the chat and asking the model for its next turn."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name does help, but it is only part of what the model gets. The program gives it each tool's name, a description of what it does, and its parameters (the inputs it takes), and the model picks by reading these. A name like check_calendar doesn't say whether it covers machine bookings or staff shifts, so write a description such as: \"Returns the booking slots for one makerspace machine on a given date.\""
+    }
+  ],
+  "summary": "You have the shape of the loop: what makes an agent, that the model asks for a tool with a request, that the result goes back in as input, and that this run takes four model calls. The main thing to fix is who does what: the model only requests, while your program runs the tools (q4) and must also be able to stop the loop (q3). Also remember that the model chooses tools from their names, descriptions and parameters, not names alone (q6). Next step: sketch the loop for \"Book the laser cutter for Friday at 3 pm\", label every step \"model\" or \"program\", and write down the rule that stops it if booking keeps failing."
+}

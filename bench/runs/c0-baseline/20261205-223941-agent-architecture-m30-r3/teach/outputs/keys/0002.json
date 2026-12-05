@@ -1,0 +1,33 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model keeps nothing between sessions; it can only use its training and what is in today's input, and Tuesday's remark is in neither. Choosing a, c or d treats memory across sessions as something that happens without the program saving and loading it.",
+      "distractors": {"a": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 5550,
+      "tolerance": 0,
+      "rationale": "Call 1: 1,200 + 100 = 1,300. Call 2: 1,300 + 50 + 300 = 1,650. Call 3: 1,650 + 50 + 900 = 2,600. Total 5,550. An answer of 2,600 gives only the last call's input and misses that history is resent and billed each time."
+    },
+    {
+      "id": "q3",
+      "answer": "compaction",
+      "accepted": ["compacting", "context compaction", "compaction."],
+      "rationale": "Compaction summarizes a conversation near the limit and restarts a new window with the summary. 'Summarization' describes only part of it; the term asked for is compaction."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The chunk lost its context when it was cut out of the manual; keeping the machine name and section with it restores that. Smaller chunks lose even more, guessing from training is unreliable, and saved chats do not label manual passages."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "A saved note is a copy from an earlier time, and availability changes, so the calendar, the official record, must be checked now."
+    }
+  ]
+}

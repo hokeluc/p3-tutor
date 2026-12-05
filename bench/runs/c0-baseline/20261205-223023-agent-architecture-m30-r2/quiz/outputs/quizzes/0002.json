@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for the makerspace assistant. Which one is an agent?",
+      "options": [
+        {"id": "a", "text": "Code always searches the manuals, then the model answers"},
+        {"id": "b", "text": "The model writes a draft, then code checks it"},
+        {"id": "c", "text": "The model picks each next tool until it's finished"},
+        {"id": "d", "text": "Code calls the model five times in set order"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In one design, the model first labels each student message as either \"manual question\" or \"booking\". The program's code then runs a fixed series of steps written for that label. Which description of this design is correct?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model chooses which path runs"},
+        {"id": "b", "text": "An agent, because it handles several different request types"},
+        {"id": "c", "text": "A workflow, because the model makes no real decision"},
+        {"id": "d", "text": "A workflow, because code defines every path and step"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A program asks the model to write a booking reminder. The program's code then checks that the reminder includes the date and machine name. If either is missing, the code asks the model to rewrite it, up to three tries in total. Is this loop a workflow or an agent? Answer in one word."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Two designs handle booking requests equally well. The fixed workflow uses 2 model calls per request. The agent uses 5 model calls per request on average. Assume every model call costs 0.4 cents. Over 1,000 requests, how many dollars does the workflow save compared with the agent?",
+      "unit": "dollars"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team will build most features as fixed workflows. For which task is there the strongest reason to use an agent instead?",
+      "options": [
+        {"id": "a", "text": "Booking a slot, using the same three checks every time"},
+        {"id": "b", "text": "Troubleshooting a failed print, where each finding decides what's next"},
+        {"id": "c", "text": "Sending booking reminders, built from tomorrow's calendar entries every evening"},
+        {"id": "d", "text": "Reporting opening hours, copied from one known page every time"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your assistant is an agent with two tools, check_training and book_machine. Its instructions say to check a student's training before booking, but in testing it sometimes skips the check. In one sentence, how would you change the design so that an untrained student can never be booked?"
+    }
+  ]
+}

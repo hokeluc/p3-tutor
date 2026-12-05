@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Tuesday a student tells your makerspace assistant to always give measurements in millimetres. In a new session on Friday, it answers in inches. What is the most likely explanation?",
+      "options": [
+        {"id": "a", "text": "The model's own memory of Tuesday faded by Friday"},
+        {"id": "b", "text": "The program did not save and reload that preference"},
+        {"id": "c", "text": "The context window was too small for both days"},
+        {"id": "d", "text": "The student needed to repeat it several more times"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your program resends everything on each model call. The system prompt and tool definitions total 3,000 tokens and the question is 200 tokens. Call 1 writes a 100-token tool request, and the tool returns 800 tokens. Call 2 writes another 100-token tool request, and that tool returns 2,000 tokens. Call 3 writes the final answer. How many input tokens are read in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In a long project chat, a student rules out PVC. Later your program replaces the older messages with a summary, and the assistant then suggests PVC. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The model reran an old tool by itself without being asked"},
+        {"id": "b", "text": "The model's trained weights were overwritten by the new summary"},
+        {"id": "c", "text": "The summary dropped the fact that PVC had been ruled out"},
+        {"id": "d", "text": "The context window shrank a little after the summary was made"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your manual search compares only the meaning of texts (embeddings). Students who type an exact part number, such as 'KX-4471', often get the wrong pages. What kind of search would you add to fix this?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant's manuals are far too long to include in every request. In one or two sentences, describe how it can still answer a question using the right part of a manual."
+    }
+  ]
+}

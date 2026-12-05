@@ -1,0 +1,43 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Only in b is the sequence of steps written in the code; the model fills in two of the steps but never chooses what comes next. In a, c and d the model picks the next action: steps listed in a prompt are guidance the model may not follow (M8), and code that runs the requested tools or caps the number of steps still leaves the choice of step to the model (M9).",
+      "distractors": {"a": "M8", "c": "M9", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "This is routing, a workflow pattern: the model makes one classification at a fixed point, and the code decides what paths exist and what happens on each. A model choice or the use of several tools does not by itself make an agent (M7). Option c is false because the model's label does affect which sequence runs.",
+      "distractors": {"a": "M7", "b": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The Friday summary has the same known steps every time, so code can fix them, which is predictable and spends model calls only where needed. In the other three jobs the next step depends on what was just found, so the steps cannot be written down in advance, which is where an agent earns its extra cost."
+    },
+    {
+      "id": "q4",
+      "answer": "Code guarantees that the check runs and passes before every booking, while an agent's model decides each step and could skip or misorder it despite the prompt.",
+      "accepted": [
+        "The code enforces the check every time, but a prompt instruction is only guidance that the model might not follow.",
+        "In a fixed sequence the model cannot skip the training check; in an agent it can."
+      ],
+      "rationale": "Full credit needs the idea that code enforces the check every time, whereas a prompted agent only probably does it because the model controls the next step. Saying only that a workflow is cheaper, faster or simpler is partial at best and misses the guarantee. Claiming that a clear enough prompt guarantees the order shows M8, so an answer that rests on that claim is wrong."
+    },
+    {
+      "id": "q5",
+      "answer": 400,
+      "tolerance": 0,
+      "rationale": "The agent makes 3 + 1 = 4 calls per request and the workflow makes 2, so the difference is 2 per request, or 400 over 200 requests. An answer of 200 usually means the final-answer call was left out; 800 is the agent's total rather than the difference."
+    },
+    {
+      "id": "q6",
+      "answer": "the model",
+      "accepted": ["model", "the llm", "llm", "the language model"],
+      "rationale": "Inside the loop the model chooses the searches, their order and when to stop, so it owns the control flow there, even though the code fixed the first step and carries out each search. Answering the code, on the grounds that the code starts the loop or runs the searches, shows M9."
+    }
+  ]
+}

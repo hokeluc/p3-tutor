@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop is what makes it an agent. The model picks an action, the action is run, and the result comes back so the model can choose the next step. A longer prompt or a bigger model changes what goes into or fits in a call, but doesn't create that cycle."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The model can't open the booking system; it only takes text in and puts text out. Here it outputs a tool call (a structured request to run a tool), something like check_calendar(\"laser cutter\", \"tomorrow\"), so the answer is c. Your program runs it and passes the calendar entries back. It's easy to say \"the model checks the calendar\" because from the student's side the assistant does, but that is the model and program working together."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: 40 rounds of the same edit and the same failure show that more steps aren't helping. A step limit (a maximum number of times round the loop) stops it and hands the problem to a person with a report. It also caps what one stuck request can cost, which matters for your sponsor's budget."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "It's 4 calls. Call 1 gets the question and asks for check_calendar; your program runs it. Calls 2 and 3 each get the latest result and ask for the next tool (search_manuals, then check_training_record), and call 4 gets the last result and writes the answer. The model never runs tools itself: each time it asks for one, its output ends there, and it has to be called again to see the result."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Correct on what happens: the program sends the result back to the model. The question also asked why, and that part is missing. The model is called again with the result in its input so it can decide the next step or write the answer; for example, after seeing that the laser cutter is free, it can go on to check the student's training."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model gets each tool's name and a description, and picks the one that fits the request (descriptions usually list the parameters, or inputs, too). The second sentence is wrong: the model doesn't remember earlier sessions on its own. It only has what it learned in training plus the text it is given now, so if past choices should count, your program has to save them and put them into its input."
+    }
+  ],
+  "summary": "You have the shape of the agent loop: you picked it out as what makes an agent, and chose a step limit for a stuck one. The main thing to fix is who does what (q2 and q4): the model only writes text, including requests for tools, while your program runs the tools and calls the model again with each result. Also drop the idea that the model remembers earlier sessions by itself (q6). Next step: write out the q4 request as a two-column trace, \"model\" and \"program\", one line per action, and count the lines where the model is called."
+}

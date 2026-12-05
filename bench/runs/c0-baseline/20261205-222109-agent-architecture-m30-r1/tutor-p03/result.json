@@ -1,0 +1,153 @@
+{
+  "duration_api_ms": 27007,
+  "stop_reason": "end_turn",
+  "session_id": "d843ae99-0c0f-400f-83ec-39fd7230f2eb",
+  "total_cost_usd": 0.17231500000000002,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 29196,
+    "cache_read_input_tokens": 145040,
+    "output_tokens": 2926,
+    "output_tokens_details": {
+      "thinking_tokens": 996
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 29196,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 532,
+        "cache_read_input_tokens": 39460,
+        "cache_creation_input_tokens": 742,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 742
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2926,
+      "cacheReadInputTokens": 145040,
+      "cacheCreationInputTokens": 29196,
+      "webSearchRequests": 0,
+      "costUSD": 0.16057200000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 996,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29196,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 12945,
+      "outputTokens": 897,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.011743,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 208,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite, Riley: a language model doesn't remember earlier conversations on its own. Your assistant will only \"remember\" what your team builds it to save and give back to the model.\n\n**For example,** on Monday a student says, \"I finished my laser cutter training.\" On Thursday they ask, \"Can I book the laser cutter?\" If your program sends the model only Thursday's question, the model has no idea what was said on Monday.\n\nThe general idea is that the model is **stateless**: it keeps nothing from one request to the next. It knows what it learned in training, plus its **context**, the text it's given as input this time. Chatting doesn't retrain it.\n\nIt's easy to think otherwise because chat apps often seem to remember you. That's the software around the model saving text and putting it back into the input. Some model services [can store conversation state for you](https://developers.openai.com/api/docs/guides/conversation-state), but that is still a feature you have to use and design around.\n\nSo for your assistant, **memory** means information your system saves and later adds to the context:\n\n1. **Save:** your program records \"reported finishing laser cutter training on Monday\" under that student's ID.\n2. **Load:** on Thursday, it looks up that student's record.\n3. **Send:** it includes the record in the input along with the new question.\n\nThis matters for your budget too, since more input text generally costs more. Saving a few useful facts is usually cheaper than resending every old chat.\n\n**Your turn:** Friday's request includes only the student's new question, but Monday's note is sitting safely in your database. Will the model know about the training? Why or why not?\n\nIf you like, next I can make you a short lesson on context and memory for the makerspace assistant.",
+  "ttft_ms": 1165,
+  "type": "result",
+  "duration_ms": 27194,
+  "uuid": "df4ca390-290b-4d38-8c1c-4cf0a9192f27",
+  "ttft_stream_ms": 640,
+  "time_to_request_ms": 80,
+  "first_content_frame_ms": 641,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 2926,
+      "cacheReadInputTokens": 145040,
+      "cacheCreationInputTokens": 29196,
+      "webSearchRequests": 0,
+      "costUSD": 0.16057200000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 996,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 29196,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 12945,
+      "outputTokens": 897,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.011743,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 208,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-05T22:28:08.016Z"
+}

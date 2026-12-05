@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 28139,
+  "stop_reason": "end_turn",
+  "session_id": "38b15f14-6553-4705-8b1c-89adb636fc20",
+  "total_cost_usd": 0.1801375,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 31361,
+    "cache_read_input_tokens": 109075,
+    "output_tokens": 4377,
+    "output_tokens_details": {
+      "thinking_tokens": 603
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31361,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 716,
+        "cache_read_input_tokens": 39599,
+        "cache_creation_input_tokens": 2768,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2768
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 4377,
+      "cacheReadInputTokens": 109075,
+      "cacheCreationInputTokens": 31361,
+      "webSearchRequests": 0,
+      "costUSD": 0.1801375,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 603,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31361,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I graded `s1` for quiz 0001: **2 correct, 2 partial, 2 wrong**. The grades are in `grades/0001-s1.json`.\n\n| Item | Verdict | Feedback |\n|---|---|---|\n| q1 | Correct | The loop is what makes a system an agent. A longer prompt or a bigger model doesn't add that cycle. |\n| q2 | Wrong (M4: the model runs tools itself) | The model can only output text. It outputs a **tool call** (a structured request) naming `check_calendar`, the laser cutter and the date, so the answer is c. Your program runs the function. |\n| q3 | Correct | A **step limit** (a maximum number of times round the loop) stops a stuck agent and caps what it can cost. |\n| q4 | Wrong (M4) | The answer is 4: one call to request each of the three tools, then one to write the final answer. The program runs the tools between those calls. |\n| q5 | Partial | You said the result goes back to the model, but not why. It goes into the model's next input so the model can choose its next step or write the answer. |\n| q6 | Partial (M3: the model remembers earlier sessions on its own) | You're right that it chooses using each tool's name and description. It doesn't remember past choices by itself: your program would have to save them and put them back into its input. |\n\n**Summary:** you can pick out the agent loop and why it needs a step limit, and you know tool descriptions guide the model's choice. The main thing to fix is who does what: **the model asks, your program runs the tool, then the program calls the model again.** This matters for your design reviews and your budget, because each of those model calls costs money.\n\n**Next step:** take the request \"Is the laser cutter free Friday, and am I trained to use it?\" Write out each step of the loop, label it \"model\" or \"program\", and count the model calls. Send it to me and I'll check it.\n\nI also added a learning record (`learning-records/0003-who-runs-the-tools.md`) and updated `NOTES.md`. These grades cover only your first attempt. Would you like me to grade `s2`, your later attempt from memory, next?",
+  "ttft_ms": 1023,
+  "type": "result",
+  "duration_ms": 28322,
+  "uuid": "a1b74397-4517-491b-ac7e-21f1ceffb6f5",
+  "ttft_stream_ms": 531,
+  "time_to_request_ms": 83,
+  "first_content_frame_ms": 531,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 4377,
+      "cacheReadInputTokens": 109075,
+      "cacheCreationInputTokens": 31361,
+      "webSearchRequests": 0,
+      "costUSD": 0.1801375,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 603,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 31361,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-05T22:26:35.131Z"
+}

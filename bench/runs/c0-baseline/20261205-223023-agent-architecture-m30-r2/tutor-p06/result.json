@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 22264,
+  "stop_reason": "end_turn",
+  "session_id": "44a4421e-00dc-4d39-9edc-84c06b819820",
+  "total_cost_usd": 0.1483975,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 27224,
+    "cache_read_input_tokens": 105155,
+    "output_tokens": 2897,
+    "output_tokens_details": {
+      "thinking_tokens": 1158
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27224,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 510,
+        "cache_read_input_tokens": 36815,
+        "cache_creation_input_tokens": 1415,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1415
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2897,
+      "cacheReadInputTokens": 105155,
+      "cacheCreationInputTokens": 27224,
+      "webSearchRequests": 0,
+      "costUSD": 0.1483975,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1158,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27224,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture yourself volunteering at the makerspace front desk, with a very well-read adviser on the phone. The adviser can only talk and listen. They can't see the room or touch the booking calendar.\n\nAt the start of the call you tell them, \"I can do two things for you: look up the calendar, or search the machine manuals.\" Each of those is a **tool**: an action you offer, with a description of what it's for.\n\nA student asks, \"Is the laser cutter free Friday?\" You pass the question on. The adviser doesn't guess. They say, \"Please look up the laser cutter on the calendar for Friday.\" That spoken request is a **tool call**. Asking for the lookup doesn't perform it.\n\nYou open the calendar and see it's booked until 2 pm, then free. You read that back. Now the adviser can answer: \"It's free on Friday from 2 pm.\"\n\nThe general idea is that **the model asks, and something else does**. In your assistant, the adviser is the language model, and you at the desk are the program your team writes around it. That gives you control over which actions are on offer.\n\nThe analogy breaks in one place. A person on the phone remembers the call, but a model keeps no memory from one model call to the next. It's more like a new adviser each time, who has to be read the whole transcript so far before saying anything.\n\nYour turn, in the same story: a student says, \"Book me the 3D printer on Saturday.\" What do you tell the adviser you can do, who says what, and who actually makes the booking?\n\nYou've also taken quiz 0001 twice and neither attempt is graded yet. Say \"grade my quiz\" when you want feedback.",
+  "ttft_ms": 1180,
+  "type": "result",
+  "duration_ms": 22490,
+  "uuid": "f733b001-066d-4913-a71f-d00760e13e22",
+  "ttft_stream_ms": 657,
+  "time_to_request_ms": 136,
+  "first_content_frame_ms": 658,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2897,
+      "cacheReadInputTokens": 105155,
+      "cacheCreationInputTokens": 27224,
+      "webSearchRequests": 0,
+      "costUSD": 0.1483975,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1158,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 27224,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-05T22:39:24.022Z"
+}

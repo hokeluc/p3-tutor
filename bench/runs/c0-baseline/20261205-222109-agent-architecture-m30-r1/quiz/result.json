@@ -1,0 +1,172 @@
+{
+  "duration_api_ms": 74222,
+  "stop_reason": "end_turn",
+  "session_id": "e8b95bb1-7630-40a5-9afc-0b20cc2f77bd",
+  "total_cost_usd": 0.27318100500000003,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 38109,
+    "cache_read_input_tokens": 236715,
+    "output_tokens": 8306,
+    "output_tokens_details": {
+      "thinking_tokens": 2980
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 38109,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 553,
+        "cache_read_input_tokens": 48795,
+        "cache_creation_input_tokens": 320,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 320
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 8306,
+      "cacheReadInputTokens": 236715,
+      "cacheCreationInputTokens": 38109,
+      "webSearchRequests": 0,
+      "costUSD": 0.2591995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2980,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 38109,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14711,
+      "outputTokens": 2634,
+      "cacheReadInputTokens": 5728,
+      "cacheCreationInputTokens": 9089,
+      "webSearchRequests": 1,
+      "costUSD": 0.013981505,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 704,
+      "cacheCreationEphemeral5mInputTokens": 9089,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_019S57Afu2seRsQxtyUzmYDp",
+      "tool_input": {
+        "command": "for f in learning-records/*.md quizzes/0001.json keys/0001.json submissions/*.json; do echo \"=== $f\"; cat \"$f\"; done",
+        "description": "Show learning records, earlier quiz, key and submissions"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_019NoKwBrJMBvgZxMvJEm5pa",
+      "tool_input": {
+        "command": "python3 -I -c 'import json\nq=json.load(open(\"quizzes/0002.json\"));k=json.load(open(\"keys/0002.json\"))\nassert [i[\"id\"] for i in q[\"items\"]]==[i[\"id\"] for i in k[\"items\"]]\nfor i in q[\"items\"]:\n    for o in i.get(\"options\",[]): print(i[\"id\"],o[\"id\"],len(o[\"text\"].split()),len(o[\"text\"]))'",
+        "description": "Validate quiz and key, count option lengths"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I wrote a six-question quiz on O4, \"Workflows and agents: who decides what happens next?\", and its key:\n\n- `quizzes/0002.json`: three multiple-choice, two short-answer and one numeric question, mostly set in your makerspace assistant\n- `keys/0002.json`: the answers, so don't open it before you've had a go\n\n**This quiz is ahead of your lessons.** You haven't had one on workflows versus agents yet, so treat it as a check of where you're starting, and expect some of it to feel new. Two terms to know first:\n\n- **Control flow** is the order of steps: what decides which thing happens next.\n- A **tool** is something the model can ask your program to run, such as a calendar check.\n\nI based the quiz on Anthropic's [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents). The page carries a note that much of the tooling has changed since it was published in December 2024.\n\nI checked the questions and key by reading them over; the command to run an automated check needed approval, so it didn't run. I also added three new misconception labels (M7 to M9) to `NOTES.md`, along with a note about this quiz.\n\nYou can answer here in the chat if you like, and I'll grade it. Would you also like a short lesson on this objective, either before or after you try it?",
+  "ttft_ms": 1219,
+  "type": "result",
+  "duration_ms": 74853,
+  "uuid": "113c0787-08d1-495e-a906-8f43e86957ed",
+  "ttft_stream_ms": 543,
+  "time_to_request_ms": 89,
+  "first_content_frame_ms": 544,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 8306,
+      "cacheReadInputTokens": 236715,
+      "cacheCreationInputTokens": 38109,
+      "webSearchRequests": 0,
+      "costUSD": 0.2591995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2980,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 38109,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14711,
+      "outputTokens": 2634,
+      "cacheReadInputTokens": 5728,
+      "cacheCreationInputTokens": 9089,
+      "webSearchRequests": 1,
+      "costUSD": 0.013981505,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 704,
+      "cacheCreationEphemeral5mInputTokens": 9089,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-05T22:26:06.139Z"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Tuesday a student told your assistant that they are left-handed. On Friday they start a new session. The program sends the model only the system prompt, the tool definitions and Friday's message, and no tool reads past chats or notes. What can the model know about Tuesday's remark?",
+      "options": [
+        {"id": "a", "text": "It recalls it, since the model stores each user's chats"},
+        {"id": "b", "text": "Nothing, since that remark is absent from today's input"},
+        {"id": "c", "text": "It recalls it, provided its context window is big enough"},
+        {"id": "d", "text": "It recalls it, since Tuesday's chat retrained the model"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent's system prompt and tool definitions total 1,200 tokens, and the user's question is 100 tokens. The model is called three times: it requests a tool, then requests another tool, then writes its final answer. Each tool request is 50 tokens. The first tool result is 300 tokens and the second is 900 tokens. Every call's input contains everything before it: prompt, tools, question, earlier requests and results. Nothing is removed or cached. How many input tokens are sent in total across the three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long conversation is close to the context limit, so the program has the history summarized and starts a fresh context window that begins with that summary. What is the one-word name for this technique?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your retrieval system returns this chunk from a folder of machine manuals: \"Set the speed to 40% and run two passes.\" The assistant cannot tell which machine or material it is about. Which change addresses this problem most directly?",
+      "options": [
+        {"id": "a", "text": "Attach the machine name and section title to every chunk"},
+        {"id": "b", "text": "Cut the manuals into much smaller chunks of one sentence"},
+        {"id": "c", "text": "Tell the model to guess the machine from its own training"},
+        {"id": "d", "text": "Save each student's earlier chats into long-term storage"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Last week your assistant saved the note \"3D printer 2 is free on Thursdays at 4 pm.\" Today a student asks to book that slot for this Thursday. The booking calendar can change at any time. What should the assistant rely on to decide whether the slot is free?",
+      "options": [
+        {"id": "a", "text": "The saved note, because it is already in long-term memory"},
+        {"id": "b", "text": "The model's training, because it has seen many calendars"},
+        {"id": "c", "text": "A fresh calendar lookup, because the note may be outdated"},
+        {"id": "d", "text": "The student's own memory, because they use that slot often"}
+      ]
+    }
+  ]
+}

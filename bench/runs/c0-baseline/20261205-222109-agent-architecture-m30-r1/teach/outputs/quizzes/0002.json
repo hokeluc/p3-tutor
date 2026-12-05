@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Tuesday a student tells your assistant they are left-handed. Your program saves nothing. On Friday the student starts a new session and asks which workstation suits them. What does the model know about their handedness?",
+      "options": [
+        {"id": "a", "text": "It knows, since agents keep past chats"},
+        {"id": "b", "text": "It knows, since chats retrain the model"},
+        {"id": "c", "text": "Nothing, unless the student says it again"},
+        {"id": "d", "text": "It knows, but just until Friday ends"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An agent's first model call has 2,000 input tokens. It then makes two tool requests, one after the other, and a third call writes the answer. Each tool request plus its result adds 1,000 tokens to the history, and the full history is sent on every call. What is the total number of input tokens across all three calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace has forty long machine manuals. A student asks how to clear one specific fault on one machine. Which design is the most sensible way to give the model what it needs?",
+      "options": [
+        {"id": "a", "text": "Search the manuals and add only matching passages"},
+        {"id": "b", "text": "Paste all forty manuals into each call's context"},
+        {"id": "c", "text": "Send only the question and trust model training"},
+        {"id": "d", "text": "Send manual titles and let the model guess"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "During one session, your assistant writes a note about a student's project to a file. In one sentence, what must happen in a later session for the model to use that note?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A very long planning session is about to be compacted: the history will be replaced by a summary. One exact measurement, given early on, will be needed later. What is the best safeguard?",
+      "options": [
+        {"id": "a", "text": "Trust the model to recall it from the removed text"},
+        {"id": "b", "text": "Ask it to make the summary as short as possible"},
+        {"id": "c", "text": "Move to a model that was trained on more manuals"},
+        {"id": "d", "text": "Save it in a note that is loaded back afterwards"}
+      ]
+    }
+  ]
+}

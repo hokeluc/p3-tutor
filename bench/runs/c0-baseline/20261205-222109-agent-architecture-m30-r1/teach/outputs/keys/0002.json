@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Nothing was saved, so nothing from Tuesday can be put into Friday's context. Choosing a shows the belief that memory of earlier conversations is automatic (M3).",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 9000,
+      "tolerance": 0,
+      "rationale": "The calls send 2,000, 3,000 and 4,000 input tokens, 9,000 in total. An answer of 4,000 counts only the final call and misses that history is processed again on each call."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Retrieval puts the relevant passages in the context while keeping it small. Pasting everything adds cost on every call and hurts recall, and the other options never show the model the needed text."
+    },
+    {
+      "id": "q4",
+      "answer": "The note must be read from storage and put into the model's context.",
+      "accepted": [
+        "The program must load the note into the context.",
+        "It has to be retrieved and added to the model's input."
+      ],
+      "rationale": "Full credit: the note is read back (by the program, or by a tool the model requests and the program runs) and enters the model's context. Saying only that it must be saved or kept is incomplete. Saying the model remembers it automatically is wrong (M3)."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "A note kept outside the context and loaded back preserves the exact value. Removed text is no longer visible, a very short summary is more likely to drop it, and training data cannot contain this session's measurement.",
+      "distractors": {"a": "M3"}
+    }
+  ]
+}

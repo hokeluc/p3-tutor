@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In an agent the model owns the control flow: it decides which tool comes next and when the task is finished. In the other three, code fixes the order of steps, even though they use a model, a search, a check or several calls.",
+      "distractors": {"a": "M7", "b": "M7", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "This is routing, a workflow pattern: the model makes one real decision (the label), but code defines which paths exist and what steps each one runs. Choosing (a) shows the idea that any choice by the model makes an agent; (c) reaches the right name for a wrong reason, since labelling is a decision; (b) confuses variety of requests with who controls the steps.",
+      "distractors": {"a": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "workflow",
+      "accepted": ["a workflow", "it is a workflow", "it's a workflow", "fixed workflow", "a fixed workflow"],
+      "rationale": "The code owns the control flow: it decides what to check, whether to ask again and when to stop, while the model only writes text. A loop alone does not make an agent; answering agent shows M7."
+    },
+    {
+      "id": "q4",
+      "answer": 12,
+      "tolerance": 0.005,
+      "rationale": "The agent uses 5 - 2 = 3 more calls per request, so 3,000 more calls over 1,000 requests; at 0.4 cents each that is 1,200 cents, or 12 dollars. An answer of 1200 is in cents, 20 is the agent's total cost and 8 is the workflow's."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "An agent earns its extra cost and unpredictability when the steps cannot be written down in advance, as when each finding in troubleshooting decides the next check. The other three tasks follow a known, fixed path, so a workflow is cheaper and more predictable.",
+      "distractors": {"a": "M9", "c": "M9"}
+    },
+    {
+      "id": "q6",
+      "answer": "Have the code enforce the training check: run it as a fixed step before any booking, and block the booking if the student is not trained.",
+      "accepted": [
+        "Make book_machine check training in its code and refuse to book untrained students.",
+        "Use a fixed workflow where the code always checks training first and only books if the check passes."
+      ],
+      "rationale": "Full credit: code, not the model, guarantees that no booking happens without a passed check, whether through a fixed workflow step or a check inside book_machine, with the rest left as an agent. Running the check first without saying that a failed check blocks the booking is partial. A stronger or longer instruction, or a better model, is wrong because the model still controls whether the check happens."
+    }
+  ]
+}

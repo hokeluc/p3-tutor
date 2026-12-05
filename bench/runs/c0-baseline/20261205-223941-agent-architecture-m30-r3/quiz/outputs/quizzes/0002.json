@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Four designs for your makerspace assistant are described below. Which one is a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "The model picks every tool call and also decides when to stop"},
+        {"id": "b", "text": "Code asks the model, checks the calendar, then asks the model again"},
+        {"id": "c", "text": "The model gets one tool and decides how often to use it"},
+        {"id": "d", "text": "A long prompt lists suggested steps, and the model chooses each action"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A program calls the model once to label a student's question as 'booking' or 'manual'. The program's code then runs a fixed list of steps written for that label, and the model cannot add, skip or reorder steps. Is this design a workflow or an agent? Answer with one word."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these jobs is the best fit for a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Diagnosing an odd laser cutter fault, where each check suggests another"},
+        {"id": "b", "text": "Fixing a broken booking script, where the needed edits are unknown"},
+        {"id": "c", "text": "Sending a weekly usage summary, built by the same three steps"},
+        {"id": "d", "text": "Helping with unusual project questions, where the needed lookups vary widely"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your team expects 120 booking requests a week. In design A, an agent handles all of them, using 5 model calls per request. In design B, a fixed workflow handles 100 of them using 2 model calls each, and the other 20 go straight to the agent, using 5 model calls each. How many fewer model calls per week does design B make than design A?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace has a strict rule: the assistant must check a student's training record before it books a machine. What is the strongest reason to build this booking process as a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "The model can run the training check itself without code"},
+        {"id": "b", "text": "A workflow lets the model invent new checks when needed"},
+        {"id": "c", "text": "A workflow removes any need to test the booking steps"},
+        {"id": "d", "text": "Code can guarantee the training check runs before every booking"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student says their 3D prints keep failing. Finding the cause may mean searching the manual, asking the student questions and checking machine records. Which check comes next depends on what the last one showed, and nobody can list the steps in advance. Which design fits this job better: a fixed workflow or an agent?"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 18319,
+  "stop_reason": "end_turn",
+  "session_id": "291d5998-8b45-4f31-9a0c-18858bf7b36d",
+  "total_cost_usd": 0.14320660000000002,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 26829,
+    "cache_read_input_tokens": 105046,
+    "output_tokens": 2537,
+    "output_tokens_details": {
+      "thinking_tokens": 785
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26829,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 546,
+        "cache_read_input_tokens": 36704,
+        "cache_creation_input_tokens": 1131,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1131
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2537,
+      "cacheReadInputTokens": 105046,
+      "cacheCreationInputTokens": 26829,
+      "webSearchRequests": 0,
+      "costUSD": 0.14320660000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 785,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26829,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture phoning a friend who's great at cooking but **can't see your kitchen**.\n\nYou ask, \"Can I make pancakes tonight?\" Your friend can't open your fridge, so they say, \"Can you check how many eggs you have?\" You look and report, \"Two.\" Now they can answer: \"Great, that's enough for a small batch.\"\n\nYour friend decided *what* to check. You did the checking. They only learned the result because you told them.\n\nIn your makerspace assistant:\n\n- **The friend** is the language model. It can only read text and write text.\n- **You** are the program around the model. You do the actual doing.\n- **Looking in the fridge** is a **tool**: a specific action the program can carry out, such as looking up the booking calendar.\n- **\"Can you check the eggs?\"** is a **tool call**: the model's written request, saying which tool it wants and with what details.\n- **\"Two\"** is the **tool result**, which the program passes back to the model as more text.\n\nOne more piece: at the start of the call, you'd tell your friend what you *can* check: \"I can look in the fridge, the cupboard or the oven.\" The model likewise gets a list of tools, each with a short description, and picks from that list.\n\nWhere the analogy breaks: your friend remembers the conversation as it goes. A model keeps nothing between one reply and the next request, so the program has to send it the conversation so far, including the tool results, every time.\n\n**Your turn:** a student says, \"Book me the 3D printer on Tuesday at 2.\" In phone-call terms, what does the friend say, what do you do, and what do you tell them afterward?\n\nYour two attempts at quiz 0001, on this topic, also haven't been graded yet. I can grade them if you like.",
+  "ttft_ms": 1053,
+  "type": "result",
+  "duration_ms": 18503,
+  "uuid": "f53dd6e5-23bb-4d11-8ecf-a5fcc4e25146",
+  "ttft_stream_ms": 531,
+  "time_to_request_ms": 85,
+  "first_content_frame_ms": 531,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2537,
+      "cacheReadInputTokens": 105046,
+      "cacheCreationInputTokens": 26829,
+      "webSearchRequests": 0,
+      "costUSD": 0.14320660000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 785,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26829,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-05T22:49:12.082Z"
+}

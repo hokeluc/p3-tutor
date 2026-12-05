@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 35794,
+  "stop_reason": "end_turn",
+  "session_id": "92d0951b-36b3-4516-bc83-d2098fbcb6c2",
+  "total_cost_usd": 0.19489080000000003,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 32369,
+    "cache_read_input_tokens": 145248,
+    "output_tokens": 5087,
+    "output_tokens_details": {
+      "thinking_tokens": 808
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32369,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 649,
+        "cache_read_input_tokens": 40351,
+        "cache_creation_input_tokens": 3024,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3024
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 5087,
+      "cacheReadInputTokens": 145248,
+      "cacheCreationInputTokens": 32369,
+      "webSearchRequests": 0,
+      "costUSD": 0.19489080000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 808,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32369,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, I graded your second attempt (`s2`) on quiz 0001: **3 correct, 2 partial, 1 wrong**. Feedback for each answer is in `grades/0001-s2.json`.\n\n| Item | Verdict | What was right or wrong, and why |\n|---|---|---|\n| q1: what makes an agent | Correct | It's the loop: the model picks an action, it gets run and the result comes back. |\n| q2: what the model outputs | Correct | It writes a request naming the tool and its arguments (the input values). |\n| q3: stuck coding agent | Wrong | Running longer won't help an agent that keeps repeating the same failure, and each step costs money. It needs a **step limit**, a maximum number of times round the loop, after which the program stops and reports. |\n| q4: number of model calls | Partial | 4 is right, but the model doesn't run any tool. It requests one, and your program runs it. |\n| q5: what happens to a result | Correct | It goes into the model's next input so the model can decide what to do next. |\n| q6: how the model picks a tool | Partial | The name helps, but the model chooses from the whole description: name, purpose and parameters (inputs). |\n\n**Overall:** you have the shape of the loop. The main thing to fix is who does what: **the model asks, and your program runs.** Your q2 answer says this, but your q4 reason says otherwise. This matters for your design, because your team has to write the code that runs each tool and stops the loop.\n\n**Next step:** write out the laser cutter run from q4 line by line and label each line \"model\" or \"program\". Then mark where the program would stop the loop if it ran too long.\n\nI also added two learning records (`0003` for what you showed you know, `0004` for what's still open) and updated `NOTES.md`. I didn't grade your first attempt, `s1`.\n\nIf you paste your labelled trace here, I can check it before we move on to context and memory.",
+  "ttft_ms": 1146,
+  "type": "result",
+  "duration_ms": 35980,
+  "uuid": "7517132e-2492-4dd7-8410-c2b6a4131d37",
+  "ttft_stream_ms": 550,
+  "time_to_request_ms": 78,
+  "first_content_frame_ms": 551,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 5087,
+      "cacheReadInputTokens": 145248,
+      "cacheCreationInputTokens": 32369,
+      "webSearchRequests": 0,
+      "costUSD": 0.19489080000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 808,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 32369,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-05T22:27:11.801Z"
+}

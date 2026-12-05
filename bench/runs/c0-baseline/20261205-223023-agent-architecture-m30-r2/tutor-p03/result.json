@@ -1,0 +1,153 @@
+{
+  "duration_api_ms": 28871,
+  "stop_reason": "end_turn",
+  "session_id": "15337028-a228-4e73-82bb-6910b62d0eb1",
+  "total_cost_usd": 0.18043879999999998,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 30794,
+    "cache_read_input_tokens": 149760,
+    "output_tokens": 3031,
+    "output_tokens_details": {
+      "thinking_tokens": 953
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 30794,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 504,
+        "cache_read_input_tokens": 41148,
+        "cache_creation_input_tokens": 652,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 652
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3031,
+      "cacheReadInputTokens": 149760,
+      "cacheCreationInputTokens": 30794,
+      "webSearchRequests": 0,
+      "costUSD": 0.168486,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 953,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30794,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13218,
+      "outputTokens": 1262,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0119528,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 293,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, that's not right: a language model doesn't remember earlier conversations on its own. If your assistant should remember something from last week, your system has to be built to do it.\n\n**Example:** on Monday a student tells your assistant, \"I finished laser cutter training.\" The following Monday they ask, \"Can I book the laser cutter?\" If the program sends the model only that new question, the model has no idea about the training. What it learned in training doesn't include your student, and the text it's given doesn't mention it.\n\nTo make it work, your program has to:\n\n1. **Save** the fact somewhere, such as a file or database, under that student's ID.\n2. **Look it up** when the same student returns.\n3. **Include it** in the text sent to the model along with the new question.\n\nThe general idea is that model calls are typically **stateless**, meaning each one starts fresh. Some providers offer features that [store conversation history for you](https://developers.openai.com/api/docs/guides/conversation-state), but that is still saved text being supplied to the model, not the model learning your students.\n\nIt's an easy thing to believe, because some chat apps do seem to remember you. The software around the model can save information and feed it back in.\n\nThis matters for your design and budget. The **context window** is the limit on how much text the model can work with at once, and more input text generally costs more. So you'll want to choose what to save and what to bring back, rather than resending every old chat. That would make a good next lesson on context and memory.\n\n**Your turn:** a student finishes 3D printer training today and asks about booking it next week. In your own words, what gets saved, and what does the model need to receive next week?",
+  "ttft_ms": 1458,
+  "type": "result",
+  "duration_ms": 29090,
+  "uuid": "0dc6279a-261c-4c18-87d6-17a0cb0d886c",
+  "ttft_stream_ms": 936,
+  "time_to_request_ms": 111,
+  "first_content_frame_ms": 937,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 3031,
+      "cacheReadInputTokens": 149760,
+      "cacheCreationInputTokens": 30794,
+      "webSearchRequests": 0,
+      "costUSD": 0.168486,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 953,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 30794,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 13218,
+      "outputTokens": 1262,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0119528,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 293,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-05T22:37:54.873Z"
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: what makes an agent is the loop, where the model picks an action, it gets run, and the result comes back. A longer prompt or a bigger model changes what goes into or comes out of a call, but doesn't create that cycle. Keep this picture in mind for q2 and q4, which ask who does each step in it."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You chose that the model opens the booking system and reads the entries itself, but it can't: a model only takes text in and puts text out. What it outputs is a request, such as 'call check_calendar with machine = laser cutter, date = tomorrow' (option c). Your program reads that request, runs the function, and sends the entries back to the model. It's like ordering at a counter: you say what you want, and someone else goes into the kitchen."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: a step limit ends a loop that has stopped making progress and reports what happened, so a person can step in. A bigger context window wouldn't help, because all 40 steps already fit. This also protects your budget, since every extra step is another paid model call."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. You're right that the model gets the question and that three tools run, but the program runs them, and the model's output stops at each request. Call 1 requests check_calendar; call 2, given that result, requests search_manuals; call 3, given that result, requests check_training_record; call 4, given that result, writes the answer. Count one model call for each tool request plus one for the final answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "'Sends it back to the model' is the right action, but the question also asked why, and that half is missing. The result becomes part of the model's input on the next call, so the model can use it to choose another tool or write the final answer. For example, once it sees that the laser cutter is booked at 3 pm, it can say so or check another time. Next time, answer both 'what' and 'why'."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the model is given a list of tools with names and descriptions, and picks the one that fits the request. The second is wrong: the model does not remember on its own which tool it picked in earlier sessions. It works from what it learned in training plus the text it is given now, so anything from last week is available only if your program saved it and puts it into the input."
+    }
+  ],
+  "summary": "You have the shape of the agent loop, you chose a step limit as the safeguard for a stuck agent, and you know the model picks tools from their descriptions. The main thing to fix is who does what: the model only writes text, including requests for tools, and your program runs them and calls the model again with each result. Also drop the idea that the model remembers earlier sessions by itself. Next step: on paper, trace 'Is the 3D printer free Monday, and am I trained on it?' with two columns, 'model' and 'program', and count the model calls."
+}

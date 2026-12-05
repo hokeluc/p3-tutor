@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 19443,
+  "stop_reason": "end_turn",
+  "session_id": "aedfca32-f839-4525-826d-ed1af68bcc55",
+  "total_cost_usd": 0.1446836,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 26920,
+    "cache_read_input_tokens": 105076,
+    "output_tokens": 2648,
+    "output_tokens_details": {
+      "thinking_tokens": 902
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26920,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 560,
+        "cache_read_input_tokens": 36749,
+        "cache_creation_input_tokens": 1177,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1177
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2648,
+      "cacheReadInputTokens": 105076,
+      "cacheCreationInputTokens": 26920,
+      "webSearchRequests": 0,
+      "costUSD": 0.1446836,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 902,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26920,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture yourself in the makerspace, on the phone with a friend who knows a lot about machines. A student asks, \"Is the laser cutter free Friday?\"\n\nYour friend can't see the room or the booking calendar. All they can do is talk. So they say, \"Can you check the calendar for the laser cutter on Friday?\" You look it up and report back, \"It's free after 2.\" Now they can answer: \"Yes, you can have it any time after 2.\"\n\nHere is how that maps:\n\n- **Your friend** is the model.\n- **You** are the program around it.\n- **A tool** is something you've told your friend you can do for them, such as \"check the calendar.\"\n- **A tool description** is how you explained it: what it does and what details you need, such as which machine and which day.\n- **A tool call** is your friend *asking* you to do it, with those details filled in.\n- **The tool result** is what you read back to them.\n\nThe key idea is that **asking and doing are separate**. The model only writes a request. The program decides whether and how to carry it out, then hands the result back. The model then either asks for something else or gives its answer.\n\nWhere the analogy breaks down: your friend remembers the call as it goes. A model keeps no memory between one model call and the next, so each time, the program has to send it the whole conversation so far, including earlier results.\n\nFor your assistant, this means your team controls what actually happens. For example, your program can require the student's confirmation before it books anything.\n\nTry it in the same analogy: your friend asks you to book the 3D printer for Monday at 2, but someone already has that slot. **How does your friend find out, and what could they do next?** Answer in a sentence or two.\n\nYour two attempts at quiz 0001 also haven't been graded yet. Just ask if you'd like me to grade them.",
+  "ttft_ms": 1019,
+  "type": "result",
+  "duration_ms": 19609,
+  "uuid": "cb144b6f-a1bf-4e97-97c0-392074c0f2d3",
+  "ttft_stream_ms": 494,
+  "time_to_request_ms": 83,
+  "first_content_frame_ms": 495,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2648,
+      "cacheReadInputTokens": 105076,
+      "cacheCreationInputTokens": 26920,
+      "webSearchRequests": 0,
+      "costUSD": 0.1446836,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 902,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26920,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-05T22:30:07.064Z"
+}

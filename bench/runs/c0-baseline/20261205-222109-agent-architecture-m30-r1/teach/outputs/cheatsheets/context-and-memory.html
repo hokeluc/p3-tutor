@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">Lesson 1</a>.</p>
+  <table>
+    <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>Token</td><td>Chunk of text; roughly 3.5 English characters on recent Claude models</td></tr>
+      <tr><td>Context window</td><td>Limited space for everything the model can refer to, including its reply</td></tr>
+      <tr><td>Context rot</td><td>Recall gets worse as the context grows</td></tr>
+      <tr><td>Short-term memory</td><td>History of the current conversation</td></tr>
+      <tr><td>Long-term memory</td><td>Stored across sessions; must be written, then read back</td></tr>
+      <tr><td>Retrieval (RAG)</td><td>Search a source, add the relevant chunks to context</td></tr>
+      <tr><td>Compaction</td><td>Replace long history with a summary; details can be lost</td></tr>
+      <tr><td>Note-taking</td><td>Write notes outside the context, load them when needed</td></tr>
+    </tbody>
+  </table>
+  <h2>Where should it live?</h2>
+  <ol>
+    <li>Needed on this call? It must end up in the context.</li>
+    <li>Where is the true, current version? Fetch it from there.</li>
+    <li>Needed later and stored nowhere else? Save it.</li>
+  </ol>
+  <h2>Cost of a loop</h2>
+  <p>Total input = the sum of every call's input. Each call includes instructions, tools and all history so far.</p>
+  <h2>Sources</h2>
+  <p><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> &middot; <a href="https://platform.claude.com/docs/en/about-claude/glossary">Glossary</a> &middot; <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Context engineering</a> &middot; <a href="https://docs.langchain.com/oss/python/concepts/memory">Memory overview</a></p>
+</main>
+</body>
+</html>

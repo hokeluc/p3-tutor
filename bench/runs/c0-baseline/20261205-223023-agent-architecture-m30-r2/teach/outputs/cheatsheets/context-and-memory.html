@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { margin: 0 auto; max-width: 40rem; padding: 2rem 1.25rem; background: var(--bg); color: var(--text);
+           font-family: Charter, Georgia, serif; line-height: 1.5; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.5rem; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    @media print { :root { --bg: #fff; --text: #000; --rule: #ccc; --accent: #000; } body { font-size: 10.5pt; padding: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p><a href="../lessons/0001-context-and-memory.html">Full lesson</a></p>
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Token</th><td>Unit of text a model reads and writes</td></tr>
+    <tr><th>Context window</th><td>Limited text the model can use now, including its reply</td></tr>
+    <tr><th>Short-term memory</th><td>History of one conversation, resent by your program</td></tr>
+    <tr><th>Long-term memory</th><td>Stored outside the context, usable across sessions</td></tr>
+    <tr><th>Compaction</th><td>Summarize, then continue in a fresh context</td></tr>
+    <tr><th>Retrieval</th><td>Find relevant pieces and add only those to the context</td></tr>
+    <tr><th>Embeddings / BM25</th><td>Search by meaning / by exact words</td></tr>
+  </table>
+  <h2>Where should it live?</h2>
+  <table>
+    <tr><th>Always in context</th><td>Short, needed nearly every call (rules)</td></tr>
+    <tr><th>Message history</th><td>Needed to continue this conversation</td></tr>
+    <tr><th>Saved notes</th><td>Preferences and goals for next visit</td></tr>
+    <tr><th>Looked up</th><td>Large (manuals) or changing (calendar, training records)</td></tr>
+  </table>
+  <h2>Cost estimate</h2>
+  <p>Add up the input of <em>every</em> call, since history is re-read each time. Multiply by the price per million input tokens, then add output cost. Prompt caching can lower the price of repeated input.</p>
+  <h2>When context fills</h2>
+  <p>Return less from tools; clear old tool results; compact, and check the summary keeps decisions and constraints.</p>
+  <h2>Sources</h2>
+  <p><a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Context engineering</a> &middot; <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> &middot; <a href="https://docs.langchain.com/oss/python/concepts/memory">Memory concepts</a> &middot; <a href="https://www.anthropic.com/engineering/contextual-retrieval">Contextual retrieval</a></p>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A new session starts with a new context, so the preference is available only if the program saved it and loaded it back. Options a and d treat the model as remembering earlier conversations by itself; c confuses window size with storage between sessions.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 13500,
+      "tolerance": 0,
+      "rationale": "Call 1 reads 3,000 + 200 = 3,200. Call 2 reads 3,200 + 100 + 800 = 4,100. Call 3 reads 4,100 + 100 + 2,000 = 6,200. The total is 13,500. An answer of 6,200 counts only the last call; 6,200 also equals each piece counted once, which misses that history is re-read on every call."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "After compaction the model sees only the summary and the newer messages, so a detail the summary left out is no longer available. The model does not rerun tools by itself (a), and a summary changes neither its weights (b) nor the size of the window (d).",
+      "distractors": {"a": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": "keyword search",
+      "accepted": ["keyword", "BM25", "BM25 search", "BM25 keyword search", "exact match search", "exact-match search", "exact word search", "lexical search", "keyword matching", "exact text search", "hybrid search"],
+      "rationale": "A search that matches exact words or strings, such as BM25, catches identifiers that meaning-based search can miss; combining it with embeddings (hybrid search) is equally correct."
+    },
+    {
+      "id": "q5",
+      "answer": "Retrieval: search the manuals for the chunks relevant to the question and put only those into the model's context.",
+      "accepted": [
+        "It searches the manuals for the relevant sections and adds just those to the model's input.",
+        "The agent uses a search tool to load only the relevant pages into its context when it needs them."
+      ],
+      "rationale": "Full credit needs both parts: finding the relevant part (search or lookup, up front or just in time) and placing only that part in the model's context. One part alone is partial. Saying the model already knows or permanently memorizes the manuals is wrong."
+    }
+  ]
+}

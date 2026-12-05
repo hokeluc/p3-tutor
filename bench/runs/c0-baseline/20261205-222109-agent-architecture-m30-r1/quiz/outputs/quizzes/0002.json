@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who decides what happens next?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches four designs for handling booking questions. In which one does your code, rather than the model, control the flow, meaning it decides which step comes next?",
+      "options": [
+        {"id": "a", "text": "The prompt lists three steps in order, and the model requests each tool as it sees fit"},
+        {"id": "b", "text": "The code calls the model to read the date, checks the calendar, then has it write a reply"},
+        {"id": "c", "text": "The code runs whichever tool the model requests, and repeats until the model gives a reply"},
+        {"id": "d", "text": "The model picks tools freely until it replies, and the code stops it after eight steps"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In another design, the model first labels each question as \"manual\" or \"booking\". Your code reads the label and runs one of two fixed sequences of steps written for that label. What is this design, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model makes a choice that changes which steps are run"},
+        {"id": "b", "text": "An agent, because the system can use different tools for different questions"},
+        {"id": "c", "text": "A workflow, because the model makes no choice that affects which steps are run"},
+        {"id": "d", "text": "A workflow, because the code defines the possible paths and what each one does"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's model budget is small and your team wants predictable behavior. Which of these makerspace jobs is the best fit for a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Every Friday, fetch the week's bookings, total the hours per machine and write a summary"},
+        {"id": "b", "text": "Help a student find why a 3D print keeps failing, where each check depends on the last"},
+        {"id": "c", "text": "Plan a student's odd project, looking up whichever machines and manuals turn out to matter"},
+        {"id": "d", "text": "Track down an unknown bug in the booking script by reading files and trying out fixes"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student must never get a laser cutter booking without a passed training check. A teammate proposes an agent whose prompt says \"always check training before booking\". In one or two sentences, why is it better to make the check and the booking a fixed sequence in your code?"
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "For a certain booking request, a fixed workflow always calls the model exactly 2 times. An agent handling the same request calls the model once for each tool it requests, one tool at a time, plus once to write the final answer, and it typically requests 3 tools. Over 200 such requests, how many more model calls does the agent make than the workflow?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your code always looks up the student's training record first. It then starts a loop in which the model chooses which manual searches to run, in what order, and when it has enough to answer. Within that loop, who owns the control flow: the code or the model? Answer in one or two words."
+    }
+  ]
+}

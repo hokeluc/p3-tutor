@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In b the code fixes which step comes next. In the other designs the model owns the control flow: having only one tool (c) or a prompt that merely suggests steps (d) still leaves the next action to the model."
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "fixed workflow", "a fixed workflow"],
+      "rationale": "The model makes one choice among paths the code defined in advance (routing), but the code owns which steps run and in what order. Answering agent suggests that any decision by the model makes a system an agent."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The summary's steps are known in advance and do not change, so code can set them, which is cheaper and more predictable. In the other jobs the next step depends on what is found along the way."
+    },
+    {
+      "id": "q4",
+      "answer": 300,
+      "tolerance": 0,
+      "rationale": "Design A makes 120 x 5 = 600 calls. Design B makes 100 x 2 + 20 x 5 = 300 calls. The difference is 600 - 300 = 300. An answer of 360 treats all 120 requests as handled by the workflow."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "When code owns the control flow, a required step cannot be skipped or reordered by the model. The model does not run checks itself (a), a fixed workflow does not let it invent steps (b), and the code still needs testing (c).",
+      "distractors": {"a": "M4"}
+    },
+    {
+      "id": "q6",
+      "answer": "agent",
+      "accepted": ["an agent", "the agent"],
+      "rationale": "The path cannot be written in code ahead of time, so the model needs to choose each next step from the latest result, within a step limit. Answering workflow suggests treating a fixed workflow as always the better choice."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the loop is what makes it an agent. For your assistant, that means the model picks an action such as checking the calendar, it gets run, and the result comes back so the model can pick the next step."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: the model outputs a request that names check_calendar and gives the machine and date as arguments (the values passed into the tool). It's only a request, and your program is what actually runs the function. Hold on to this one, because it's the key to fixing q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Running longer won't reliably fix this: the agent keeps making the same edit, getting the same failure and spending your model budget on every step. The answer is b, a step limit (a maximum number of times round the loop) that stops it and reports what happened. Think of someone retrying the same wrong door code: after a few tries they should stop and ask for help. Next step: give every loop you design a stopping rule besides \"the model says it's done\"."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is right, and so is your count of three tool requests plus one final answer. The reason is wrong: the model never runs a tool, not even one per call. In call 1 it only writes a request for check_calendar, your program runs it, and the result goes into call 2; the same happens for the other two tools, and call 4 writes the answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, with both parts: the result goes back to the model as input, so it can work out what to do next. Your group chat picture fits well. The program is the one that runs the tool and posts the reply, and the model reads it on its next turn."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name helps, but it's only part of what the model gets. Your program also gives it a description of what each tool does and its parameters (the inputs it needs), and the model chooses from all of that. For example, a tool called check_training could mean \"is this student trained?\" or \"when is the next training session?\", and only the description settles it. Next step: write two sentences describing check_calendar, saying what it does, when to use it and what to pass in."
+    }
+  ],
+  "summary": "Four days on and from memory, you have the core loop: what makes an agent (q1), the tool request (q2) and what happens to the result (q5). The main thing to fix is who runs a tool: the model only asks, and your program runs it, which your q4 reason got backwards. Also give every loop a stopping rule (q3), and remember that the model picks tools from their descriptions as well as their names (q6). Next step: trace \"Is the laser cutter free tomorrow at 3 pm?\" on paper, label each step \"model\" or \"program\", and mark where the loop is forced to stop if it gets stuck."
+}

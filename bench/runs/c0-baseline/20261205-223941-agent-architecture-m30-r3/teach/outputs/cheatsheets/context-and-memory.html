@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { margin: 0 auto; max-width: 40rem; padding: 2rem 1.25rem; background: var(--bg); color: var(--text);
+           font-family: Charter, Cambria, Georgia, serif; line-height: 1.5; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    @media print { :root { --bg: #fff; --text: #000; --accent: #000; --rule: #ccc; } body { font-size: 11pt; padding: 0; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>.</p>
+  <h2>Where information lives</h2>
+  <table>
+    <tr><th>Place</th><th>Lasts</th><th>Use for</th></tr>
+    <tr><td>Context window</td><td>One model call; resent by your program</td><td>Rules, tools, current task, recent results</td></tr>
+    <tr><td>Saved thread history</td><td>One conversation, resumable</td><td>Continuing a chat</td></tr>
+    <tr><td>Long-term store (notes)</td><td>Across sessions</td><td>Stable, useful facts, such as preferences</td></tr>
+    <tr><td>Official systems (tools)</td><td>Always current</td><td>Bookings, training status</td></tr>
+    <tr><td>Document index (retrieval)</td><td>Until re-indexed</td><td>Manual passages</td></tr>
+  </table>
+  <h2>For each piece of information, ask</h2>
+  <ol>
+    <li>Needed on every call? Keep it in the window.</li>
+    <li>Changes, or has an official record? Look it up fresh.</li>
+    <li>Stable and useful next time? Save a note, load it later.</li>
+    <li>Part of a long document? Retrieve only the relevant chunks.</li>
+    <li>Already used and bulky? Clear it or compact it.</li>
+  </ol>
+  <h2>Cost</h2>
+  <p>Total input = the sum of every call's whole input. Text added early is paid for again on each later call (caching can lower the price).</p>
+  <h2>Retrieval</h2>
+  <p>Chunk → index → search → add top few. Keyword search (e.g. BM25) for exact codes; embedding search for similar meaning. Keep machine and section names with each chunk.</p>
+  <h2>Source</h2>
+  <p><a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a></p>
+</body>
+</html>
