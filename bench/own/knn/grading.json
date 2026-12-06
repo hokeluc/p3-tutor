@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "KNN does not train an explicit decision boundary because it compares distances at prediction time for each point and only makes decisions off of the k closest points to the prediction point. Thus, a global decision boundary can't be created at training time without knowing the labels of the prediction points, which defeats the point of isolated model training. B is the right answer: At training time, we build the feature space for predictions using the input data."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "100 is correct. For each point being predicted, the distance to all the points existing in the feature space should be computed to determine the closest k neighbors. Because there are 100 points that the model is trained on, 100 distance calculations are made for each prediction point."
+      },
+      {
+        "id": "q3",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "Your classification answer is right, but regression takes the average of the values of all k_neighbors, so the mean rather than the median"
+      }
+    ]
+  }
+}

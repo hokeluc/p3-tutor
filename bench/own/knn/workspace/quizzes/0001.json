@@ -1,0 +1,44 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "An introduction to K-nearest neighbors",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Choose the part of the KNN algorithm that is set at training time.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The weights of the training points"
+        },
+        {
+          "id": "b",
+          "text": "The feature space with the training points"
+        },
+        {
+          "id": "c",
+          "text": "The decision boundary of the training points"
+        },
+        {
+          "id": "d",
+          "text": "For all points, distances for a point to all other points in the feature space"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A data scientist has trained a KNN model on 100 training points and wants to predict the labels of 10 testing points. How many total distance calculations are made per testing point?",
+      "unit": "distance calculations"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Explain the difference in the use of neighbors for regression vs. classification."
+    }
+  ]
+}

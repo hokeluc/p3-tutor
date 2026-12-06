@@ -1,0 +1,18 @@
+{
+  "quiz": "0001",
+  "learner": "Joe",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "c"
+    },
+    {
+      "id": "q2",
+      "response": 100
+    },
+    {
+      "id": "q3",
+      "response": "classification gives labels because each label votes for their own label for the point being predicted, and the majority is taken. for regression, the median of all k_neighbors is taken"
+    }
+  ]
+}

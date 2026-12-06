@@ -1,0 +1,28 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "KNN establishes the feature space from the training data but does not create an explicit decision boundary or apply weights/compute distances until prediction time since it is a lazy learning.",
+      "distractors": {
+        "a": "M2",
+        "c": "M1"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 100,
+      "tolerance": 0,
+      "rationale": "For each point being predicted, KNN computes the distance from that point to all other points established in the feature space during training, with results in 100 calculations against 100 points."
+    },
+    {
+      "id": "q3",
+      "answer": "In regression the neighbors' targets are averaged to give the final value; in classification each neighbor gets one vote and the majority vote is the label.",
+      "accepted": [
+        "Classification uses a majority vote, with one vote per neighbor, to choose the label; regression averages the neighbors' target values for the final value."
+      ],
+      "rationale": "A right answer must say that in regression the neighbors' targets are averaged, and that in classification one neighbor gets one vote and the majority vote is the label."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "knn",
+  "title": "An introduction to K-nearest neighbors",
+  "learner_summary": "The learner is a user who is taking a data science course, so they have data science prerequisites like statistics and Python programming, but they haven't been introduced to the topic of K-nearest neighbors yet.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "A user can highlight the key parts of the algorithm for K-nearest neighbors."
+    },
+    {
+      "id": "O2",
+      "text": "A user can challenge and relearn their assumptions and misconceptions over the laziness of the algorithm, change in distance metrics and their effects, and the effects of under and overfitting for classification and regression, and understand why KNN is an expensive algorithm for large training sets due to the distance metrics and lazy learning."
+    },
+    {
+      "id": "O3",
+      "text": "A user can correctly identify issues in assumptions and misconceptions about the KNN algorithm."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "The KNN algorithm does not build a decision boundary at time of training: rather, a point labeled for prediction is given a label or value at prediction time based on their position in the feature space, rather than an explicit decision boundary."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "Small values of K can overfit a KNN model and lead to low bias/high variance, while large values of K can underfit a KNN model and lead to low variance with high bias."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "The KNN algorithm's weights parameter can help improve predictions in sparse feature spaces by allowing points closer to the prediction point influence more of the final label or value."
+    },
+    {
+      "id": "F2.4",
+      "objective": "O2",
+      "text": "As training and testing sets grow in size for KNN, KNN becomes more computationally inefficient because its lazy learning means a decision boundary is never established and distance calculations are made at prediction time."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "The KNN algorithm creates a decision boundary at training time because I specified the k_neighbors, decision, and weight parameters.",
+      "correction": "KNN never creates an explicit decision boundary."
+    },
+    {
+      "id": "M2",
+      "text": "The KNN algorithm weights hyperparameter assigns weights to all points.",
+      "correction": "During the prediction stage KNN takes the k_neighbors for a point and then assigns weights."
+    }
+  ]
+}
