@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 17726,
+  "stop_reason": "end_turn",
+  "session_id": "2c607bd5-106d-4982-a399-6d21ded2c945",
+  "total_cost_usd": 0.11502200000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 22023,
+    "cache_read_input_tokens": 63280,
+    "output_tokens": 2059,
+    "output_tokens_details": {
+      "thinking_tokens": 572
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22023,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 598,
+        "cache_read_input_tokens": 32056,
+        "cache_creation_input_tokens": 974,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 974
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2059,
+      "cacheReadInputTokens": 63280,
+      "cacheCreationInputTokens": 22023,
+      "webSearchRequests": 0,
+      "costUSD": 0.11502200000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 572,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22023,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Think of a Big Brother house.\n\n**The setup.** A houseguest is smart and can talk all day, but they're locked in. They can't walk out, call anyone or look anything up. Production runs everything outside the house.\n\n**Tool calling works the same way.**\n- The houseguest is the model. It only produces text.\n- Production staff are your program. They're the only ones who can touch the real world.\n- The Diary Room menu is the tool list. It's a set of requests the houseguest is allowed to make, each with a short description, like \"ask for a grocery item\" or \"request a message from family.\"\n\n**One round, step by step.**\n1. A houseguest says, \"I want to know when the kitchen's free.\" The staff hand them the menu, and the houseguest picks one item and fills in the details.\n2. The houseguest never goes anywhere. They just hand over a written request: \"Use *check schedule*, for Tuesday.\"\n3. Production does the work, then slides the answer back through the slot: \"Booked 2–4pm.\"\n4. The houseguest reads it and decides what to do next. They might make another request, or they might just answer you.\n\n**The key point.** The model never *does* anything. It only asks, in a format your program can read. Your program decides whether to carry out the request, runs it and hands back the result. That's why the descriptions on the menu matter. They're all the houseguest knows about what each option does.\n\n**For your makerspace assistant.** A student asks about the laser cutter. The model requests \"search manuals.\" Your code runs the search and returns the pages. The model reads them, then asks \"check calendar.\" Your code returns the open slots. Then the model writes the final answer.\n\n**Where the analogy breaks.** A houseguest could sneak a request that isn't on the menu. A model can too, so your program should check every request before running it.\n\nQuick check: in this picture, who actually books the laser cutter, the model or your code?",
+  "ttft_ms": 1367,
+  "type": "result",
+  "duration_ms": 17869,
+  "uuid": "23c82933-b8be-489f-aed9-f3c210847272",
+  "ttft_stream_ms": 957,
+  "time_to_request_ms": 79,
+  "first_content_frame_ms": 958,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 2059,
+      "cacheReadInputTokens": 63280,
+      "cacheCreationInputTokens": 22023,
+      "webSearchRequests": 0,
+      "costUSD": 0.11502200000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 572,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22023,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-06T04:35:59.388Z"
+}

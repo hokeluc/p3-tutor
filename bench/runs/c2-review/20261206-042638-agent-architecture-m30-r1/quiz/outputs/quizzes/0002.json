@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent? Designing the makerspace booking assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In the makerspace assistant, a student's message first goes to one model call that labels it either \"booking\" or \"manual question\". The program reads that label and runs the matching path, and each path is a preset sequence of steps. Who owns the control flow, and what is this design?",
+      "options": [
+        {"id": "a", "text": "The model owns it, so this is an agent, because its label decides the path"},
+        {"id": "b", "text": "The program owns it, so this is a workflow, because code picks each step"},
+        {"id": "c", "text": "The model owns it, so this is an agent, because it runs at the start of each path"},
+        {"id": "d", "text": "The program owns it, so this is a workflow, because the model is called only once"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For the makerspace assistant's booking feature, every booking must check the calendar for conflicts, then check the student's training record, then write the booking, in that order and with no check skipped. Which design fits this feature best?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model can skip checks that a booking does not need"},
+        {"id": "b", "text": "An agent, because the model can judge how risky each booking looks"},
+        {"id": "c", "text": "A workflow, because the model can pick the order of the checks itself"},
+        {"id": "d", "text": "A workflow, because code runs every check in the same order each time"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A team builds one feature of an assistant as an agent: the model chooses its own tool calls. Before any request runs, what can the team not know about how it will be handled that a fixed workflow would let them know? Answer in one sentence."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Students also ask open-ended questions such as \"my 3D print keeps stringing, what should I change?\" The assistant may search the manuals, read a page, then search again depending on what it finds. Which feature of this task most justifies an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "The next step depends on what the last result showed"},
+        {"id": "b", "text": "The task needs a model, which a workflow has no way to use"},
+        {"id": "c", "text": "The task uses a search tool, which only an agent can call"},
+        {"id": "d", "text": "The answer could be wrong, so the model must check itself"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team must choose one overall design for the makerspace assistant. It handles two jobs: bookings, which follow the same required checks every time, and open-ended manual questions, where each search result decides what to look up next. The model budget is small. Which design is the best choice?",
+      "options": [
+        {"id": "a", "text": "One agent for both jobs, so the whole assistant can adapt"},
+        {"id": "b", "text": "A fixed workflow for both jobs, because it always costs less"},
+        {"id": "c", "text": "A fixed workflow for bookings and an agent for manual questions"},
+        {"id": "d", "text": "An agent for bookings and a fixed workflow for manual questions"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your sponsor's budget is tight. Booking as a fixed workflow makes 2 model calls per request. Booking as an agent makes 1 model call to read the question, then 1 more call after each tool result; a typical booking has 3 tool results, and the last call writes the reply, so 4 calls in all. Treat every call as costing $0.005, and assume 1,000 bookings a month. How many more dollars per month does the agent design cost than the workflow design?",
+      "unit": "dollars"
+    }
+  ]
+}

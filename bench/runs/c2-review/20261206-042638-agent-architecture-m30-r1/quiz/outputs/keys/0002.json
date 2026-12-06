@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model's label is only an input; the program's code maps it to a preset path and runs each step, so the program owns the control flow and this is a workflow (routing). Option a is tempting because the label does influence the path, but a model producing a value is not the model choosing the next action. Being called once (d) is true but is not why it is a workflow."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "When the steps are known ahead, always in the same order and never skipped, a fixed workflow guarantees them and is cheaper and more predictable. The agent options (a, b) offer flexibility the task does not need and risk skipping a required check; option c has the model own the order, which is not a workflow."
+    },
+    {
+      "id": "q3",
+      "answer": "Which steps will run, in what order and how many, because the model decides that as it goes.",
+      "accepted": [
+        "The sequence and number of steps, since the model chooses them",
+        "Which tools it will call, in what order, and how many calls it will make",
+        "Whether every required step will run, and how many steps it will take",
+        "The path it takes and the number of model calls"
+      ],
+      "rationale": "With an agent the model owns the control flow, so the order, the choice and the number of steps are decided at run time; a fixed workflow settles them in code beforehand, which also makes cost and required checks predictable. Answers about the quality or wording of the reply miss the point."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "An agent earns its extra cost when the path cannot be written down ahead because each result decides the next step. Workflows can use models (b) and call search tools (c); self-checking (d) can also be built into a workflow and does not require the model to own the control flow."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Use a fixed workflow where the steps are known and mandatory (bookings: predictable, cheaper) and an agent only where the path depends on results (manual search). One agent for everything (a) pays for flexibility bookings do not need; workflow for everything (b) cannot handle open-ended search; option d reverses the fit."
+    },
+    {
+      "id": "q6",
+      "answer": 10,
+      "tolerance": 0.01,
+      "rationale": "The agent makes 4 model calls versus 2 for the workflow. The extra 2 calls x $0.005 x 1,000 bookings = $10 per month. An answer of 20 is the agent's total cost, not the difference; 15 comes from counting 5 calls."
+    }
+  ]
+}

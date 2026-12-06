@@ -36,7 +36,11 @@ In `c2-review` you put reviewers on teach, quiz and grade.
 Which loop earned its cost and which did not?
 For each of the two, give what it cost in tokens against `c1-skills` and one thing its reviewer caught, or say that it caught nothing.
 
-TODO: your answer to prompt 2.
+I believe the feedback review loop with the grade-reviewer certainly earned it's cost.
+The skill portion used 828.1k tokens, while the skill + subagent iteration used 965.3k tokens, which is about a 16% increase. Based on my evaluation, I saw a large increase in explanation depth and clarification of misconceptions at a small cost in tokens, so I think it's appropriate to keep for now.
+
+I don't believe the lesson review loop with the lesson-reviewer agent earned it's cost. The evaluation was approximately the same (except for a slight increase in pedagogy) at a cost of double the amount of tokens ( 203.2k vs 407.4k tokens, approximately double the amount of tokens ), so I believe the next step could solve any marginal increase in pedagogy without doubling the amount of tokens used.
+
 
 ---
 

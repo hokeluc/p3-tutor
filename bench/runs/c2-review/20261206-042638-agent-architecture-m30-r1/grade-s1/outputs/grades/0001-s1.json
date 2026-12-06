@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop (model picks an action, it runs, the result comes back) is what makes it an agent. A longer prompt or bigger model just changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'the model reads the calendar by opening the booking system itself'. That's the wrong belief that the model runs tools. A model only outputs text. Here that text is a structured request naming check_calendar with 'laser cutter' and tomorrow's date. The program around it runs the tool and passes the result back. Think of a Minecraft player typing a command: the player writes it, the game engine carries it out. Read: How tool use works, Anthropic docs, \"The tool-use contract\" and \"Where tools run\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Repeating the same failing step is a loop problem, so the fix is a stopping condition. A bigger window wouldn't help since all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You said 1, with the model running the 3 tools itself. Same wrong belief as q2. The model is called once per input: the question, then each of the 3 tool results. That's 4 calls. The first three each end in one tool request and the fourth writes the answer. The program runs the tools, and those runs are not model calls. Read: How tool use works, Anthropic docs, \"The agentic loop (client tools)\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right: the result goes back to the model. Missing the why. It goes into the model's next input so the model can use it to pick its next step or write the final answer. Without that, the model never sees what the tool returned. Read: How tool use works, Anthropic docs, \"The agentic loop (client tools)\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Right: it's given a list of tools, each with a name and description, and picks the best fit. Adding the parameters would complete it. Wrong: the model doesn't remember past tool choices across sessions. Memory isn't automatic, so each session starts blank unless the program puts something into the input. Compare a Survivor player who forgets everything between seasons unless someone hands them notes. Read: How tool use works, Anthropic docs, \"The tool-use contract\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works. That page covers the descriptions part; I found no reliable reference for the memory part, which comes in the next topic."
+    }
+  ],
+  "summary": "Right: the loop is what makes an agent (q1), and loops need a stopping condition (q3). You also know the model picks tools from their descriptions (q6) and that results go back to it (q5). Work on: the model never runs anything. It only writes text, and the program runs the tools (q2, q4). Also, memory across sessions isn't automatic (q6). Next, trace one request on paper with two columns, 'model output' and 'program action', and count the model calls."
+}

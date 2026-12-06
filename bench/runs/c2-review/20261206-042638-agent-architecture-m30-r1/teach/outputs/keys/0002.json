@@ -1,0 +1,34 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls and sees only what the program sends, so a result left out of the transcript does not exist for it. Option a (recalling it) shows M3, the idea that the model remembers by itself. Option b assumes the model knows something is missing, and option d assumes the call checks for it; neither happens.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 9000,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 1,500; call 2 sends 1,500 + 500 = 2,000; call 3 sends 2,500; call 4 sends 3,000. The total is 9,000. An answer of 3,000 counts only the last call, 6,000 is 4 x 1,500 with no growth, and 7,500 counts the growth but drops the fixed block on later calls."
+    },
+    {
+      "id": "q3",
+      "answer": "Saved notes (memory stored outside the context window and read back in a later session)",
+      "accepted": ["notes", "memory between sessions", "saved notes", "a note saved from the earlier session", "persistent memory", "a memory or notes store", "a database or record of training status", "a tool that stores and reads student records", "a saved record of the student"],
+      "rationale": "The chat's transcript is gone when the session ends, so the training status has to be written to storage outside the window and read back next time. Answers like 'a bigger context window' or 'the model should remember' show M3, the idea that memory is automatic."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The cutting speed is in a large outside document, so it is found by searching the indexed manual. The certification is a small fact about this student that must outlive the chat, so it is saved as a note. Options a and d swap or misplace the two, and keeping both in the window (c) loses the certification when the session ends."
+    },
+    {
+      "id": "q5",
+      "answer": "Exact details from earlier steps, because the summary may have left them out, so later steps can be wrong.",
+      "accepted": ["it loses detail", "details can be lost", "the summary can drop an important fact", "information is lost", "loses information", "exact numbers or results from earlier steps are gone", "anything the summary left out"],
+      "rationale": "Compaction replaces the full history with a shorter one, so something is dropped and the model cannot recover it. A answer that only says 'it costs more tokens' misses the point, since the question is about what the summary does to the content."
+    }
+  ]
+}

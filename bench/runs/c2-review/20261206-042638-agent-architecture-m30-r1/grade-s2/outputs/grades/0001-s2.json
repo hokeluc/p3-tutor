@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop (model picks an action, the program runs it, the result comes back) is what makes it an agent. A longer prompt or a bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only outputs a structured request naming check_calendar and its arguments. Your program runs it. Keep this in mind for q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'no change; it will eventually fix it'. But the agent is repeating the same edit and seeing the same failure, so step 41 will look just like step 40. The loop needs a stopping condition, like a step limit that ends it and reports back so a person can step in. Read: Anthropic, \"Building effective agents\", the Agents part, on stopping conditions such as a maximum number of iterations, https://www.anthropic.com/engineering/building-effective-agents."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Right: 4 (3 tool requests plus 1 final answer), but your reason is off. The model doesn't run the tools. In each call it only asks for one, your program runs it, and the program calls the model again with the result. Read: Anthropic, \"Tool use with Claude\", how tool use works, https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, both parts are there: the result goes back in as the model's next input, and the model uses it to decide what to do next. The group-chat reply analogy fits. The model has no other way to see the result."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, but not enough. The model gets a description for each tool (name, what it does, parameters) and picks the one that fits the request. A name alone can mislead: 'check_calendar' doesn't say whether it reads availability or makes bookings. Read: Anthropic, \"Define tools\", on name, description and input_schema, https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools."
+    }
+  ],
+  "summary": "Got right: the loop defines an agent (q1), the model outputs a request and doesn't run code (q2), the model is called once per tool request plus once for the final answer (the q4 number), and results feed back as the next input (q5). To work on: (1) q3, an agent needs a stopping condition, because more steps don't help when it repeats itself (M6); (2) q4, your number was right but you said the model runs the tools, and the program runs them (M4); (3) q6, the model chooses from full tool descriptions, not just names. Next step: write a two-sentence description for your check_calendar tool, then list what the model outputs and what your program does at each step of one request. Another angle on M6: a Survivor-style challenge with a time cap. Without the cap, a stalemate never ends, and it never solves itself. Another angle on M4: the model is like a Big Brother houseguest in the diary room. They can only request something, and the producers (the program) decide and do it."
+}

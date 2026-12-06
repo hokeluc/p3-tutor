@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The makerspace assistant is on step 5 of a task. The program leaves the step 2 calendar result out of the transcript it sends. What does the model do on step 5?",
+      "options": [
+        {"id": "a", "text": "Recalls the result from when it saw it earlier"},
+        {"id": "b", "text": "Asks the program to send the result again"},
+        {"id": "c", "text": "Works as if that result never existed"},
+        {"id": "d", "text": "Stops with an error about the missing result"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "An assistant's fixed block (instructions and tool descriptions) is 1,500 tokens. The first model call sends only that block. Each step then adds 500 tokens to the transcript before the next call, and every later call re-sends the fixed block plus the whole transcript. How many input tokens are sent in total across 4 model calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student passed laser cutter training on Monday and told the assistant. The next week, in a new chat, the assistant asks them to take the training. What would the design need so the assistant already knows this in a new chat? Answer in a few words."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student writes: 'What speed should I cut acrylic at on the laser cutter? Also, I just got certified on the CNC router.' The assistant has an indexed manual and a notes store. Where should it get the speed and where should it keep the certification?",
+      "options": [
+        {"id": "a", "text": "Speed from notes; certification in the manual index"},
+        {"id": "b", "text": "Speed by searching the manual; certification saved in notes"},
+        {"id": "c", "text": "Speed from the window; certification kept in the window"},
+        {"id": "d", "text": "Speed by searching the manual; certification in the index"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "To keep a long task inside the window, the program replaces the transcript with a model-written summary. What can the assistant no longer rely on afterward, and why does that matter?"
+    }
+  ]
+}
