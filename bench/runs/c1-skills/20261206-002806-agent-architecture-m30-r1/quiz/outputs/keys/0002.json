@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In a workflow the path is written in code; in an agent the model directs its own steps. Using a model (a) or several tools (c) does not make an agent, and the number of model calls (d) is not what makes this a workflow."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "The steps cannot be predicted, so the model should choose them from what each result shows, with a step limit as a stopping condition. Three fixed searches (a) and a single call (b) cannot adapt, and stopping only when the model is satisfied (c) leaves no hard stop.",
+      "distractors": {"c": "M6"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "This is routing, a workflow pattern: the model's label is the input to a branch that the code defines, and each path's steps are set in advance. A model influencing a branch (b) or the existence of several paths (c) does not hand it the control flow, and (d) is false because the label does affect which path runs."
+    },
+    {
+      "id": "q4",
+      "answer": 400,
+      "tolerance": 0,
+      "rationale": "B takes 3 tool-request calls plus 1 answer call, 4 in all, which is 2 more than A's 2; 2 x 200 = 400. Counting B as a single call that runs all the tools itself shows M4."
+    },
+    {
+      "id": "q5",
+      "answer": "Code guarantees the check runs before every booking, while a model choosing its own steps may not always follow the instruction and could skip or misorder it.",
+      "accepted": [
+        "Code always runs the check, but the model might skip it.",
+        "The code enforces the order every time, but a model can ignore a prompt instruction."
+      ],
+      "rationale": "Full credit needs the contrast: the code path is enforced every time, and a model may not follow an instruction. Saying only that code is safer, cheaper or more predictable, without saying the model could skip or reorder the check or that code guarantees it, is partial."
+    },
+    {
+      "id": "q6",
+      "answer": "The model should direct the troubleshooting because its steps can't be known in advance, and code should fix the booking because its steps are always the same.",
+      "accepted": [
+        "Model directs the diagnosis since it varies; code fixes the booking since its steps never change."
+      ],
+      "rationale": "Full credit needs both assignments and a reason: unpredictable steps suit model control, while known, fixed steps suit code, which is more predictable and cheaper. Correct assignments with no reason are partial; reversed assignments are wrong."
+    }
+  ]
+}

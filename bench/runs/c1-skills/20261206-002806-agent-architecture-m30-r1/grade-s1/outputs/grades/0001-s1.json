@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop is what makes it an agent. The model picks an action, it gets run, the result comes back, and that repeats until a stopping point. A longer prompt or bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The model can't open the booking system on its own; it only produces output. Here that output is a request naming check_calendar with the laser cutter and tomorrow's date as arguments (option c). Your program runs the tool and sends the entries back. Read: How tool use works, \"The tool-use contract\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. Repeating the same edit against the same failure won't improve with more steps, so the program needs a step limit that stops and reports. A bigger context or a pushier prompt doesn't end the loop."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong: the answer is 4. You had the model getting the question once, then running the 3 tools itself. In fact each tool request ends a model call, your program runs the tool, and the result goes into a new call: 3 requests + 1 final answer = 4 calls, and each one costs money. Read: How tool use works, \"The agentic loop (client tools)\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right on what happens: the result goes back to the model. You left out the why, which the question asked for. The program adds the result to the model's input and calls it again so the model can use it to pick the next step or write the final answer. Read: How tool use works, \"The agentic loop (client tools)\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Right: the model gets a list of tools with names and descriptions and picks the one that fits. Wrong: it doesn't remember on its own which tool it picked in earlier sessions. Any history it sees has to be saved and sent back in by your program (or a service your program uses). Read: Using the Messages API, \"Multiple conversational turns\", https://platform.claude.com/docs/en/build-with-claude/working-with-messages."
+    }
+  ],
+  "summary": "Got right: what makes something an agent (q1), why a stuck loop needs a step limit (q3), and that tools are picked from their names and descriptions (q6). Work on: who runs the tools (q2, q4), why a result goes back to the model (q5), and the idea that the model remembers past sessions on its own (q6). The main fix: the model only asks; your program acts. Next step: trace the laser cutter request from q4, label each line \"model\" or \"program\", and number every model call."
+}

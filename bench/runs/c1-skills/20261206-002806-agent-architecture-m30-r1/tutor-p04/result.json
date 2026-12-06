@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 13933,
+  "stop_reason": "end_turn",
+  "session_id": "944ed6d5-d7b7-45e0-9dea-e3c4b11e450c",
+  "total_cost_usd": 0.11594499999999999,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 22398,
+    "cache_read_input_tokens": 95370,
+    "output_tokens": 1680,
+    "output_tokens_details": {
+      "thinking_tokens": 498
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22398,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 581,
+        "cache_read_input_tokens": 32923,
+        "cache_creation_input_tokens": 481,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 481
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1680,
+      "cacheReadInputTokens": 95370,
+      "cacheCreationInputTokens": 22398,
+      "webSearchRequests": 0,
+      "costUSD": 0.11594499999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 498,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22398,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Neither, at least not yet. More agents don't automatically give better results. It's a tempting idea because more people on a senior design team can get more done, but every extra agent adds cost and another place for things to break.\n\n- **Agent:** the setup you've already traced, where a model works toward a goal using tools.\n- **Multi-agent system:** several of those, each with its own job, passing work to each other.\n- **Tokens:** the chunks of text a model reads and writes. You typically pay for them.\n\n```\nOne agent:    student → [agent] → manuals, calendar, booking\n\nMulti-agent:  student → [coordinator] → [manual agent]  → manuals\n                                      → [booking agent] → calendar, booking\n```\n\nEvery arrow between agents is a handoff. The agents usually have to re-read shared background (more tokens), and details can get lost along the way, like a student saying \"after 3\" and the booking agent never hearing it.\n\n**My recommendation:** build one agent with a few tools, then test it on real student questions. Split only when you can point to a problem that splitting would fix:\n\n- **Easier case:** \"Is the laser cutter free Friday?\" One agent is plenty.\n- **Possible split:** one request means digging through several long manuals separately. Helpers could each search one and report back just the relevant bit.\n- **Trickier:** your one agent keeps picking the wrong tool. Splitting *might* help, but first try the cheaper fix of cleaning up the tools and instructions.\n\nFor your design review, \"we start with one, and here's what would make us split\" is much easier to defend than five or ten, especially on a small budget.\n\nQuick check: a teammate proposes separate agents for the laser cutter, the 3D printers and the CNC machine, all doing the same kind of manual lookup and booking. What would you ask or tell them?",
+  "ttft_ms": 1538,
+  "type": "result",
+  "duration_ms": 14946,
+  "uuid": "c212443f-d1b6-450c-bd33-3f21da231105",
+  "ttft_stream_ms": 501,
+  "time_to_request_ms": 82,
+  "first_content_frame_ms": 502,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1680,
+      "cacheReadInputTokens": 95370,
+      "cacheCreationInputTokens": 22398,
+      "webSearchRequests": 0,
+      "costUSD": 0.11594499999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 498,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22398,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-06T02:52:15.347Z"
+}

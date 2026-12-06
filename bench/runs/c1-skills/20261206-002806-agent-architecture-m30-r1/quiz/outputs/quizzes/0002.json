@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "The makerspace assistant: who decides the next step?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team is designing a makerspace assistant. For a booking request, your program has the model pull out the machine and time, then the program checks training, checks the calendar and books the slot, always in that order. What best describes this design?",
+      "options": [
+        {"id": "a", "text": "An agent, because a language model reads and interprets each request"},
+        {"id": "b", "text": "A workflow, because your own code decides what each next step is"},
+        {"id": "c", "text": "An agent, because the program relies on several different outside tools"},
+        {"id": "d", "text": "A workflow, because the model is only ever called a single time"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student tells your makerspace assistant that a 3D print failed. Which manual pages to search, what to ask the student and how many rounds it takes all depend on what each step turns up. Which design fits best?",
+      "options": [
+        {"id": "a", "text": "A fixed chain that always runs the same three manual searches"},
+        {"id": "b", "text": "A single model call with a much longer, detailed troubleshooting prompt"},
+        {"id": "c", "text": "A model-directed loop that only stops once the model is satisfied"},
+        {"id": "d", "text": "A model-directed loop with search tools and a firm step limit"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your makerspace assistant calls the model once to label each message as 'booking' or 'manual question'. Your code then runs the matching path, and each path is a set series of steps written in advance. What best describes the whole system?",
+      "options": [
+        {"id": "a", "text": "A workflow, because your code fixes what follows from each label"},
+        {"id": "b", "text": "An agent, because the model's chosen label picks which path runs"},
+        {"id": "c", "text": "An agent, because there is more than one path it can take"},
+        {"id": "d", "text": "A workflow, because the model's output never affects what happens next"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Compare two booking designs for your makerspace assistant. In design A, every request takes exactly 2 model calls, and your code runs the three tools. In design B, the model requests the same three tools one per call, then takes one more call to write the answer. Over 200 requests, how many more model calls does B make than A?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your makerspace assistant must never book a machine before confirming the student's training. In one or two sentences, why is running that check as a set step in your code safer than telling a model that chooses its own steps to always check first?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student asks your makerspace assistant to work out why a 3D print failed (the steps needed vary from case to case) and then book a printer for a retry (always a training check, a calendar check, then the booking). In one or two sentences, which part should the model direct, which should your code fix, and why?"
+    }
+  ]
+}

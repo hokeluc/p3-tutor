@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant makes 3 model calls for one request, and each call is sent everything from before. Call 1 has 1,600 input tokens. 400 new tokens are added before call 2, and another 2,500 new tokens before call 3. What is the total number of input tokens across all 3 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student tells your assistant they are left-handed. Your team wants a brand new session on Friday to take that into account. What is needed?",
+      "options": [
+        {"id": "a", "text": "Nothing extra, because the model recalls Monday's chat"},
+        {"id": "b", "text": "Save the fact, then load it into Friday's context"},
+        {"id": "c", "text": "Choose a model whose window is much, much larger"},
+        {"id": "d", "text": "Save the fact to disk; the model absorbs it"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks your assistant what the exact error code \"E-4172\" means on a machine. The code appears once in a long manual. Which search method is best suited to finding that passage?",
+      "options": [
+        {"id": "a", "text": "Keyword search that matches the code's exact characters"},
+        {"id": "b", "text": "Meaning-only search that ignores the code's exact characters"},
+        {"id": "c", "text": "No search; rely on the model's own training data"},
+        {"id": "d", "text": "No search; reread the student's earlier chat messages instead"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A long session is nearing the context window limit. Your program summarizes the history and continues in a fresh context that starts from that summary. What is this technique called? Answer in one word."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate says, \"Our new model's window fits every manual, so send all of them on every call.\" Your sponsor's model budget is small. What is the strongest reply?",
+      "options": [
+        {"id": "a", "text": "Agreed, since text that fits inside the window is free"},
+        {"id": "b", "text": "Agreed, since adding more text always makes answers more accurate"},
+        {"id": "c", "text": "Disagree, since the model will permanently learn the manuals anyway"},
+        {"id": "d", "text": "Disagree, since unneeded text adds cost and can hurt accuracy"}
+      ]
+    }
+  ]
+}

@@ -26,7 +26,7 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+The `tutor.md` skill change to include context prior to lessons or quizzes helped the lesson, quiz, and grading outputs the most. For example, in the second round of `c1-skills`, I requested for the tutor to ask for the knowledge context and level of familiarity of the user when starting or resuming lessons in order to not test gaps that the user had closed, as well as help fine-tune lessons and quizzes so that a user isn't constantly questioned over information they're already an expert on. This was an issue when asking about the Power of Veto competition for a reality TV show I watch called Big Brother; the tutor coached me on simple statistics instead of strategy. When I asked about traffic flow in Cities Skylines the following round, the tutor helped me fine-tune my lesson to scenario-based learning instead of explaining intersections and simple rules that I was already familiar with.
 
 ---
 

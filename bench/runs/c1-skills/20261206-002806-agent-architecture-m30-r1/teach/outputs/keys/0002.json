@@ -1,0 +1,34 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 8100,
+      "tolerance": 0,
+      "rationale": "The inputs are 1,600, then 1,600 + 400 = 2,000, then 2,000 + 2,500 = 4,500, for a total of 8,100. Answering 4,500 counts only the last call; earlier text is sent and paid for again on each call."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A new session only has what the program puts into its context, so the fact must be saved and then loaded or looked up. Saving alone does not change the model, and a larger window does not fill itself.",
+      "distractors": {"a": "M3", "c": "M7", "d": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "An exact identifier is best found by matching its characters, which is what keyword search such as BM25 does. Training data and the chat history are not the manual."
+    },
+    {
+      "id": "q4",
+      "answer": "compaction",
+      "accepted": ["compacting", "context compaction", "compact"],
+      "rationale": "Compaction summarizes the history and restarts the context from the summary. 'Summarization' alone describes part of it but is not the term asked for, so it is partial."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Every input token is paid for on each call, and recall tends to degrade as context grows, so retrieve only what is needed. Fitting in the window makes text neither free nor helpful, and reading it does not train the model.",
+      "distractors": {"a": "M7", "b": "M7", "c": "M8"}
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --rule: #e4dfd4; --accent: #9a4517; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --rule: #36332e; --accent: #eaa77a; } }
+    body { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; background: var(--bg); color: var(--text); font-family: Charter, Georgia, serif; line-height: 1.5; }
+    h2 { font-size: 1.15rem; margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    a { color: var(--accent); }
+    @media print { :root { --bg: #fff; --text: #000; --rule: #ccc; --accent: #000; } body { padding: 0; font-size: 11pt; } }
+  </style>
+</head>
+<body>
+  <h1>Context and memory</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Rule: stored information only helps once it is in the context.</p>
+
+  <h2>Where does this information go?</h2>
+  <table>
+    <tr><th>If it is...</th><th>Then...</th></tr>
+    <tr><td>Needed on every request (instructions, tools)</td><td>Keep in context, keep it short</td></tr>
+    <tr><td>Needed later in this session</td><td>Keep in the message history</td></tr>
+    <tr><td>An exact fact with an official source (training status)</td><td>Look up the record with a tool</td></tr>
+    <tr><td>Changing (calendar availability)</td><td>Check live, do not save as fact</td></tr>
+    <tr><td>Useful next session and still true then</td><td>Save as a dated note or memory, load it later</td></tr>
+    <tr><td>Part of a long document</td><td>Retrieve the relevant chunks</td></tr>
+  </table>
+
+  <h2>Input cost of one request</h2>
+  <p>Each call's input = previous input + new text. Total billed input = sum over all calls. Cost = total tokens &divide; 1,000,000 &times; price per million. Output tokens are extra; caching may lower the bill.</p>
+
+  <h2>Long sessions</h2>
+  <table>
+    <tr><td>Clear tool results</td><td>Drop bulky old results</td></tr>
+    <tr><td>Compaction</td><td>Summarize, restart from the summary (lossy)</td></tr>
+    <tr><td>Notes</td><td>Write progress outside the window, read it back</td></tr>
+  </table>
+
+  <h2>Search</h2>
+  <table>
+    <tr><td>Keyword (BM25)</td><td>Exact codes, part numbers, names</td></tr>
+    <tr><td>Semantic (embeddings)</td><td>Same meaning, different words</td></tr>
+    <tr><td>Hybrid</td><td>Both, merged</td></tr>
+  </table>
+
+  <p>Sources: <a href="https://anthropic.com/engineering/effective-context-engineering-for-ai-agents">context engineering</a>, <a href="https://docs.langchain.com/oss/python/concepts/memory">memory overview</a>, <a href="https://www.anthropic.com/news/contextual-retrieval">contextual retrieval</a>.</p>
+</body>
+</html>

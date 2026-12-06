@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is what makes it an agent: the model picks an action, it gets run, and the result comes back. A longer prompt or a bigger model only changes what a single call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only outputs a request: the tool name plus its arguments. Your program is what actually runs check_calendar and touches the booking system."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong: letting it run longer is unlikely to help. It has made the same edit and hit the same failure for 40 steps, so more steps mostly buy more of the same, and each one is another model call you pay for. The program needs a step limit that stops the loop and reports what happened, so a person can step in. Read: Building effective agents, \"Agents\" (the part on stopping conditions), https://www.anthropic.com/engineering/building-effective-agents."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is correct, and so is counting a final call for the answer. The reason is off: the model doesn't run any tool, not even one per call. In each of the first three calls it only asks for a tool; your program runs it and sends the result into the next call. The one-request-per-call limit is just this question's setup. Read: How tool use works, \"The tool-use contract\" and \"The agentic loop (client tools)\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, you gave both halves: the result goes back in as input, and the model uses it to decide what to do next (or to write the final answer). The group chat comparison works, as long as you remember your program is the one posting the reply and calling the model again."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name does help, but it's only part of what the model gets. Your program also gives it a description of each tool and its parameters, and the model matches the request against all of that. A name like check_calendar doesn't say whose calendar it checks, when to use it or what to pass in. Read: Define tools, \"Best practices for tool definitions\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools."
+    }
+  ],
+  "summary": "3 correct (q1, q2, q5), 2 partial (q4, q6), 1 wrong (q3). You have the shape of the loop and you know results go back to the model. Work on who does what: the model only requests, your program runs the tools and enforces a stop, and the model chooses tools from their descriptions. Next step: write a name, description and parameters for check_calendar, then add one sentence saying what runs it and what stops the loop if it keeps repeating."
+}
