@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 22529,
+  "stop_reason": "end_turn",
+  "session_id": "5af60b5c-4ab5-47e8-8291-97ca98446f4e",
+  "total_cost_usd": 0.1370107,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24797,
+    "cache_read_input_tokens": 98067,
+    "output_tokens": 2800,
+    "output_tokens_details": {
+      "thinking_tokens": 1287
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 24797,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 409,
+        "cache_read_input_tokens": 34376,
+        "cache_creation_input_tokens": 1428,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1428
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2800,
+      "cacheReadInputTokens": 98067,
+      "cacheCreationInputTokens": 24797,
+      "webSearchRequests": 0,
+      "costUSD": 0.1370107,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1287,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24797,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Think of a Big Brother houseguest.\n\nThe houseguest is locked in the house. No phone, no internet, no going to the store. They can only think, talk and write on paper. That's the model: it works with text and can't touch anything outside.\n\nThe producers hand the houseguest a sheet of things they can request. Each line says what the request does and what details it needs. For example: \"Grocery request: tell us the item and how many.\" That sheet is the tool list, and the descriptions are the only thing the houseguest knows about each option. They've never seen the producers' side of the wall.\n\nWhen the houseguest wants something, they write a slip: \"Grocery request: oat milk, 2.\" They don't go shopping. They only write the request.\n\nThe producers read the slip, do the errand, and slide the result back under the door. The houseguest reads it and decides what's next: another slip, or just talking to the other houseguests. In an agent, the producers are your program, and the houseguest's talking is the final answer.\n\nWhere it breaks down: the houseguest remembers the last hour on their own. A model doesn't. Each time, the program hands it the whole stack again: the sheet, the slips and the results so far.\n\nQuick check, using the analogy: if a houseguest writes a slip for something that isn't on the sheet, what should the producers do?",
+  "ttft_ms": 1266,
+  "type": "result",
+  "duration_ms": 22713,
+  "uuid": "78b381f4-8f40-4fb6-abfe-2a1474fba8ac",
+  "ttft_stream_ms": 833,
+  "time_to_request_ms": 76,
+  "first_content_frame_ms": 834,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 2800,
+      "cacheReadInputTokens": 98067,
+      "cacheCreationInputTokens": 24797,
+      "webSearchRequests": 0,
+      "costUSD": 0.1370107,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1287,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 24797,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-06T18:33:35.241Z"
+}

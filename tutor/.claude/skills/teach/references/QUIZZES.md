@@ -13,6 +13,18 @@ Each item tests one thing that matters for the objective, at the learner's level
 - Take the next number in `quizzes/`; the key gets the same number in `keys/`.
 - Every item serves the requested objective and carries its id.
 
+## Scenario quizzes
+
+When meeting the objective means applying ideas to a situation, such as diagnosing, fixing, designing or deciding, and the best action depends on the circumstances, build the quiz around one running scenario.
+When the objective is mainly facts, definitions or separate calculations, write independent items.
+
+- Invent one concrete case with about three distinct problems that together cover the objective's core.
+- Keep the requested number of items. Spread them across the problems so every problem gets at least one, and order them so the learner works from diagnosis toward resolution.
+- Name the case in the quiz's title. Introduce it in the first stem in two or three plain sentences.
+- Every stem still stands on its own, as `FORMATS.md` requires: name the case and restate, in one short sentence, the facts that item depends on.
+- Build on the case by adding a new fact or development in a later stem. Never let that addition reveal an earlier item's answer, and never make an item depend on the learner having answered an earlier one correctly.
+- Give the details that decide the answer and leave out color that does not.
+
 ## Choosing item types
 
 - `mcq` when the wrong answers are predictable: each distractor is a misconception or a typical error, so a wrong pick tells you something.

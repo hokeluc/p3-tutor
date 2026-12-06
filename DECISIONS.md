@@ -50,7 +50,7 @@ I don't believe the lesson review loop with the lesson-reviewer agent earned it'
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+The lesson improved in terms of pedagogy and alignment with the learning goal, but splitting the teach job cost 186% the amount of tokens as c2-skills (2.28m tokens used vs 1.22m.) I wouldn't pay that price again, but if I could keep some of the teaching subagents from the split stage and remove some of the teaching reviewer subagents from last stage and still get the same or similar level of performance, I would.
 
 ---
 

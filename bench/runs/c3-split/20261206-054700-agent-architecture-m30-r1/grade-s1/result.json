@@ -1,0 +1,170 @@
+{
+  "duration_api_ms": 71574,
+  "stop_reason": "end_turn",
+  "session_id": "b3b46e29-71cd-4e1b-8628-90476f1d2153",
+  "total_cost_usd": 0.33499579999999995,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 36106,
+    "cache_read_input_tokens": 347721,
+    "output_tokens": 8893,
+    "output_tokens_details": {
+      "thinking_tokens": 600
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 36106,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 767,
+        "cache_read_input_tokens": 45598,
+        "cache_creation_input_tokens": 1515,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1515
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 10469,
+      "cacheReadInputTokens": 367994,
+      "cacheCreationInputTokens": 50962,
+      "webSearchRequests": 0,
+      "costUSD": 0.3231094,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 623,
+      "cacheCreationEphemeral5mInputTokens": 14856,
+      "cacheCreationEphemeral1hInputTokens": 36106,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14344,
+      "outputTokens": 904,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0118864,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 138,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01FkVbfjzuH1yFrJtentcPBx",
+      "tool_input": {
+        "command": "cd /private/var/folders/f8/g82qkh6j4hz6ktdt3_b7jcr00000gn/T/p3-xxvsn2ou; mkdir -p grades; cat > grades/0001-s1.json <<'EOF'\n{\n  \"quiz\": \"0001\",\n  \"submission\": \"s1\",\n  \"items\": [\n    {\n      \"id\": \"q1\",\n      \"verdict\": \"correct\",\n      \"misconception\": null,\n      \"feedback\": \"Correct. The loop is the defining part: the model picks an action, the program runs it, the result comes back, repeat. A longer prompt or bigger model only changes what one call can do.\"\n    },\n    {\n      \"id\": \"q2\",\n      \"verdict\": \"wrong\",\n      \"misconception\": \"M4\",\n      \"feedback\": \"You picked (a), that the model reads the calendar by opening the booking system itself. It can't: the model only produces text. Here that text is a structured request naming check_calendar with 'laser cutter' and tomorrow's date, and the program around it runs the tool and hands back the result. It's tempting because the whole thing looks like one smooth step from the outside. Correct answer is (c). Read: How tool use works, \\\"the tool use round trip\\\" (model returns a tool_use request, your application executes it), https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.\"\n    },\n    {\n      \"id\": \"q3\",\n      \"verdict\": \"correct\",\n      \"misconception\": null,\n      \"feedback\": \"Correct. Same failing feedback 40 times means more steps add nothing. A step limit ends the loop and reports back to a person. A bigger window wouldn't help since all 40 steps already fit.\"\n    },\n    {\n      \"id\": \"q4\",\n      \"verdict\": \"wrong\",\n      \"misconception\": \"M4\",\n      \"feedback\": \"You answered 1, saying the model runs the 3 tools itself. It doesn't: the program runs them. Each model call ends in one tool request or the final answer, so you get 3 requests + 1 final answer = 4 calls. Count one call per input the model receives: the question plus three tool results. Read: How tool use works, the loop section (repeat while the model asks for a tool; each tool result goes into a new request), https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.\"\n    },\n    {\n      \"id\": \"q5\",\n      \"verdict\": \"partial\",\n      \"misconception\": null,\n      \"feedback\": \"Right: it sends the result back to the model. Missing: the why. The result goes into the model's next input and the model is called again, so it can use the result to pick its next step or write the final answer. Without that, the model never learns what the tool returned. Read: How tool use works, \\\"return the result\\\" step, https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.\"\n    },\n    {\n      \"id\": \"q6\",\n      \"verdict\": \"partial\",\n      \"misconception\": \"M3\",\n      \"feedback\": \"Right: the model is sent a list of tools, each with a name and description, and picks the one that fits. Wrong: that it 'remembers on its own' which tool it picked in earlier sessions. A model keeps nothing between sessions; memory only exists if the program saves it and puts it back into the input. Each choice is made fresh from the descriptions in front of it. Read: How tool use works, \\\"define tools\\\" step (names, descriptions, input schemas), https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.\"\n    }\n  ],\n  \"summary\": \"Got right: the agent loop is what makes an agent (q1), a step limit is the right safeguard against a stuck loop (q3), the model picks tools from names and descriptions (q6), and results go back to the model (q5). To fix: the model never runs tools. It only writes a request; the program runs the tool and makes a new model call with the result. That error cost you q2 and q4. Also, the model doesn't remember across sessions by itself; that matters for your next topic, memory. Next step: re-trace the laser cutter request and mark each line as 'model output' or 'program action', then count the model calls.\"\n}\nEOF\ncat > learning-records/0003-the-program-runs-the-tools.md <<'EOF'\n# The program runs the tools; the model only requests them\n\nQuiz 0001 (s1) shows Riley holds the loop's shape (q1) and the step-limit safeguard (q3), and knows the model chooses tools from descriptions (q6). Riley still believes the model runs the tools itself (M4), so counts one model call for a three-tool run (q4) and thinks the model opens the booking system (q2). Riley also thinks the model remembers earlier sessions on its own (M3), and could not say why results go back to the model (q5).\n\n**Evidence:** quiz 0001, submission s1, items q2, q4, q5, q6.\n\n**Implications:** Fix M4 before context and memory: every step is a separate model call and the program does the running. Introduce memory as something the program saves and re-inserts, to correct M3. Submission s2 (spaced retake) is still ungraded.\nEOF\npython3 - <<'EOF'\np='NOTES.md'\ns=open(p).read()\ns=s.replace(\"\"\"  Neither attempt has been graded yet.\"\"\",\"\"\"  s1 is graded (`grades/0001-s1.json`): loop and step limit understood; open misconceptions M4 (the model runs the tools itself) and M3 (the model remembers earlier sessions on its own); weak on why results go back to the model. s2 is not graded yet.\"\"\")\ns=s.replace(\"\"\"- The agent loop at a high level: the model asks for an action, the action is carried out, the result comes back, and this repeats until it is done (learning record 0002).\"\"\",\"\"\"- The agent loop at a high level: the model asks for an action, the action is carried out, the result comes back, and this repeats until it is done (learning record 0002).\n- A step limit is the safeguard against a stuck loop; the model picks tools from their names and descriptions (quiz 0001 s1).\"\"\")\ns=s.replace(\"\"\"## Working notes\"\"\",\"\"\"## Open misconceptions\n- M4: believes the model runs the tools itself, so each tool run is not seen as a separate model call (learning record 0003).\n- M3: believes the model remembers earlier sessions automatically.\n\n## Working notes\"\"\")\nopen(p,'w').write(s)\nEOF"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_014mGorxNF6aCgmgpB3qbZ5P",
+      "tool_input": {
+        "command": "cd /private/var/folders/f8/g82qkh6j4hz6ktdt3_b7jcr00000gn/T/p3-xxvsn2ou; python3 -I - <<'EOF'\nimport json\np='grades/0001-s1.json'\nd=json.load(open(p))\nrep={\n 'q2':('the round trip where the model returns a tool request and your application executes it','\"The tool-use contract\"'),\n 'q4':('the loop (repeat while the model asks for a tool; each result goes into a new request)','\"The agentic loop (client tools)\"'),\n 'q5':('the step that returns the tool result','\"The agentic loop (client tools)\"'),\n 'q6':('the step that defines tools (names, descriptions, input schemas)','\"User-defined tools (client-executed)\"'),\n}\nfor it in d['items']:\n    if it['id'] in rep:\n        a,b=rep[it['id']]\n        assert a in it['feedback']\n        it['feedback']=it['feedback'].replace(a,b)\nd['summary']=d['summary'].replace(\"Next step:\",\"Another way to see it: it's like Minecraft, where you type a command but the server is what places the block. The model types the command; the program is the server. Next step:\")\njson.dump(d,open(p,'w'),indent=2)\nEOF\npython3 -c \"import json;json.load(open('grades/0001-s1.json'))\" && echo ok"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 1
+    },
+    "started_in_background": 1,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grade-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I graded s1 and wrote `grades/0001-s1.json`. I also added learning record `0003-the-program-runs-the-tools.md` and updated `NOTES.md`.\n\n**Review caveat:** the grade-reviewer ran before the grades file existed, so it couldn't check the grades. It did read the tool-use source page. I used its section names for the references and added the Minecraft analogy it suggested. I did not run a second review, since the instructions say not to.\n\n**Score: 2 correct, 2 partial, 2 wrong.** s2 is still ungraded.\n\n**What you got right**\n- **q1:** the loop is what makes an agent.\n- **q3:** a step limit is the right safeguard against a stuck loop.\n- **q5 (half):** the result goes back to the model.\n- **q6 (half):** the model picks a tool from the names and descriptions it's given.\n\n**What to work on**\n- **M4:** you think the model runs the tools itself. It only writes a request, and the program runs the tool and calls the model again. This cost you q2 and q4.\n- **M3:** in q6 you said the model remembers its earlier tool choices across sessions. It doesn't. Memory only exists if the program saves it and puts it back into the input.\n\n**Another way to see M4:** in Minecraft you type a command, and the server is what places the block. The model types the command, and the program is the server.\n\n**Brush up**\n- **q2** (the model outputs a request, not calendar data): Read: How tool use works, \"The tool-use contract\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works\n- **q4** (3 requests + 1 final answer = 4 model calls, not 1): Read: same page, \"The agentic loop (client tools)\"\n- **q5** (the result goes back so the model can pick its next step or answer): Read: same page, \"The agentic loop (client tools)\"\n- **q6** (no memory across sessions unless the program supplies it): Read: same page, \"User-defined tools (client-executed)\". That page says nothing about memory, so I found no reliable reference for the memory part.\n\nI opened no lesson for any of these, because the workspace has no `lessons/` folder.\n\n**Next step:** re-trace the laser cutter request, label each line \"model output\" or \"program action\", then count the model calls. After that, move on to context and memory.",
+  "ttft_ms": 1474,
+  "type": "result",
+  "duration_ms": 60992,
+  "uuid": "3fd5edf0-cf4b-47b4-8340-79488e3020b9",
+  "ttft_stream_ms": 1103,
+  "time_to_request_ms": 109,
+  "first_content_frame_ms": 1103,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 28,
+      "outputTokens": 10469,
+      "cacheReadInputTokens": 367994,
+      "cacheCreationInputTokens": 50962,
+      "webSearchRequests": 0,
+      "costUSD": 0.3231094,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 623,
+      "cacheCreationEphemeral5mInputTokens": 14856,
+      "cacheCreationEphemeral1hInputTokens": 36106,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14344,
+      "outputTokens": 904,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0118864,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 138,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-06T05:56:51.243Z"
+}

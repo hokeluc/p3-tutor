@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is the structure: the model picks an action, the program runs it, the result comes back. A longer prompt or a bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model only writes a structured request: the tool name plus arguments. The program runs the tool. That split matters again in q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked \"no change, it will eventually fix the bug.\" This agent gets the same failing result every step, so step 41 will look like step 40 and it won't get out on its own. The fix is a stopping condition, like a step limit that ends the loop and reports back to a person. Read: Anthropic, \"Building effective agents\", the \"Agents\" section on stopping conditions, https://www.anthropic.com/research/building-effective-agents."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your 4 is right, but your reason isn't, so this is partial. You wrote that the model runs each tool itself. It doesn't: each call ends with one tool request, the program runs the tool, and the result goes back in for the next call. So 4 is 3 requests plus 1 final answer. Read: Claude docs, \"How tool use works\", the agentic loop (client tools), https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, both parts: the result goes back in as the model's next input, and the model uses it to decide its next step. The group chat comparison fits, with one detail: the model has no memory of its own, so the program sends everything again on each call."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, not all of it. The model works from the whole description: name, what the tool does and its parameters. check_calendar alone doesn't tell it that the tool needs a machine and a date. Read: Claude docs, \"Define tools\", writing tool descriptions, https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools."
+    }
+  ],
+  "summary": "Got right: the agent loop (q1), what the model outputs when it uses a tool (q2), and what happens to a tool result (q5). To fix: (1) an agent needs a stopping condition, because repeating won't fix itself; (2) the program runs tools, not the model, so a model call ends at the request; (3) the model picks tools from full descriptions, not just names. Another way to see it. M4, in Cities: Skylines terms: the model is the mayor who signs a \"build road here\" order, and the city's crews build it. Each signed order is one model call, so 3 orders plus 1 final report is 4 calls, and the crews' work never counts as a call. M6, as a trace: if every step returns the same \"test failed\" message, step 41's input is the same as step 40's, so nothing in the loop can change the outcome. Only a rule outside the model, like \"stop at 40 steps\", can end it. Next step: redo q3, q4 and q6 from memory in a few days, after reading the references above."
+}

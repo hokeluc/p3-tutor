@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks the makerspace assistant about the laser cutter, then follows up with \"and is it free Saturday?\". The assistant answers as if the first question was never asked. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The calendar tool failed during the first call and returned an error"},
+        {"id": "b", "text": "The model's training data ended before the laser cutter was bought"},
+        {"id": "c", "text": "The program sent the new message without the earlier history"},
+        {"id": "d", "text": "The system prompt was long enough to push out the first question"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The assistant's loop makes 5 model calls. Everything except one tool result takes 2 units of context per call. A tool result of 6 units is added before call 3 and stays in the history for the rest of the loop. Adding the sizes of all 5 calls, how many units does the request cost in total?",
+      "unit": "units"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks how to change the laser cutter's lens. The manual chapter is 20 pages, and the answer is in one paragraph. For the project's budget and answer quality, what should the program load into the window?",
+      "options": [
+        {"id": "a", "text": "The whole chapter, since the model ignores text that does not matter"},
+        {"id": "b", "text": "Every manual, so that the model can choose what it needs"},
+        {"id": "c", "text": "Nothing, since the model already holds the manuals in training"},
+        {"id": "d", "text": "Only the relevant section, since extra text costs more and distracts"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student passes laser cutter training on Monday and returns to the makerspace assistant the following week. In one sentence, what must your program do so that the assistant knows about the training?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student's note file has grown to 30 pages of old chat logs. Every visit now loads it all, and each visit costs far more. What is the best fix?",
+      "options": [
+        {"id": "a", "text": "Load the file once and never load the student's notes again"},
+        {"id": "b", "text": "Keep only short dated facts, such as trainings passed and bookings"},
+        {"id": "c", "text": "Add all the machine manuals to the file so one load covers everything"},
+        {"id": "d", "text": "Move the chat logs into the system prompt so they are sent once"}
+      ]
+    }
+  ]
+}

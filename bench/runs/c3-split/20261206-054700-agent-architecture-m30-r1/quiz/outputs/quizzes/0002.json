@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent? Deciding for the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Two designs handle the request \"Book the laser cutter tomorrow at 3 pm\" for the makerspace assistant. Design X: code runs extract details, check calendar, book, confirm, in that order every time. Design Y: the model gets the same tools and, after each result, chooses which tool to call next or to stop. Which statement is correct?",
+      "options": [
+        {"id": "a", "text": "X is the agent, because it finishes the booking from start to end"},
+        {"id": "b", "text": "Y is the workflow, because it uses the same tools that X uses"},
+        {"id": "c", "text": "Y is the agent, because the model chooses each next step itself"},
+        {"id": "d", "text": "Both are agents, because both call a model and both use tools"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The makerspace assistant's booking feature runs extract details, check calendar, book, confirm, in that fixed order, with the model writing the text at some steps. Which single change would hand control of the steps over to the model?",
+      "options": [
+        {"id": "a", "text": "Improve the prompt that makes the model extract the machine and time"},
+        {"id": "b", "text": "Add a check in the code that the slot is free just before booking"},
+        {"id": "c", "text": "Send the confirmation from a template instead of model-written text"},
+        {"id": "d", "text": "Let the model pick the next tool after each result, or choose to stop"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these makerspace assistant jobs most needs the model to own the control flow, because the right next step depends on what the previous step returned?",
+      "options": [
+        {"id": "a", "text": "Diagnosing a failed print, where the next lookup depends on the last result"},
+        {"id": "b", "text": "Booking a laser cutter slot that the student has already named and confirmed"},
+        {"id": "c", "text": "Sending the same reminder email the evening before every booked session"},
+        {"id": "d", "text": "Checking a student's training record before a booking is accepted"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In the makerspace assistant's booking feature the steps are always the same. Give one reason a fixed workflow can be a better choice than an agent there."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your team's budget allows 1,500 model calls per month for bookings, and every call costs about the same. The fixed-workflow booking feature makes 2 model calls per booking. The agent version averages 5 model calls per booking. How many more bookings per month can the workflow afford than the agent version?",
+      "unit": "bookings"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate says: \"Agents are more capable, so we should build the whole makerspace assistant as one agent.\" Which reply best fits the tradeoff between workflows and agents?",
+      "options": [
+        {"id": "a", "text": "Agree; an agent adapts to any request, so fixed steps are never needed"},
+        {"id": "b", "text": "Disagree; fixed steps suit predictable parts, an agent suits open-ended ones"},
+        {"id": "c", "text": "Agree; one agent is cheaper because it needs no code for the steps"},
+        {"id": "d", "text": "Disagree; workflows are better everywhere because they never make errors"}
+      ]
+    }
+  ]
+}

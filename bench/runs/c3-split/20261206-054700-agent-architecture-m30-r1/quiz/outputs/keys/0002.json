@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Who owns the control flow decides it: in X, code fixes the order of steps (a workflow); in Y, the model picks each next step (an agent). Finishing a task (a), sharing tools (b), and calling a model or using tools (d) do not make a system an agent; both kinds can do all of those."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "Control passes to the model only when it chooses the next step, or when to stop. A better prompt (a), an extra code check (b) and a template (c) change what happens inside a step or add a step, but code still fixes the order, so it stays a workflow."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Diagnosis could need a manual search, another search or a question back to the student, depending on each result, so the model has to choose the steps. Booking a named slot, a reminder email and a training-record check follow the same steps every time, so code can own them."
+    },
+    {
+      "id": "q4",
+      "answer": "The steps are known, so code can run them with fewer model calls, which costs less and is more predictable.",
+      "accepted": [
+        "It is cheaper",
+        "It costs less because it makes fewer model calls",
+        "It is more predictable and easier to test",
+        "The steps never change so the model does not need to decide them",
+        "Fewer model calls, lower cost",
+        "More reliable and predictable"
+      ],
+      "rationale": "When the steps never change, letting the model decide them adds cost (extra model calls) and risk (it may skip or repeat a step) for no gain. Any of lower cost, predictability, reliability or easier testing is a full answer. Saying a workflow is smarter, or an agent is less capable, is wrong."
+    },
+    {
+      "id": "q5",
+      "answer": 450,
+      "tolerance": 0,
+      "rationale": "The workflow handles 1,500 / 2 = 750 bookings and the agent handles 1,500 / 5 = 300, so the difference is 750 - 300 = 450. This is the budget cost of letting the model own steps that code could have fixed. Answering 600 comes from subtracting the calls per booking and multiplying by 200, which is not what the stem asks."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "Agents trade cost and predictability for flexibility, so they pay off only where the steps cannot be known ahead; fixed workflows fit the known parts. Agents do not make fixed steps unnecessary (a), are usually costlier, not cheaper (c), and workflows are not error-free (d)."
+    }
+  ]
+}

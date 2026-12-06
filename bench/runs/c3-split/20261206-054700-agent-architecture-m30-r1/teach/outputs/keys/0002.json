@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model keeps nothing between calls, so the program must resend the history each call. If only the new message goes out, the model has no sight of the first question. A tool failure, old training data or a long system prompt would not make the model act as if the first question never happened."
+    },
+    {
+      "id": "q2",
+      "answer": 28,
+      "tolerance": 0.5,
+      "rationale": "Calls 1 and 2 carry 2 each, which is 4. Calls 3, 4 and 5 carry 2 + 6 = 8 each, which is 24, because the result stays in the history and is resent. Total 28. An answer of 22 counts the tool result once, and 10 leaves it out."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Loading only the needed section costs less and avoids context rot. Loading the whole chapter or every manual pays for text that is resent each call and dilutes the relevant paragraph. The manuals are not held in training, so loading nothing fails."
+    },
+    {
+      "id": "q4",
+      "answer": "Save the status as a note and load it into the new window",
+      "accepted": ["Store it in a file or database and read it into the context next visit", "Save the training status outside the window and load it into the next session's window", "Write the training status to a notes file and put it in the window at the next visit", "save it as a note and read it back into the context next time"],
+      "rationale": "The old window is gone, so the program must save the status outside the window and read it back into the new one. A response that says the model remembers it by itself, or that gives only the save or only the load, is incomplete."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Notes are re-read into the window each session, so they should hold small dated facts. Raw chat logs are large and mostly noise. Adding manuals makes the file bigger, never loading the notes again defeats their purpose, and the system prompt is sent on every call, so it would cost more."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    body { max-width: 42rem; margin: 0 auto; padding: 2rem 1rem; font-family: Charter, Georgia, serif; line-height: 1.5; color: #1f1d1a; background: #fffdf8; }
+    @media (prefers-color-scheme: dark) { body { color: #e9e5dc; background: #171614; } }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid #8884; }
+    h1 { font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 1</a>. Sources: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic Engineering</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude Platform Docs</a>.</p>
+  <table>
+    <tr><th>Term</th><th>Meaning</th><th>Design use</th></tr>
+    <tr><td>Token</td><td>A chunk of text; usage is billed in tokens</td><td>Count tokens per call and calls per request</td></tr>
+    <tr><td>Context window</td><td>All text the model sees in a call, including its reply</td><td>Resent every call; keep it small</td></tr>
+    <tr><td>Context rot</td><td>Accuracy and recall fall as the window fills</td><td>Do not paste all manuals in</td></tr>
+    <tr><td>Compaction</td><td>Summarize the history and continue from the summary</td><td>Within a session; keep day, booking, open issues</td></tr>
+    <tr><td>Notes</td><td>Small facts saved outside the window, read back later</td><td>Between sessions; training status with dates</td></tr>
+    <tr><td>Retrieval</td><td>Load only the needed piece of a large store</td><td>Manuals; up front or just in time</td></tr>
+  </table>
+  <p><strong>Cost rule:</strong> a result of size T loaded before call k, in a loop of N calls, is sent (N - k + 1) times.</p>
+</body>
+</html>

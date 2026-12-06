@@ -17,18 +17,19 @@ Each lesson gives the learner a single tangible win they can build on, in their 
 
 The learner asked for a number of minutes: that is the time they set aside, so fill it and do not overrun it.
 When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
-`FORMATS.md` gives the estimate the bench uses, visible words divided by 150, and it is a fair planning rule too.
+Reading is only part of that time: the learner also studies figures, answers questions and works tasks.
 
-- Budget about 150 words of visible text per requested minute, counting everything the learner reads, practice and captions included: about 1,500 words for 10 minutes, 4,500 for 30 and 9,000 for 60.
+- Budget about 100 words of visible text per requested minute, counting everything the learner reads, practice and captions included: about 1,000 words for 10 minutes, 3,000 for 30 and 6,000 for 60.
+  Treat this as a ceiling for the text. The rest of the time goes to figures and practice.
 - Before writing, split the budget into sections.
   For a 30-minute lesson, a plan might look like this:
 
   | Part | Words |
   |---|---|
-  | Opening: the win, why it matters for the mission, a warm-up recall question | 300 |
-  | Four to six sections, each one idea: explanation, example, practice check | 600 to 800 each |
-  | A worked example, then a practice task the learner does with the steps faded | 600 |
-  | Summary, a prompt to explain it in their own words, where to go next | 300 |
+  | Opening: the win, why it matters for the mission, a warm-up recall question | 250 |
+  | Four or five sections, each one idea: example, figure, short explanation, practice check | 350 to 500 each |
+  | A worked example, then a practice task the learner does with the steps faded | 450 |
+  | Summary, a prompt to explain it in their own words, where to go next | 200 |
 
 - Write each section to its budget; you cannot count words exactly, so the plan is how you hit the length.
 - If the objective is too big for the time, teach its core well and say what the next lesson will cover.
@@ -45,6 +46,18 @@ When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes
 6. **Summary:** the key ideas in three to five lines, and a prompt to explain the main idea in their own words before moving on.
 7. **Go further:** the primary source, the single most high-quality, high-trust resource you found, to read or watch next; two to four other sources you cited; and a community where they can test the skill (see Wisdom below).
 8. **Closing:** a reminder that they can ask you follow-up questions in the chat about anything unclear, and that a short quiz on this lesson is ready when they are.
+
+## Writing the prose
+
+Dense, padded text is a barrier to starting the lesson. Let the figures and practice questions carry the main ideas, and keep the text around them short.
+
+- **Set the scene before using it.** Before any story, quote or analogy, say in plain words what real system the learner is looking at, who is using it, and what question this section answers.
+- **One running scenario.** Introduce it once, fully, and reuse it. Do not start a new character or setting in each section.
+- **One analogy at most per idea,** and only after the real thing has been named. State what each part of the analogy stands for right away, and do not keep writing in the analogy afterward.
+- **Short paragraphs:** one point each, at most three sentences. Use a list or table for parts, steps and comparisons.
+- **Say each thing once.** Do not restate a figure, table or example in the paragraph after it.
+- **Cut side details,** such as beta features, exact vendor figures and asides the objective does not need.
+- **Write the way a person explains something to a classmate:** direct statements and ordinary words. Avoid staged openers, "not X, but Y" contrasts, groups of three used for rhythm, punchy closing lines and em dashes.
 
 ## Knowledge and skills
 
@@ -105,6 +118,7 @@ Check the lesson once against this list, and fix anything that fails:
 - `<meta name="p3-minutes">` holds the requested minutes and `<meta name="p3-objective">` the objective id.
 - No stylesheet, script, font or image comes from the web.
 - The length is near the budget, judging by your section plan.
+- Reread the prose as a first-time reader: every scenario is introduced before it is used, no passage needs a second read, and any sentence that repeats a figure or adds nothing is cut.
 - Every external link came from this session's search results or fetched pages.
 - The practice questions are not the quiz items, and the lesson gives away no quiz answer.
 - The lesson opens with the win and closes with the primary source and the reminder to ask you questions.

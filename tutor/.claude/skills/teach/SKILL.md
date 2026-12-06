@@ -1,6 +1,6 @@
 ---
 name: teach
-description: Teach, tutor, quiz and grade the learner in this workspace - a lesson of the requested length as a beautiful HTML page with a short quiz and key, answers to the learner's questions in the chat, quizzes with answer keys, and grades with feedback on submissions; use it for every request from the learner here.
+description: Teach the learner in this workspace - a lesson of the requested length as a beautiful HTML page with a short quiz and key; use it for requests for a lesson; the quiz, grade and tutor skills handle quizzes, grading and questions.
 argument-hint: "What would you like to learn, or what should I do?"
 ---
 
@@ -30,8 +30,8 @@ When unsure between teach and tutor, it is tutor: answer in the chat, and offer 
 When the learner submits a complete set of answers to a quiz you gave them in the chat, or asks you to grade their answers, that is a grade request: record the answers as a submission, as `FORMATS.md` shows, and grade it.
 A learner who offers one answer to check, confirm or rule out before handing a quiz in is making a tutor request: do not write a submission or grade it.
 
-A request that says what to do gets done now, without stopping to ask first.
-Put any question you have for the learner at the end of your final message, since there may be no one to answer it before the session ends.
+A request that says what to do gets done now, without stopping to ask first, except for the check in "Check where the learner is" in `.claude/skills/tutor/SKILL.md`: do that check before you search or write a lesson.
+Otherwise, put any question you have for the learner at the end of your final message, since there may be no one to answer it before the session ends.
 
 ## The workspace
 
@@ -113,43 +113,36 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
    When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes, declare it in `p3-minutes`, and say in your message that the learner can ask for a shorter or longer lesson.
 2. **Find the knowledge:** search the web for high-trust sources on exactly this objective, read the best two or three, and choose the single best one as the lesson's primary source.
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
-3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
-4. **Write the lesson** to `lessons/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
-5. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
-6. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-7. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
+3. **Plan the lesson:** start the `lesson-planner` subagent with the Agent tool.
+   Its task message names the objective and its id, the requested minutes and the primary source, since the planner does not see this conversation.
+   Wait for its report, then read `drafts/plan.md`.
+   Drafts and plans go in `drafts/`, never in `lessons/`.
+   Then have the plan checked for focus: start the `focus-reviewer` subagent with the Agent tool.
+   Its task message gives the learner's request word for word, with everything they said about what they know, and names `drafts/plan.md`.
+   Wait for its report, and revise the plan yourself in `drafts/plan.md` for every finding you agree with.
+   Do not run a second pass.
+4. **Write the lesson** to `lessons/NNNN-<slug>.html` by following the plan section by section, to its word budgets, and `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
+   Write the file once, with the file-writing tool.
+5. **Have the lesson reviewed:** start the `lesson-reviewer` subagent with the Agent tool.
+   Its task message names the lesson file, the objective and the requested minutes, since the reviewer does not see this conversation.
+   Wait for its report before you go on.
+   Fix every finding you agree with in the lesson, keeping its length inside the budget, and ignore a finding that is wrong. Do not review a second time.
+6. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions, and have it reviewed as `.claude/skills/quiz/SKILL.md` describes.
+7. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+8. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
 
 ## Quiz
 
-Read `references/QUIZZES.md`, the lessons on the objective, and the earlier quizzes, keys and grades.
-
-1. Pin down the objective, its id and the number of items asked for.
-2. Find the objective's core in its lessons or, when there are none, in a high-trust source you search for and read.
-3. Write the quiz to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, exactly as `FORMATS.md` shows.
-4. Answer every item yourself from its stem alone, then rewrite any item that lacks a single defensible answer.
-5. Finish with a short message that the quiz is ready, without the answers.
-
-When the learner wants to take a quiz in the chat, show its title, stems and options, never anything from `keys/`, and collect their answers.
+Read `.claude/skills/quiz/SKILL.md` and follow it.
 
 ## Grade
 
-Read `references/GRADING.md`, the quiz, its key, the submission, and the lesson the quiz is on if there is one.
-
-1. Grade every item: a verdict, the misconception if the response shows one, and feedback written for this learner.
-2. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows.
-3. Write a learning record for what the grades show, an understanding or a misconception to work on, in the format in `references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
-4. Finish with the summary and the one next step.
+Read `.claude/skills/grade/SKILL.md` and follow it.
 
 ## Tutor
 
-Read `references/TUTORING.md`, then whatever the message is about: a lesson, a quiz item, a grade.
-
-1. Answer the message at the learner's level, the way `PREFERENCES.md` asks, tied to the mission.
-2. Never hand out a quiz answer, whether it is in `keys/` or you worked it out; coach the learner's own reasoning instead, as `references/TUTORING.md` describes.
-3. Correct a misconception or a false premise plainly and kindly before anything else.
-4. Note new preferences and what you learned about the learner in `NOTES.md`, and write a learning record when the learner showed real understanding or told you what they already know.
-5. Your reply is your final message: write any files before it, never after it.
+Read `.claude/skills/tutor/SKILL.md` and follow it.
 
 ## Records
 

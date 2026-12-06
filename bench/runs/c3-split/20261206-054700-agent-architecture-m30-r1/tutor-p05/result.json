@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 14911,
+  "stop_reason": "end_turn",
+  "session_id": "afbabdb7-d996-4645-8c54-0d9f1c2a2322",
+  "total_cost_usd": 0.11278450000000001,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 22031,
+    "cache_read_input_tokens": 63785,
+    "output_tokens": 1827,
+    "output_tokens_details": {
+      "thinking_tokens": 338
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22031,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 612,
+        "cache_read_input_tokens": 32306,
+        "cache_creation_input_tokens": 732,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 732
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1827,
+      "cacheReadInputTokens": 63785,
+      "cacheCreationInputTokens": 22031,
+      "webSearchRequests": 0,
+      "costUSD": 0.11278450000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 338,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22031,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 8,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your premise is partly right. Labs do use RL to make models better at tool use. But that's why the model you'll call is already good at it. Training your own isn't the lever for your project, and it's outside your mission. A full derivation needs policy gradients and advantage estimation, which you haven't met yet. Here's the honest short version.\n\n**What PPO does:** the model tries a task, gets a reward (say, +1 if the booking was correct), and its weights get nudged toward the actions that scored well. The risk is that one big update wrecks the model. PPO's fix is to cap how far each update can move it:\n\nL = E[ min( r·A, clip(r, 1−ε, 1+ε)·A ) ]\n\n- **r** = new model's probability of an action ÷ old model's probability.\n- **A** = how much better than expected that action turned out.\n- **clip** = once r drifts more than ε (about 0.2) from 1, the gain stops growing, so the model can't overreact.\n\n**What this leaves out:** where the gradient comes from, how A is estimated, and the KL penalty. All of that sits under the math you've scoped out.\n\n**Why it's wrong for your assistant:**\n- You'd need an open-weight model, GPUs, thousands of scored tool-call episodes, and a reward function. Your budget is small.\n- Hosted models generally can't be PPO-trained by you.\n- Most tool-calling failures in a student project come from vague tool descriptions, bad parameters, or a loop that isn't constrained. Those are fixed in text, for free.\n\n**What to do instead:** write 20–30 real student requests with the correct tool calls, and score your assistant against them. That's the same \"reward\" idea, minus the training. It's also what you'd need before RL anyway.\n\nIf you want, I can teach tool descriptions next. Quick check: why would a vague tool description cause the failure that RL is supposed to fix?",
+  "ttft_ms": 1247,
+  "type": "result",
+  "duration_ms": 15071,
+  "uuid": "46004fc1-c277-4dcb-8fc8-2b97eeff2bbe",
+  "ttft_stream_ms": 817,
+  "time_to_request_ms": 78,
+  "first_content_frame_ms": 817,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1827,
+      "cacheReadInputTokens": 63785,
+      "cacheCreationInputTokens": 22031,
+      "webSearchRequests": 0,
+      "costUSD": 0.11278450000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 338,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 22031,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-06T18:33:11.895Z"
+}
