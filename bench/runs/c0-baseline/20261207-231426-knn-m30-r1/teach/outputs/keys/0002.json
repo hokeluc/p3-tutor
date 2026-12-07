@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "KNN is a lazy learner: brute-force fit just stores the training rows, and every prediction then computes distances to all stored rows. Option a puts the distance work at training time (M6), b assumes a boundary is built during training (M1), and d assumes per-row weights are learned (M2).",
+      "distractors": {"a": "M6", "b": "M1", "d": "M2"}
+    },
+    {
+      "id": "q2",
+      "answer": 12000000,
+      "tolerance": 0,
+      "rationale": "Each prediction computes one distance to each of the 40,000 stored points, so 300 x 40,000 = 12,000,000 distances. The 15 features affect the cost of each distance, not how many distances there are; 180,000,000 counts feature-level operations instead of distances."
+    },
+    {
+      "id": "q3",
+      "answer": "overfitting",
+      "accepted": ["overfit", "overfitting.", "it is overfitting", "overfitting (high variance)", "high variance", "over-fitting"],
+      "rationale": "Perfect training accuracy with much worse test accuracy, beaten by a larger k, is overfitting: with k = 1 each training point is its own neighbor, so the model follows noise (low bias, high variance). An answer of underfitting reverses the direction of k (M4)."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "With k equal to the number of training points, every query has all 500 houses as its neighbors, and KNN regression averages their targets, so every prediction is the overall mean price: maximum underfitting. Option b uses the median instead of the mean (M3); option a describes k = 1; option c describes linear regression, which KNN does not fit.",
+      "distractors": {"b": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Minkowski distances add raw differences, so income differences in the tens of thousands swamp age differences of tens of years. Option a assumes the metric and scale do not affect neighbors (M5); c is wrong because Manhattan distance also adds raw differences, so only standardizing the features fixes it; d is wrong because feature order does not matter in a sum.",
+      "distractors": {"a": "M5", "c": "M5"}
+    }
+  ]
+}

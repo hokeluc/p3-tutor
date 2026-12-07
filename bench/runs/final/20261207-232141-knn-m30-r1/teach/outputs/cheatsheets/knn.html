@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KNN cheat sheet</title>
+  <style>
+    :root { --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4; --accent: #9a4517; --code-bg: #f3efe6;
+            --serif: Charter, "Iowan Old Style", Cambria, Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --code-bg: #23211e; } }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+    h2 { font-size: 1.1rem; margin: 1.5rem 0 0.4rem; color: var(--accent); font-family: var(--sans); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 4px; }
+    ul { padding-left: 1.2rem; margin: 0.3rem 0; }
+    a { color: var(--accent); }
+    @media print { :root { --bg: #fff; --text: #000; --muted: #444; --accent: #000; } main { max-width: none; padding: 0; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>KNN cheat sheet</h1>
+
+  <h2>The algorithm</h2>
+  <ul>
+    <li><code>fit()</code>: store every training point and its label. Nothing is computed (lazy learning). No boundary, no weights.</li>
+    <li><code>predict(q)</code>: distance from q to every stored point → keep the k nearest → <strong>vote</strong> (classification) or <strong>mean</strong> (regression).</li>
+    <li><code>weights='uniform'</code> (default): all neighbours equal. <code>weights='distance'</code>: weight = 1 / distance.</li>
+  </ul>
+
+  <h2>Distance</h2>
+  <ul>
+    <li>Minkowski: dist(x, z) = (Σ |x<sub>r</sub> − z<sub>r</sub>|<sup>p</sup>)<sup>1/p</sup>. p = 1 Manhattan (sum of gaps), p = 2 Euclidean (straight line).</li>
+    <li>Euclidean punishes one big single-feature gap more than Manhattan. Changing p can change the nearest neighbour.</li>
+    <li>Standardize features first (z-scores); otherwise the widest-range feature decides the distance.</li>
+  </ul>
+
+  <h2>Choosing k</h2>
+  <table>
+    <thead><tr><th>k</th><th>Classification</th><th>Regression</th><th>Fit</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>nearest point's label</td><td>nearest point's value</td><td>overfits: zero training error, low bias, high variance</td></tr>
+      <tr><td>middle</td><td>local vote</td><td>local mean</td><td>balanced (pick by validation)</td></tr>
+      <tr><td>n</td><td>majority label, always</td><td>overall mean, always</td><td>underfits: high bias, low variance</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Cost (N training points, D features, Q queries)</h2>
+  <table>
+    <thead><tr><th></th><th>KNN (brute force)</th><th>Linear regression</th></tr></thead>
+    <tbody>
+      <tr><td>Training time</td><td>~nothing (store)</td><td>solve for weights</td></tr>
+      <tr><td>Memory</td><td>N·D values + labels</td><td>D + 1 weights</td></tr>
+      <tr><td>Time per prediction</td><td>O(DN)</td><td>O(D)</td></tr>
+      <tr><td>Q predictions</td><td>~Q·D·N</td><td>Q·D</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Why it's expensive: the metric costs D per pair × lazy learning means N pairs per query, every query.</li>
+    <li>KD tree: ~O(D log N) per query for small D (&lt; ~20); near O(DN) for large D. scikit-learn's <code>'auto'</code> uses brute force when D &gt; 15.</li>
+  </ul>
+
+  <p style="font-family: var(--sans); font-size: 0.8rem; color: var(--muted);">Sources: <a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn User Guide 1.6</a>, <a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html">Cornell CS 4780 kNN notes</a>. Lesson: <a href="../lessons/0001-what-knn-stores-and-what-it-costs.html">KNN: what it stores, how it measures, and what it costs</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked the decision boundary, but KNN never builds one at training time. KNN is a lazy learner: 'training' just means storing the training points in the feature space. All the work happens at prediction time. A new point's label comes from its nearest stored neighbors, so the boundary is only implied by where those points sit. The answer is (b). It's an easy mix-up because the linear regression and SVM models you've built do fit something during training (coefficients, or a separating hyperplane)."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: each test point is compared with all 100 stored training points, so that's 100 distance calculations per test point. Carry this one step further for your quiz: with n training points, d features and m test points, brute-force prediction costs about m x n x d operations. That's why KNN is cheap to train and expensive to predict."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Your classification half is right: each of the k neighbors votes for its own label, and the majority wins. The regression half is off: standard KNN regression takes the mean (average) of the k neighbors' target values, not the median. Example: with k = 3 and neighbor house prices of 200k, 210k and 300k, the prediction is (200 + 210 + 300) / 3 = 236.7k. A median would give 210k. Median is a possible variant, but it isn't the standard method, and your class will expect the mean."
+    }
+  ],
+  "summary": "You know how a prediction is counted out: one distance per stored training point, and a majority vote for classification. Two things to fix. First, KNN learns nothing explicit at training time: it only stores the points, with no boundary and no weights. That 'lazy learning' idea is also the key to its cost: almost free to train, expensive to predict. Second, KNN regression averages the neighbors' targets (the mean). Next step: on paper, take 5 labeled points and one new point. Predict it with k = 3 twice, once as classification (vote) and once as regression (mean). Then write one sentence on what was computed at 'training' time and what at prediction time."
+}

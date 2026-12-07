@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "In an agent the model owns the control flow: it decides which tool to call next and when it is finished. In (a) and (d) the developers' code fixes the order of steps, so they are workflows even though they call the model; (c) is a single model call with no loop or tools at all."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The code decides every step: one call per machine, and the loop ends when the list runs out. A loop alone does not make an agent; what matters is who decides the next step, and here it is the code. Picking (a) shows the belief that any loop of model calls is an agent; (b) confuses the model writing text with the model directing the process; (d) is a workflow for an irrelevant reason."
+    },
+    {
+      "id": "q3",
+      "answer": "workflow",
+      "accepted": ["a workflow", "workflow.", "it is a workflow", "it's a workflow"],
+      "rationale": "The model makes one choice inside the step (a label), but the code calls it exactly once and the code decides where the message goes next, so the control flow belongs to the code. This is the routing pattern of workflows. Answering agent shows the belief that any decision by the model makes the system an agent."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "When the steps are known in advance and do not change, a fixed workflow is more predictable, easier to test and cheaper, and it never skips the training check. (a) is false because workflows call tools too; (b) names a risk of an agent, not a benefit; (c) is false because workflows can call a model at any step."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "When the number of steps cannot be predicted and each next step depends on what the last one found, no fixed path can be written in advance, so the model must own the control flow. (b) ignores that a fixed path cannot handle this case; (c) wastes calls on easy questions and still cannot plan lookups that depend on earlier results; (d) confuses agents with model size."
+    },
+    {
+      "id": "q6",
+      "answer": 20,
+      "tolerance": 0.5,
+      "rationale": "The agent makes 6 - 2 = 4 extra calls per booking, so 500 x 4 = 2,000 extra calls a month, and 2,000 x $0.01 = $20 more per month. An answer of 30 counts all 6 agent calls instead of the difference; 0.2 or 2,000 drops the booking count or the price."
+    }
+  ]
+}

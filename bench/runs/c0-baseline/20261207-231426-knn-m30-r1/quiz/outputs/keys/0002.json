@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "KNN is a lazy learner: fitting just stores the training points, and every prediction computes distances to them, so training is cheap and prediction is the expensive step. Option a shows M1 (KNN builds a decision boundary at training time); option c shows M2 (weights are set at training time); option d assumes precomputed distances, which cannot exist for a new point that was not seen in training.",
+      "distractors": {"a": "M1", "c": "M2", "d": "M5"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "Differences in price are in the hundreds of thousands while bedroom differences are at most 5, so price swamps the Euclidean distance; standardizing or min-max scaling the features fixes this. Options a and d show M3 (feature scale does not matter to KNN); b gets the direction backwards.",
+      "distractors": {"a": "M3", "b": "M3", "d": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "Scored on its own training data, a 1-NN model finds each point itself at distance zero, so training accuracy is trivially 100% and shows overfitting, not skill. k should be chosen on held-out data, for example with cross-validation. Option d shows M4 (one k is always best regardless of the data).",
+      "distractors": {"d": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": 4,
+      "tolerance": 0,
+      "rationale": "Brute-force KNN computes one distance from the new point to every stored training point, so 20,000 / 5,000 = 4 times as many. An answer of 1 shows M5 (prediction cost does not depend on training-set size)."
+    },
+    {
+      "id": "q5",
+      "answer": "the curse of dimensionality",
+      "accepted": ["curse of dimensionality", "the curse of dimensionality", "curse of dimensionality.", "dimensionality curse", "the curse of high dimensionality"],
+      "rationale": "In high-dimensional spaces, points become spread out and nearly equally far apart, so the nearest neighbors are not much nearer than any other point; irrelevant features add noise to every distance. Naming overfitting alone misses the specific distance problem."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "KNN regression predicts the mean of the k nearest neighbors' target values (uniform weights by default in scikit-learn). Options a and c show M6 (KNN only votes, so it cannot do regression); option b mixes up KNN with local linear regression.",
+      "distractors": {"a": "M6", "c": "M6"}
+    }
+  ]
+}

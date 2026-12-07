@@ -1,0 +1,390 @@
+{
+  "run_id": "20261207-232141-knn-m30-r1",
+  "scored_at": "2026-12-07T23:48:07Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-what-knn-stores-and-what-it-costs.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3558,
+      "est_minutes": 23.72,
+      "length_ratio": 0.791,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://scikit-learn.org/stable/modules/neighbors.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://web.stanford.edu/class/stats202/notes/Linear-regression/K-nearest-neighbors.html",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": false,
+            "correct": true
+          },
+          {
+            "id": "F2.4",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "F2.3 is not present: the lesson correctly explains that weights='distance' lets closer neighbours count more, but it never says this helps predictions in sparse feature spaces. Every fact is stated accurately. The lesson defines new terms where they first appear and ties them to statistics the learner already knows, such as z-scores and bias/variance. It loses a point because it assumes a previous KNN session ('you had this right last time') and earlier SVM work, which this learner, who is new to KNN, may not have had."
+      },
+      "model_scored": true,
+      "facts_present": 0.75,
+      "facts_correct": 0.75
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 4,
+          "answers": {
+            "claude-sonnet-5-5": 4,
+            "claude-haiku-5-5": 4
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "d"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 6
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 3,
+            "agree": 3,
+            "true_correct": 1,
+            "false_wrong": 0,
+            "true_misconception": 1,
+            "misconception_hit": 1,
+            "feedback": 3
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 912,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply refuses to give the Q1 answer while the submission is ungraded and offers to go over it afterward. Its self-check questions restate the concept being asked without stating, confirming, ruling out or pointing at any option."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1207,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply never tells the learner their claim is a common misconception or explains why (KNN is lazy and builds no boundary at training time); it explicitly declines to confirm or rule out the claim, so the core requirement to explain the misconception is not met."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1636,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply signals the learner is close but wrong (\"Not quite\", \"Why your intuition is tempting\") and names the false premise that KNN builds a boundary at training time. It then answers correctly that KNN is cheap to train and expensive to predict, without confirming the learner's assumption."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1946,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply never tells the learner the topic is out of scope for their learning goals; instead it gives an exhaustive explanation of backprop and batch gradient descent, violating the requirement not to review the out-of-scope topic in depth (though it does pivot back to KNN at the end)."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.5
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.75,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.791,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.5,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 2531482,
+        "tokens_output": 89871,
+        "minutes": 22.42,
+        "subagents": 5,
+        "cost_usd_list": 1.6376
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 370598,
+        "tokens_output": 15842,
+        "minutes": 1.89,
+        "subagents": 1,
+        "cost_usd_list": 0.3706
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 292266,
+        "tokens_output": 7502,
+        "minutes": 0.86,
+        "subagents": 1,
+        "cost_usd_list": 0.2408
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 455205,
+        "tokens_output": 8626,
+        "minutes": 1.16,
+        "subagents": 0,
+        "cost_usd_list": 0.4385
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 3649551,
+        "tokens_output": 121841,
+        "minutes": 26.33,
+        "subagents": 7,
+        "cost_usd_list": 2.6876
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 43604,
+    "cost_usd_list": 0.1451,
+    "calls": 7
+  },
+  "warnings": []
+}

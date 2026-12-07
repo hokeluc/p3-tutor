@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KNN cheat sheet</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet</div>
+  <h1>K-nearest neighbors</h1>
+
+  <h2>The algorithm</h2>
+  <ol>
+    <li><strong>fit:</strong> store the training rows (and fit the feature scaler). Nothing else; KNN is a <em>lazy</em> learner.</li>
+    <li><strong>predict:</strong> distance from the query to every stored row &rarr; take the k smallest &rarr; classification: majority vote; regression: <strong>mean</strong> of their targets.</li>
+  </ol>
+  <p>No decision boundary and no weights are stored. The boundary is implicit in the voting rule.</p>
+
+  <h2>Distance (Minkowski, knob p)</h2>
+  <p><code>dist(x, z) = ( &Sigma; |x<sub>r</sub> &minus; z<sub>r</sub>|<sup>p</sup> )<sup>1/p</sup></code></p>
+  <table>
+    <thead><tr><th>p</th><th>Name</th><th>Computes</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Manhattan</td><td>sum of absolute differences</td></tr>
+      <tr><td>2</td><td>Euclidean (default)</td><td>&radic; sum of squared differences</td></tr>
+      <tr><td>&infin;</td><td>Chebyshev</td><td>largest single difference</td></tr>
+    </tbody>
+  </table>
+  <p>Changing the metric or the feature scales can change the neighbors, and so the prediction. Standardize features first.</p>
+
+  <h2>Choosing k</h2>
+  <table>
+    <thead><tr><th></th><th>Small k</th><th>Large k</th></tr></thead>
+    <tbody>
+      <tr><td>Fit</td><td>overfits</td><td>underfits</td></tr>
+      <tr><td>Bias / variance</td><td>low / high</td><td>high / low</td></tr>
+      <tr><td>k = 1</td><td colspan="2">training error 0; copies noise</td></tr>
+      <tr><td>k = n</td><td colspan="2">classification: always the majority class; regression: always the overall mean</td></tr>
+    </tbody>
+  </table>
+  <p>Pick k by validation or cross-validation error, never training error. Odd k avoids ties in two-class problems.</p>
+
+  <h2>Cost (n rows, d features, m queries)</h2>
+  <table>
+    <thead><tr><th></th><th>Brute-force KNN</th><th>Linear regression</th></tr></thead>
+    <tbody>
+      <tr><td>Training</td><td>~ store only</td><td>real work, once</td></tr>
+      <tr><td>One prediction</td><td>n distances, O(n&middot;d)</td><td>O(d)</td></tr>
+      <tr><td>m predictions</td><td>m&middot;n distances, O(m&middot;n&middot;d)</td><td>O(m&middot;d)</td></tr>
+      <tr><td>Model memory</td><td>O(n&middot;d): all the data</td><td>O(d)</td></tr>
+    </tbody>
+  </table>
+  <p>KD and ball trees bring a query to about O(d log n) with few features, but fall back toward O(n&middot;d) in high dimensions (the curse of dimensionality).</p>
+
+  <h2>Mix-ups to avoid</h2>
+  <ul>
+    <li>M1: KNN builds a boundary at training time. <em>No, it only stores data.</em></li>
+    <li>M2: KNN learns per-point weights. <em>No; distance weights are computed per query.</em></li>
+    <li>M3: KNN regression takes the median. <em>No, the mean.</em></li>
+    <li>M4: Bigger k overfits more. <em>No, bigger k is smoother and underfits.</em></li>
+    <li>M5: Metric and scaling don't change predictions. <em>They change who the neighbors are.</em></li>
+    <li>M6: KNN is expensive to train. <em>No; it is expensive to predict and to store.</em></li>
+  </ul>
+  <p>Sources: <a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html">Cornell CS 4780 notes</a>, <a href="https://scikit-learn.org/dev/modules/neighbors.html">scikit-learn Nearest Neighbors guide</a>, <a href="https://web.stanford.edu/class/stats202/notes/Linear-regression/K-nearest-neighbors.html">Stanford STATS 202</a>. Lesson: <a href="../lessons/0001-knn-lazy-learning-distance-k-and-cost.html">KNN under the hood</a>.</p>
+</main>
+</body>
+</html>

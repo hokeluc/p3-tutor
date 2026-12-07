@@ -1,0 +1,74 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Debugging Maya's song-genre KNN",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Maya is building a KNN classifier that predicts a song's genre. Her two features are tempo (ranging from 60 to 200 BPM) and danceability (ranging from 0 to 1), and she feeds the raw, unscaled values straight into Euclidean distance. What is the main problem with this setup?",
+      "options": [
+        {"id": "a", "text": "The units differ, so she must switch to Manhattan distance"},
+        {"id": "b", "text": "Tempo's large range will swamp danceability in the distances"},
+        {"id": "c", "text": "Nothing, since KNN rescales each feature itself at fit time"},
+        {"id": "d", "text": "Danceability's small range will swamp tempo in the distances"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Maya's KNN song-genre classifier uses brute-force search with no index. Her training set grows from 50,000 songs to 200,000 songs, with the same features. Assuming prediction time is proportional to the number of distance calculations, by what factor does the time to predict one new song grow?",
+      "unit": "times"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Maya tries k = 1 on her song-genre KNN classifier and gets 100% accuracy when she scores the model on the same songs she trained it on, so she picks k = 1. What is wrong with her reasoning?",
+      "options": [
+        {"id": "a", "text": "k = 1 always underfits, so a perfect score must mean a bug"},
+        {"id": "b", "text": "KNN has no training phase, so its accuracy can't be measured"},
+        {"id": "c", "text": "Each song is its own nearest neighbor, so this says nothing about new songs"},
+        {"id": "d", "text": "Nothing, since a smaller k always does better on new songs"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Maya's KNN song-genre classifier uses brute-force search. She says: \"When I call fit(), it learns the boundary between genres, and predict() just checks which side of that boundary a new song falls on.\" Which statement correctly describes what fit() does here?",
+      "options": [
+        {"id": "a", "text": "It just stores the training songs for predict() to search"},
+        {"id": "b", "text": "It learns a genre boundary that predict() reuses each time"},
+        {"id": "c", "text": "It learns one weight per feature that predict() multiplies"},
+        {"id": "d", "text": "It finds each future song's k nearest neighbors in advance"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Maya now uses unweighted KNN regression with k = 5 to predict a new song's monthly play count. The 5 nearest neighbors have play counts of 1,200, 1,200, 3,000, 3,400 and 3,600. What does standard KNN regression predict for the new song?",
+      "options": [
+        {"id": "a", "text": "1,200 plays"},
+        {"id": "b", "text": "3,000 plays"},
+        {"id": "c", "text": "2,480 plays"},
+        {"id": "d", "text": "3,600 plays"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Maya adds 300 extra audio features to her song-genre KNN classifier, most of them unrelated to genre, and its accuracy on new songs drops. What is the most likely reason?",
+      "options": [
+        {"id": "a", "text": "More features always help KNN, so the drop must be a bug in her code"},
+        {"id": "b", "text": "KNN can only use as many features as there are genres to predict"},
+        {"id": "c", "text": "The extra features slow down fit(), and a slow fit lowers accuracy"},
+        {"id": "d", "text": "In many dimensions, distances even out, so neighbors aren't truly similar"}
+      ]
+    }
+  ]
+}

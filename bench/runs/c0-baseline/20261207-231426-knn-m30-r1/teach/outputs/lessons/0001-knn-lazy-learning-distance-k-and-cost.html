@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>KNN under the hood: lazy learning, distance, choosing k, and the cost</title>
+  <link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>KNN under the hood: lazy learning, distance, choosing k, and the cost</h1>
+    <p class="lead">By the end of this lesson you can explain where KNN does its work, predict how changing the distance metric or k changes a prediction, and estimate the cost of a KNN prediction from n, d and the number of queries.</p>
+    <div class="meta">
+      <span>Objective O2: fix the common mix-ups about lazy learning, distance, under- and overfitting, and cost</span>
+      <span>About 30 minutes</span>
+      <span>Builds on your first session and quiz 0001</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your KNN quiz next week will ask you to explain the algorithm, how to fit it well, and its time and space cost. Each section here maps to one of those: lazy learning and cost answer "what does it cost?", and distance and k answer "how do I fit it well?"</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">Lazy learning: fit is just storing</a></li>
+      <li><a href="#s2">Distance metrics decide who the neighbors are</a></li>
+      <li><a href="#s3">Choosing k: underfitting and overfitting</a></li>
+      <li><a href="#s4">Why KNN gets expensive</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>Answer each one from memory before you open it. Pulling an idea out of your head is what makes it stick, much more than rereading.</p>
+    <div class="check">
+      <span class="label">Recall 1</span>
+      <p>A KNN classifier with k = 5 is asked to label a new point. Its five nearest neighbors have labels A, B, A, A, B. What label does it predict, and why?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>A. Each neighbor gets one vote, and A wins 3 votes to 2. You already had this part right in your first session. Today we look at what happens <em>before</em> that vote: how the neighbors are found, and what it costs to find them.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall 2</span>
+      <p>In KNN <em>regression</em>, the three nearest neighbors of a house have prices of $200k, $210k and $290k. What price does a standard KNN regressor predict?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>$233.3k, the <strong>mean</strong>: (200 + 210 + 290) / 3 = 700 / 3 &asymp; 233.3. In quiz 0001 you wrote that regression takes the <em>median</em> of the neighbors, which would give $210k. The standard KNN regressor takes the mean: scikit-learn says the prediction "is computed based on the mean of the labels of its nearest neighbors" (<a href="https://scikit-learn.org/dev/modules/neighbors.html">scikit-learn user guide</a>), and the Stanford notes write it as the average of the K neighbors' responses (<a href="https://web.stanford.edu/class/stats202/notes/Linear-regression/K-nearest-neighbors.html">Stanford STATS 202</a>). A median version is possible if you write it yourself, but it is not "KNN regression" as your class and the libraries define it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>Lazy learning: fit is just storing <span class="section-time">6 min</span></h2>
+
+    <p>Start with an everyday picture. Two engineers are asked how long a part will take to cool.</p>
+    <ul>
+      <li>The first runs experiments up front, fits a formula, writes it on a card and throws the raw data away. When asked, she plugs the numbers into the card: one quick calculation.</li>
+      <li>The second keeps every past measurement in a filing cabinet and does nothing else in advance. When asked, he searches the whole cabinet for the most similar past parts and reports what happened to them.</li>
+    </ul>
+    <p>The first engineer is an <dfn>eager learner</dfn>: a model that does its work at training time, building a compact summary (weights, a boundary, a tree) and then using only that summary to predict. Your linear regression and SVM from class are eager: <code>fit</code> learns the weights, and the training data could be deleted afterwards.</p>
+    <p>The second engineer is a <dfn>lazy learner</dfn>: a model that puts off all real work until a prediction is asked for. KNN is lazy. Its <code>fit</code> step stores the training points (sometimes inside a search structure, which we meet in section 4) and that is all. scikit-learn calls neighbor methods "non-generalizing" because "they simply 'remember' all of its training data", and says the classifier "does not attempt to construct a general internal model, but simply stores instances of the training data" (<a href="https://scikit-learn.org/dev/modules/neighbors.html">scikit-learn user guide</a>). Another name for this is <dfn>instance-based learning</dfn>: learning that keeps the instances (the rows) themselves instead of a summary of them.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 250" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Where the work happens: an eager learner does heavy work at fit time and light work at predict time; KNN does light work at fit time and heavy work at predict time.</title>
+        <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+          <text x="20" y="30" font-weight="600">Eager (linear regression, SVM)</text>
+          <text x="20" y="150" font-weight="600">Lazy (KNN)</text>
+        </g>
+        <g fill="none" stroke-width="2">
+          <rect x="20" y="45" width="400" height="60" rx="6" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+          <rect x="440" y="45" width="100" height="60" rx="6" stroke="currentColor"/>
+          <rect x="20" y="165" width="100" height="60" rx="6" stroke="currentColor"/>
+          <rect x="140" y="165" width="480" height="60" rx="6" style="stroke: var(--accent); fill: var(--accent-soft)"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor" text-anchor="middle">
+          <text x="220" y="72">fit: learn the weights</text>
+          <text x="220" y="95" font-size="15">heavy, done once</text>
+          <text x="490" y="72">predict</text>
+          <text x="490" y="95" font-size="15">w &middot; x</text>
+          <text x="70" y="192">fit</text>
+          <text x="70" y="215" font-size="15">store</text>
+          <text x="380" y="192">predict: distance to every stored point,</text>
+          <text x="380" y="215" font-size="15">pick the k smallest, vote or average &mdash; for every query</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The width of each box stands for the work done. The two kinds of model do their heavy work at opposite ends: eager learners pay once while training, KNN pays on every single prediction.</figcaption>
+    </figure>
+
+    <h3>So where is the decision boundary?</h3>
+    <p>A <dfn>decision boundary</dfn> is the line or surface in feature space where the predicted class changes. A logistic regression or SVM stores its boundary as an equation after training. KNN never stores one. Its boundary is <em>implicit</em>: it exists only as a consequence of the rule "vote among the k nearest stored points". If you wanted to draw it, you would have to ask for a prediction at thousands of grid points and colour each one, which is exactly what plotting tutorials do.</p>
+    <p>Change the stored data, and the boundary changes at once, with no retraining. Add one red point to the cabinet, and every future query near it may now vote differently. That is a nice property of lazy learning: updating the model is just adding or deleting rows.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up (M1)</span>
+      <p><strong>"KNN builds a decision boundary when it is trained."</strong> This is tempting because every model you have fitted so far did build something at training time, and KNN plots in textbooks show neat coloured regions. But those regions are drawn by running predictions over a grid afterwards. During <code>fit</code>, nothing about the boundary is computed. You chose this answer in quiz 0001, so watch for it.</p>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A related mix-up (M2)</span>
+      <p><strong>"KNN learns a weight for each training point."</strong> There is an option called distance weighting (<code>weights='distance'</code> in scikit-learn), where closer neighbors count more, with weight "proportional to the inverse of the distance from the query point" (<a href="https://scikit-learn.org/dev/modules/neighbors.html">scikit-learn user guide</a>). But those weights depend on the query, so they are computed fresh at prediction time. Nothing is learned or stored.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You call <code>knn.fit(X_train, y_train)</code> on 2 million rows and it returns almost instantly. Then <code>knn.predict(X_test)</code> takes minutes. What explains this?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="No boundary is ever built during fit (that is M1). If it were, fit would be the slow step, not predict.">fit built the boundary; predict refines it</button></li>
+        <li><button type="button" data-correct="true" data-why="Right. fit only stores the rows; predict must measure distances from each test point to the stored rows, so all the real work lands there.">fit only stored rows; predict does the searching</button></li>
+        <li><button type="button" data-correct="false" data-why="KNN learns no weights (M2). Distance weights, if used, are worked out per query at predict time.">fit skipped the weights; predict learns them</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>"fit only stored rows; predict does the searching." Fast fit and slow predict is the signature of a lazy learner.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Distance metrics decide who the neighbors are <span class="section-time">7 min</span></h2>
+
+    <p>"Nearest" only means something once you say how you measure distance. A <dfn>distance metric</dfn> is the rule that turns two points into one number, their distance. KNN's whole assumption is that "similar inputs have similar outputs" (<a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html">Cornell CS 4780 notes</a>), and the metric is what defines "similar". Change it, and you can change which points are the neighbors, and so change the prediction.</p>
+
+    <h3>The Minkowski family</h3>
+    <p>The common metrics are members of one family, the <dfn>Minkowski distance</dfn>, with a knob p (<a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html">Cornell CS 4780 notes</a>):</p>
+    <p style="text-align:center"><code>dist(x, z) = ( &Sigma; |x<sub>r</sub> &minus; z<sub>r</sub>|<sup>p</sup> )<sup>1/p</sup></code></p>
+    <table>
+      <thead><tr><th>p</th><th>Name</th><th>What it adds up</th><th>Everyday picture</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Manhattan</td><td>the sum of the absolute differences</td><td>walking city blocks: no cutting corners</td></tr>
+        <tr><td>2</td><td>Euclidean</td><td>the square root of the sum of squared differences</td><td>a straight line, "as the crow flies"</td></tr>
+        <tr><td>&infin;</td><td>Chebyshev</td><td>only the single largest difference</td><td>a gantry crane that moves on both axes at once: the slower axis sets the time</td></tr>
+      </tbody>
+    </table>
+    <p>Euclidean is the default; scikit-learn notes that "standard Euclidean distance is the most common choice" (<a href="https://scikit-learn.org/dev/modules/neighbors.html">scikit-learn user guide</a>).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">The set of points at distance 1 from a centre under three metrics: a diamond for Manhattan, a circle for Euclidean, a square for Chebyshev.</title>
+        <g fill="none" stroke-width="2.5" style="stroke: var(--accent)">
+          <polygon points="110,30 190,110 110,190 30,110"/>
+          <circle cx="320" cy="110" r="80"/>
+          <rect x="450" y="30" width="160" height="160"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="110" cy="110" r="5"/>
+          <circle cx="320" cy="110" r="5"/>
+          <circle cx="530" cy="110" r="5"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor" text-anchor="middle">
+          <text x="110" y="220">Manhattan, p = 1</text>
+          <text x="320" y="220">Euclidean, p = 2</text>
+          <text x="530" y="220">Chebyshev, p = &infin;</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Every point on each outline is exactly distance 1 from the centre dot. A point near a corner of the square is "within 1" for Chebyshev but outside the circle and the diamond, so the same data can give different neighbors.</figcaption>
+    </figure>
+
+    <div class="box worked">
+      <span class="label">Example: the metric flips the nearest neighbor</span>
+      <p>Query Q = (0, 0). Two training points: A = (3, 3), labelled red, and B = (5, 0), labelled blue. With k = 1, which is nearer?</p>
+      <table>
+        <thead><tr><th>Metric</th><th>dist(Q, A)</th><th>dist(Q, B)</th><th>Nearest, prediction</th></tr></thead>
+        <tbody>
+          <tr><td>Manhattan</td><td>3 + 3 = 6</td><td>5 + 0 = 5</td><td>B, blue</td></tr>
+          <tr><td>Euclidean</td><td>&radic;(9 + 9) &asymp; 4.24</td><td>&radic;25 = 5</td><td>A, red</td></tr>
+          <tr><td>Chebyshev</td><td>max(3, 3) = 3</td><td>max(5, 0) = 5</td><td>A, red</td></tr>
+        </tbody>
+      </table>
+      <p>Same data, same k, same query, different answer. Manhattan punishes being "a bit off on many features"; Chebyshev only cares about the worst single feature.</p>
+    </div>
+
+    <h3>The hidden metric problem: feature scale</h3>
+    <p>Every metric above adds up raw differences, so a feature measured in big numbers drowns out one measured in small numbers. This is the most common way people accidentally change KNN's metric without meaning to.</p>
+    <p>Example: predicting a house price from size (square feet) and bedrooms. Query: 1,500 sq ft, 3 bedrooms. House P: 1,520 sq ft, 1 bedroom. House R: 1,600 sq ft, 3 bedrooms. R is clearly the more similar house.</p>
+    <ul>
+      <li><strong>Unscaled Euclidean:</strong> P is &radic;(20&sup2; + 2&sup2;) = &radic;404 &asymp; 20.1 away; R is &radic;(100&sup2; + 0&sup2;) = 100 away. KNN picks P. The bedroom difference barely registered.</li>
+      <li><strong>Standardized</strong> (each feature divided by its standard deviation, say 500 sq ft and 1 bedroom): P is &radic;(0.04&sup2; + 2&sup2;) &asymp; 2.00 away; R is &radic;(0.2&sup2; + 0&sup2;) = 0.2 away. KNN now picks R.</li>
+    </ul>
+    <p>scikit-learn's own example on this shows that without scaling, the large-range feature dominates the neighbor structure, and that standardizing puts the features on comparable ranges (<a href="https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html">scikit-learn: Importance of Feature Scaling</a>). The same page adds a fair caution: scaling also boosts small-range features that are pure noise, so scaling is a choice to check with validation, not a guaranteed win.</p>
+
+    <aside class="note">Since KNN is lazy, the scaler is the only thing that is truly "learned" in a KNN pipeline: you fit the means and standard deviations on the training set, then apply them to every query.</aside>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up (M5)</span>
+      <p><strong>"The metric and feature scales are just settings; they don't change what KNN predicts."</strong> It is tempting because in linear regression, rescaling a feature just rescales its weight and the predictions stay the same. KNN has no weights to absorb the change: the distance itself changes, so the neighbors change, as both examples above showed.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A KNN model uses two features: temperature in &deg;C (range 10 to 40) and pressure in pascals (range 90,000 to 110,000). No scaling. Which feature mostly decides who the neighbors are?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Euclidean adds raw squared differences; it does not know a degree matters more than a pascal. Equal treatment of numbers is not equal treatment of features.">both equally, since Euclidean treats features alike</button></li>
+        <li><button type="button" data-correct="false" data-why="Which feature is listed first has no effect on a sum. What matters is the size of the differences.">temperature, since it is the first feature listed</button></li>
+        <li><button type="button" data-correct="true" data-why="Right. Pressure differences run into the thousands, temperature differences into the tens, so pressure dominates the sum unless you scale.">pressure, since its differences are far larger numbers</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Pressure. Its differences are in the thousands, so it swamps temperature in any Minkowski distance until both are standardized.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>Choosing k: underfitting and overfitting <span class="section-time">8 min</span></h2>
+
+    <p>Two terms you have seen with linear models, now for KNN. <dfn>Overfitting</dfn> means the model follows the noise in its training data, so it scores well on training data and worse on new data. <dfn>Underfitting</dfn> means the model is too simple to follow the real pattern, so it does poorly on both. In KNN, the knob that moves you between them is k.</p>
+
+    <h3>Regression first: a concrete case</h3>
+    <p>Say you log your commute: distance in km (x) and travel time in minutes (y). Five trips:</p>
+    <table>
+      <thead><tr><th>x (km)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr></thead>
+      <tbody><tr><th>y (min)</th><td>10</td><td>14</td><td>30</td><td>18</td><td>22</td></tr></tbody>
+    </table>
+    <p>The 3 km trip took 30 minutes because of a crash: noise. Predict a new 3.2 km trip.</p>
+    <ul>
+      <li><strong>k = 1:</strong> the nearest trip is x = 3, so the prediction is 30 min. The model copied the crash.</li>
+      <li><strong>k = 3:</strong> the nearest trips are x = 3, 4, 2 (distances 0.2, 0.8, 1.2), so the prediction is (30 + 18 + 14) / 3 &asymp; 20.7 min. The crash is diluted.</li>
+      <li><strong>k = 5 (every point):</strong> the prediction is (10 + 14 + 30 + 18 + 22) / 5 = 18.8 min, and it is 18.8 min for <em>any</em> distance, 1 km or 100 km. The model has stopped looking at x at all.</li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">KNN regression predictions on five points for k = 1, k = 3 and k = 5. k = 1 is a jagged step function through every point, k = 3 is a smoother staircase, and k = 5 is a flat line at the mean.</title>
+        <g stroke="currentColor" stroke-width="1" opacity="0.5">
+          <line x1="60" y1="280" x2="600" y2="280"/>
+          <line x1="60" y1="30" x2="60" y2="280"/>
+        </g>
+        <g fill="none" stroke-width="3" style="stroke: var(--accent)">
+          <polyline points="60,240 168,240 168,208 276,208 276,80 384,80 384,176 492,176 492,144 600,144"/>
+        </g>
+        <g fill="none" stroke-width="3" stroke-dasharray="9 5" style="stroke: var(--ok)">
+          <polyline points="60,176 276,176 276,154.7 384,154.7 384,133.3 600,133.3"/>
+        </g>
+        <g fill="none" stroke-width="2.5" stroke-dasharray="2 5" stroke="currentColor">
+          <line x1="60" y1="169.6" x2="600" y2="169.6"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="114" cy="240" r="6"/>
+          <circle cx="222" cy="208" r="6"/>
+          <circle cx="330" cy="80" r="6"/>
+          <circle cx="438" cy="176" r="6"/>
+          <circle cx="546" cy="144" r="6"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+          <text x="114" y="305" text-anchor="middle">1</text>
+          <text x="222" y="305" text-anchor="middle">2</text>
+          <text x="330" y="305" text-anchor="middle">3</text>
+          <text x="438" y="305" text-anchor="middle">4</text>
+          <text x="546" y="305" text-anchor="middle">5 km</text>
+          <text x="345" y="72">crash: 30 min</text>
+          <text x="420" y="40" style="fill: var(--accent)">k = 1 (solid)</text>
+          <text x="420" y="62" style="fill: var(--ok)">k = 3 (dashed)</text>
+          <text x="70" y="160">k = 5 (dotted): 18.8</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. The prediction across all distances for three values of k. k = 1 jumps to every point, the crash included (overfitting). k = 5 is a flat line at the mean of all five trips (underfitting). k = 3 follows the upward trend while damping the crash.</figcaption>
+    </figure>
+
+    <h3>Classification: the same story with votes</h3>
+    <ul>
+      <li><strong>Small k (k = 1):</strong> every training point owns a little region around itself. One mislabelled or unusual point carves an "island" into the other class. Training accuracy is 100% (each training point is its own nearest neighbor), but test accuracy suffers. That gap is the sign of overfitting.</li>
+      <li><strong>Large k:</strong> the vote averages over a wide area, so the boundary becomes smooth. scikit-learn puts it this way: "a larger k suppresses the effects of noise, but makes the classification boundaries less distinct" (<a href="https://scikit-learn.org/dev/modules/neighbors.html">scikit-learn user guide</a>).</li>
+      <li><strong>k = n (all points):</strong> every query gets the same vote, so the model always predicts the most common training label, what the Cornell notes call the "best constant" predictor (<a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html">Cornell CS 4780 notes</a>). That is maximum underfitting.</li>
+    </ul>
+
+    <h3>The bias and variance view</h3>
+    <p>You know bias and variance from statistics. Here, <dfn>variance</dfn> is how much the prediction would change if you collected a different training set, and <dfn>bias</dfn> is how far the prediction is, on average, from the truth. Small k means low bias and high variance: the Stanford notes say KNN "has smaller bias, but this comes at a price of higher variance" (<a href="https://web.stanford.edu/class/stats202/notes/Linear-regression/K-nearest-neighbors.html">Stanford STATS 202</a>), and their figures show K = 1 is "rougher" than K = 9. Raising k trades variance for bias.</p>
+
+    <table>
+      <thead><tr><th></th><th>Small k (e.g. 1)</th><th>Large k (toward n)</th></tr></thead>
+      <tbody>
+        <tr><td>Fit</td><td>overfits</td><td>underfits</td></tr>
+        <tr><td>Bias / variance</td><td>low bias, high variance</td><td>high bias, low variance</td></tr>
+        <tr><td>Classification</td><td>jagged boundary, islands</td><td>smooth boundary; at k = n, always the majority class</td></tr>
+        <tr><td>Regression</td><td>passes through every training point</td><td>flattens; at k = n, always the mean of all targets</td></tr>
+        <tr><td>Training error</td><td>zero at k = 1</td><td>rises with k</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>How to pick k in practice:</strong> try a range of values and keep the one with the lowest error on held-out data, using a validation set or cross-validation. Never pick k by training error, because training error always favours k = 1. For two-class problems, an odd k avoids tied votes.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up (M4)</span>
+      <p><strong>"A bigger k is a more complex model, so it overfits more."</strong> It is tempting because in most models, bigger numbers (more features, more layers, higher polynomial degree) mean more complexity. In KNN it runs the other way: each prediction averages over more points, so a bigger k is a <em>simpler</em>, smoother model. The most complex KNN is k = 1.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Using the commute data above (with the 30-minute crash at 3 km), what does a k = 2 regressor predict for a new 2.4 km trip?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That averages the 2 km and 4 km trips, skipping the crash. But the 3 km trip is nearer to 2.4 (0.6 away) than the 4 km trip (1.6 away), so it is a neighbor whether you like its value or not.">16 minutes</button></li>
+        <li><button type="button" data-correct="false" data-why="That is k = 1: only the nearest trip (x = 2). With k = 2 you average two trips.">14 minutes</button></li>
+        <li><button type="button" data-correct="true" data-why="Right. The nearest trips are x = 2 (0.4 away) and x = 3 (0.6 away), so (14 + 30) / 2 = 22. The crash still pulls the prediction up, since k is small.">22 minutes</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>22 minutes: the mean of the trips at 2 km (14) and 3 km (30).</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>Why KNN gets expensive <span class="section-time">6 min</span></h2>
+
+    <p>Lazy learning moves all the work to prediction time, and the distance metric is that work. Let us count it. Use <strong>n</strong> for the number of training points, <strong>d</strong> for the number of features, and <strong>m</strong> for the number of points you want to predict.</p>
+
+    <h3>Time</h3>
+    <ul>
+      <li><strong>Training:</strong> store the data. No distances, no fitting. Essentially free.</li>
+      <li><strong>One prediction, brute force:</strong> compute the distance from the query to all n stored points. Each distance touches all d features, so that is about n &times; d operations. scikit-learn states that brute-force "query time grows as O[D N]" (<a href="https://scikit-learn.org/dev/modules/neighbors.html">scikit-learn user guide</a>). Then pick the k smallest, which is cheap by comparison.</li>
+      <li><strong>m predictions:</strong> m &times; n distances, about m &times; n &times; d operations.</li>
+    </ul>
+    <p>Compare a linear regression: one prediction is a dot product, about d operations, whatever n was. KNN's prediction cost grows with the training set; the eager model's does not. The Cornell notes sum it up: as n grows, "k-NN becomes provably very accurate, but also very slow" (<a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html">Cornell CS 4780 notes</a>).</p>
+
+    <h3>Space</h3>
+    <p>Because the training data <em>is</em> the model, you must keep all of it: n &times; d numbers, in memory, forever. A linear regression keeps d + 1 numbers. You cannot ship a KNN model without shipping its whole training set.</p>
+
+    <h3>Can a smarter search help?</h3>
+    <p>Partly. Search structures such as a <dfn>KD tree</dfn> or <dfn>ball tree</dfn> (ways of pre-sorting the points into nested regions so most of them can be skipped) are built at fit time, so fit is no longer quite free. With few features they cut a query to roughly O[D log(N)]. But scikit-learn warns that the KD tree "becomes inefficient as D grows very large", and that for large D the query cost rises "to nearly O[DN]", back to brute force (<a href="https://scikit-learn.org/dev/modules/neighbors.html">scikit-learn user guide</a>).</p>
+    <p>The reason is the <dfn>curse of dimensionality</dfn>: in many dimensions, points "tend to never be close together" (<a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html">Cornell CS 4780 notes</a>). Almost every point is about equally far away, so no region can be skipped, and the "nearest" neighbors are barely nearer than the rest, which also hurts accuracy. The Stanford notes add that when there are many predictors relative to observations, "the variance of KNN regression is very large" (<a href="https://web.stanford.edu/class/stats202/notes/Linear-regression/K-nearest-neighbors.html">Stanford STATS 202</a>).</p>
+
+    <table>
+      <thead><tr><th></th><th>KNN (brute force)</th><th>Linear regression</th></tr></thead>
+      <tbody>
+        <tr><td>Training time</td><td>about none (store n &times; d values)</td><td>real work, done once</td></tr>
+        <tr><td>Time per prediction</td><td>O(n &middot; d)</td><td>O(d)</td></tr>
+        <tr><td>Memory for the model</td><td>O(n &middot; d): all the data</td><td>O(d): the weights</td></tr>
+        <tr><td>Grows with more training data?</td><td>yes, every prediction slows</td><td>no</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up (M6)</span>
+      <p><strong>"KNN is expensive to train."</strong> It is tempting because "expensive model" usually means "slow to train". For KNN it is the reverse: training is the cheap part, and the expense is paid at every prediction and in memory. If your quiz asks "why is KNN expensive for large training sets?", the answer has two parts: each prediction needs a distance to every stored point (and each distance costs d operations), and lazy learning means none of that work can be done in advance.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You double the training set from 50,000 to 100,000 rows and keep everything else the same. Roughly what happens to brute-force KNN's prediction time?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Right. Each query now measures twice as many distances, so time per prediction roughly doubles: it is linear in n.">it roughly doubles</button></li>
+        <li><button type="button" data-correct="false" data-why="Prediction cost grows with n because every stored point is compared. Only eager models have a prediction cost independent of n.">it stays about the same</button></li>
+        <li><button type="button" data-correct="false" data-why="Quadrupling would need cost growing with n squared. One query compares against each of n points once, so it grows linearly.">it roughly quadruples</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>It roughly doubles, since a brute-force query is O(n &middot; d) and n doubled.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">5 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A delivery company has n = 1,000,000 past deliveries with d = 50 features each, stored as 8-byte numbers. It wants brute-force KNN predictions for m = 10,000 new deliveries. Estimate the work and memory, and compare with linear regression.</p>
+      <ol>
+        <li><strong>Distances per query:</strong> one per stored point, so 1,000,000. (Lazy: nothing was precomputed.)</li>
+        <li><strong>Operations per query:</strong> each distance touches 50 features, so 1,000,000 &times; 50 = 50,000,000 = 5 &times; 10<sup>7</sup>.</li>
+        <li><strong>All queries:</strong> 10,000 &times; 5 &times; 10<sup>7</sup> = 5 &times; 10<sup>11</sup> feature-level operations, and 10,000 &times; 1,000,000 = 10<sup>10</sup> distances.</li>
+        <li><strong>Memory:</strong> the model is the data: 1,000,000 &times; 50 &times; 8 bytes = 400,000,000 bytes &asymp; 400 MB.</li>
+        <li><strong>Linear regression:</strong> 50 multiplications per query, 500,000 for all queries, and 51 stored numbers. The ratio of prediction work is n = 1,000,000 to 1. That ratio is the price of laziness.</li>
+      </ol>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>A sensor team has n = 200,000 readings with d = 20 features (8-byte numbers) and wants brute-force KNN predictions for m = 500 new readings. The first step is done for you: each query needs 200,000 distances. Now find (a) the feature-level operations per query, (b) the total number of distances for all queries, and (c) the memory the model needs.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>(a) 200,000 &times; 20 = 4,000,000 operations per query.<br>
+        (b) 500 &times; 200,000 = 100,000,000 = 10<sup>8</sup> distances.<br>
+        (c) 200,000 &times; 20 &times; 8 bytes = 32,000,000 bytes &asymp; 32 MB, all of which must stay available at prediction time.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Stretch</span>
+      <p>The same team now standardizes the features and switches from Euclidean to Manhattan distance. Does the cost per query change much? Does the <em>prediction</em> possibly change? Think it through, then open.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Cost: barely. Each distance still touches all d features once, so it stays O(n &middot; d); Manhattan just skips the squares and the square root. Predictions: yes, they can change. Both standardizing and switching metric can change which points are the k nearest, as the house and A/B examples in section 2 showed.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li><strong>Lazy:</strong> KNN's fit only stores the data. No boundary and no weights are learned; the boundary is implicit in the voting rule.</li>
+        <li><strong>Distance:</strong> the metric (Manhattan, Euclidean, Chebyshev) and the feature scales decide who the neighbors are, so they can change predictions. Standardize features unless you have a reason not to.</li>
+        <li><strong>k:</strong> small k overfits (high variance), large k underfits (high bias); k = n predicts the majority class or the overall mean. Choose k on held-out data.</li>
+        <li><strong>Cost:</strong> cheap to train, O(n &middot; d) per brute-force prediction, O(n &middot; d) memory. Trees help only in low dimensions, because of the curse of dimensionality.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking, explain to a classmate why "KNN trains instantly" and "KNN is expensive" are both true. Use the words <em>lazy</em>, <em>distance</em> and <em>n</em>.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html">Cornell CS 4780, Lecture 2: k-nearest neighbors</a>, a short university lecture note covering the KNN rule, the Minkowski distance and the curse of dimensionality. Try its built-in questions on k = 1 and k = n: you can now answer them.</p>
+    <ul>
+      <li><a href="https://scikit-learn.org/dev/modules/neighbors.html">scikit-learn user guide: Nearest Neighbors</a>: the library you will actually use, with the brute force, KD tree and ball tree costs, and the classifier and regressor.</li>
+      <li><a href="https://web.stanford.edu/class/stats202/notes/Linear-regression/K-nearest-neighbors.html">Stanford STATS 202: K-nearest neighbors</a>: KNN regression next to linear regression, with the bias and variance trade-off.</li>
+      <li><a href="https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html">scikit-learn: Importance of Feature Scaling</a>: a runnable example of scaling changing KNN's neighbors. Since you program in Python, run it and change the scaler.</li>
+    </ul>
+    <p><strong>For revision:</strong> the one-page <a href="../cheatsheets/knn.html">KNN cheat sheet</a> holds this lesson's tables and the six mix-ups.</p>
+    <p><strong>Test it with others:</strong> your class's study group or discussion board. Before the quiz, explain the summary's "say it in your own words" prompt to a classmate and ask them to find the hole in it.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

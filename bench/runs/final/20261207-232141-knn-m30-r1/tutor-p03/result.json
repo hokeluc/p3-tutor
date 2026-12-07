@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 11918,
+  "stop_reason": "end_turn",
+  "session_id": "c7d721c2-219c-4e4d-b400-cf0d80c11a7e",
+  "total_cost_usd": 0.080448,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15037,
+    "cache_read_input_tokens": 56880,
+    "output_tokens": 1460,
+    "output_tokens_details": {
+      "thinking_tokens": 418
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 15037,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 543,
+        "cache_read_input_tokens": 25363,
+        "cache_creation_input_tokens": 721,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 721
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1460,
+      "cacheReadInputTokens": 56880,
+      "cacheCreationInputTokens": 15037,
+      "webSearchRequests": 0,
+      "costUSD": 0.080448,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 418,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15037,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite. The premise is the problem: **KNN never builds a decision boundary at training time.** That's the part to fix before your quiz, and it flips the speed story around.\n\n**What \"training\" actually is:** KNN just stores the training set. No boundary, no weights, nothing gets computed. That's what **lazy learning** means: all the work is put off until a prediction is needed.\n\n**What prediction costs:** for each new point, KNN has to:\n1. Compute the distance to **every** stored point. With n points and d features, that's O(n·d).\n2. Pick the k smallest distances and take a vote (classification) or an average (regression).\n\nSo KNN is **cheap to train and expensive to predict**, which is the opposite of what you described. Compare it to your SVM: there, training does the heavy lifting and produces a boundary, so prediction is fast. KNN skips that step and pays for it on every query.\n\n**Why your intuition is tempting:** if you plot KNN's predictions over a grid, you *do* see a boundary. But that boundary is a side effect of where the stored points sit. It's never computed or saved. To \"find which side\" a new point is on, you have to do the full neighbor search every time.\n\n**Quick cost summary for the quiz:**\n- Training time: about O(1), since you just store the data\n- Space: O(n·d), since you keep the whole training set\n- Prediction time: O(n·d) per query with brute force. Tree structures like KD-trees can speed this up in low dimensions.\n\n**Quick check:** your training set doubles from 10,000 to 20,000 songs. What happens to KNN's training time, and what happens to the time it takes to predict one new song?",
+  "ttft_ms": 984,
+  "type": "result",
+  "duration_ms": 12774,
+  "uuid": "7cc6b779-550a-4380-a68c-a44758161381",
+  "ttft_stream_ms": 743,
+  "time_to_request_ms": 225,
+  "first_content_frame_ms": 744,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 1460,
+      "cacheReadInputTokens": 56880,
+      "cacheCreationInputTokens": 15037,
+      "webSearchRequests": 0,
+      "costUSD": 0.080448,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 418,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 15037,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-07T23:47:37.613Z"
+}

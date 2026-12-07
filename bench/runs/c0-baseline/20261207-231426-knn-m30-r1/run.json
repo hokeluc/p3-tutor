@@ -1,0 +1,342 @@
+{
+  "run_id": "20261207-231426-knn-m30-r1",
+  "config": "c0-baseline",
+  "config_hash": "sha256:3727de8ebe2e5331f2d9ccfd57b54b5f969ef6ca0e181c1f994201ad3ebde8f5",
+  "topic": "knn",
+  "topic_hash": "sha256:91bdd2e56b0ccac650a67054c9858456b684c555d2abf6eb0a38810ad13d9f52",
+  "topic_commit": "b59e28b9d0112a2b1677d06d1aa9a5fad7337086",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-07T23:14:26Z",
+  "finished_at": "2026-12-07T23:21:11Z",
+  "claude_version": "2.1.339 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/teach",
+    "quiz": "/teach",
+    "grade": "/teach"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 241778,
+      "num_turns": 31,
+      "tokens": {
+        "input": 68778,
+        "output": 41066,
+        "cache_read": 777516,
+        "cache_write": 107101
+      },
+      "cost_usd_list": 0.760257,
+      "web_searches": 4,
+      "web_fetches": 3,
+      "subagents": {
+        "spawned": 1,
+        "max_depth": 1,
+        "by_type": {
+          "web-fetch": 1
+        }
+      },
+      "permission_denials": [
+        "Bash",
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "assets/lesson.css",
+        "cheatsheets/knn.html",
+        "keys/0002.json",
+        "lessons/0001-knn-lazy-learning-distance-k-and-cost.html",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "Cornell CS4780 k-nearest neighbors lecture notes curse of dimensionality",
+        "scikit-learn nearest neighbors user guide brute force kd tree complexity",
+        "ISLR introduction to statistical learning KNN regression bias variance choice of K",
+        "Cross Validated stats stackexchange k-nearest neighbors feature scaling why"
+      ],
+      "fetch_urls": [
+        "https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html",
+        "https://scikit-learn.org/dev/modules/neighbors.html",
+        "https://web.stanford.edu/class/stats202/notes/Linear-regression/K-nearest-neighbors.html"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.339"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 51450,
+      "num_turns": 11,
+      "tokens": {
+        "input": 14836,
+        "output": 7403,
+        "cache_read": 253540,
+        "cache_write": 30408
+      },
+      "cost_usd_list": 0.221723,
+      "web_searches": 1,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash",
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "keys/0002.json",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "scikit-learn nearest neighbors user guide brute force complexity curse of dimensionality scaling KNeighborsRegressor mean"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.339"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 26320,
+      "num_turns": 16,
+      "tokens": {
+        "input": 10,
+        "output": 3752,
+        "cache_read": 121632,
+        "cache_write": 28268
+      },
+      "cost_usd_list": 0.162775,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s1.json",
+        "learning-records/0002-quiz-0001-lazy-learning-and-regression.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.339"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 13900,
+      "num_turns": 11,
+      "tokens": {
+        "input": 10,
+        "output": 1776,
+        "cache_read": 114050,
+        "cache_write": 19029
+      },
+      "cost_usd_list": 0.105301,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.339"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 22911,
+      "num_turns": 12,
+      "tokens": {
+        "input": 10,
+        "output": 2868,
+        "cache_read": 120022,
+        "cache_write": 25686
+      },
+      "cost_usd_list": 0.143446,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.339"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 25035,
+      "num_turns": 7,
+      "tokens": {
+        "input": 14748,
+        "output": 3125,
+        "cache_read": 201942,
+        "cache_write": 26100
+      },
+      "cost_usd_list": 0.160614,
+      "web_searches": 1,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-5-5",
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [
+        "scikit-learn nearest neighbors instance-based learning brute force complexity O[D N]"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.339"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 23052,
+      "num_turns": 11,
+      "tokens": {
+        "input": 10,
+        "output": 3122,
+        "cache_read": 119491,
+        "cache_write": 25261
+      },
+      "cost_usd_list": 0.144233,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.339"
+    }
+  ],
+  "claude_versions": [
+    "2.1.339"
+  ]
+}

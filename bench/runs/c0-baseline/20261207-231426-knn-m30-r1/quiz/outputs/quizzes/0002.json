@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Spotting wrong assumptions about KNN",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A classmate says: \"KNN is slow to train because it has to build its decision boundary, but once that is done, predicting a new point is fast.\" What is wrong with this claim?",
+      "options": [
+        {"id": "a", "text": "Nothing; KNN builds its boundary during training, then predicts quickly"},
+        {"id": "b", "text": "Training only stores the data; the real work happens at prediction time"},
+        {"id": "c", "text": "Training sets the neighbor weights, which makes later predictions slower"},
+        {"id": "d", "text": "Training computes every pairwise distance, so prediction needs no distances"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A KNN model predicts whether a house sells within a month using two raw, unscaled features: number of bedrooms (1 to 6) and price in dollars (100,000 to 900,000). The analyst assumes both features count equally in the distance. What is the issue?",
+      "options": [
+        {"id": "a", "text": "No issue; Euclidean distance treats every feature with equal weight"},
+        {"id": "b", "text": "Bedrooms dominate the distance because their values are small whole numbers"},
+        {"id": "c", "text": "Price dominates the distance, so features should be scaled before fitting"},
+        {"id": "d", "text": "No issue; choosing a larger k cancels out any difference between features"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student tries k = 1, 5 and 15 on a KNN classifier, scores each on the same training data it was fit on, and picks k = 1 because it gets 100% accuracy. Why is this reasoning flawed?",
+      "options": [
+        {"id": "a", "text": "With k = 1 each training point is its own nearest neighbor, so the score says nothing about new data"},
+        {"id": "b", "text": "With k = 1 there are always ties between labels, so the accuracy score cannot be trusted at all"},
+        {"id": "c", "text": "Odd values of k are not allowed in KNN classification, so k = 1 and k = 5 are not valid choices"},
+        {"id": "d", "text": "A larger k always gives higher accuracy, so k = 15 must be the better choice in every case"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A classmate says a KNN model's prediction time does not depend on the size of the training set, \"since the model is already trained.\" Using brute-force KNN, the training set grows from 5,000 points to 20,000 points (same features). How many times as many distance calculations are needed to predict one new point?",
+      "unit": "times as many"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A classmate says adding hundreds of extra features to a KNN model can only help, because the model gets more information. Name the well-known problem that makes distances between points less meaningful as the number of features grows."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A classmate says: \"KNN can only do classification, because it predicts by majority vote.\" In standard KNN regression (such as scikit-learn's KNeighborsRegressor with default settings), what does the model actually do with the k nearest neighbors?",
+      "options": [
+        {"id": "a", "text": "It takes a majority vote over the neighbors' numeric target values"},
+        {"id": "b", "text": "It fits a straight regression line through the k nearest neighbors"},
+        {"id": "c", "text": "It cannot predict numbers, so the classmate's claim is correct"},
+        {"id": "d", "text": "It averages the neighbors' target values to give the prediction"}
+      ]
+    }
+  ]
+}

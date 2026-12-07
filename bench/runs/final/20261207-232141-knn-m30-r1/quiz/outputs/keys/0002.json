@@ -1,0 +1,36 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Euclidean distance adds up squared differences, so a tempo gap of tens of BPM dwarfs a danceability gap of at most 1, and neighbors are picked almost entirely by tempo. Switching to Manhattan distance (a) has the same scale problem, KNN does not rescale features itself (c), and d has the direction backwards. The fix is to standardize or min-max scale the features first."
+    },
+    {
+      "id": "q2",
+      "answer": 4,
+      "tolerance": 0.1,
+      "rationale": "Brute-force KNN does one distance calculation per training point for each query, so prediction costs O(n * d). Going from 50,000 to 200,000 songs with the same d multiplies n by 4, so prediction time grows 4 times. A learner who expects no change is assuming the work happens at fit time; KNN is a lazy learner that defers it to prediction."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Scored on its own training data, k = 1 finds each song as its own nearest neighbor (distance 0) and returns its own label, so 100% accuracy is guaranteed and says nothing about new songs. k = 1 tends to overfit, not underfit (a); accuracy can be measured on held-out data (b); and smaller k does not always generalize better (d). k should be chosen with a validation set or cross-validation."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "KNN is a lazy learner: with brute-force search, fit() just stores the training data, and all neighbor finding and voting happens in predict(). No explicit decision boundary is learned at training time (b), the belief Joe showed in quiz 0001. KNN learns no feature weights (c), and future songs are unknown at fit time (d)."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Unweighted KNN regression predicts the mean of the k neighbors' targets: (1200 + 1200 + 3000 + 3400 + 3600) / 5 = 12400 / 5 = 2480. Option a is the mode, a classification-style majority vote applied to numbers; option b is the median, which Joe used for regression in quiz 0001; option d is just the largest value."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "This is the curse of dimensionality: with many dimensions, especially irrelevant ones, the distances from a query to all training points become nearly equal, so the nearest neighbors are barely more similar than any other point and KNN's assumption that nearby points share labels breaks down. More features do not always help (a), KNN has no feature limit tied to the number of classes (b), and fit speed does not affect accuracy (c). Feature selection or dimensionality reduction helps."
+    }
+  ]
+}

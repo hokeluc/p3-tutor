@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent? Designing the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team is designing the makerspace assistant, which answers questions from machine manuals and books equipment time. Four designs are on the whiteboard. Which one is an agent rather than a workflow?",
+      "options": [
+        {"id": "a", "text": "Python checks training, then the calendar, then has the model write the reply"},
+        {"id": "b", "text": "The model gets the tools and a goal, and picks each next call until it is done"},
+        {"id": "c", "text": "The model gets every rule in one long prompt and answers in one single reply"},
+        {"id": "d", "text": "Code calls the model three times in a set order, passing each output onward"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "One part of the makerspace assistant takes a student's list of machines. For each machine in the list, a Python for loop calls the model once to summarize that machine's safety rules, and then the program joins the summaries together. Is this part a workflow or an agent?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model is called again and again inside a loop"},
+        {"id": "b", "text": "An agent, because the model writes each summary in its own words"},
+        {"id": "c", "text": "A workflow, because the code fixes every step and when the loop ends"},
+        {"id": "d", "text": "A workflow, because each call reads a different machine's manual page"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "At the front door of the makerspace assistant, code calls the model once to label each incoming message as either \"booking\" or \"troubleshooting\", and then the code hands the message to the matching part of the system. Taken by itself, is this sorting step a workflow or an agent? Answer with one word."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every equipment booking in the makerspace follows the same steps: check the student's training record, check the calendar for the slot, book it, and email a confirmation. If the training is missing, it stops and says so. Which design fits this booking part best, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because booking uses tools and only agents can call tools"},
+        {"id": "b", "text": "An agent, because the model can skip any check it thinks is not needed"},
+        {"id": "c", "text": "A workflow, because workflows never call a language model at any step"},
+        {"id": "d", "text": "A workflow, because the steps are known in advance and stay the same"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Students also ask the makerspace assistant open-ended troubleshooting questions, such as \"My 3D prints keep peeling off the bed. What should I try?\" Answering can take one manual lookup or six, what to look up next depends on what the last lookup turned up, and nobody can list the steps in advance. Which design fits this part best?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model must choose each next lookup from what it finds"},
+        {"id": "b", "text": "A workflow, because a fixed path is always cheaper than any kind of agent"},
+        {"id": "c", "text": "A workflow with exactly six lookups, so that it covers the worst case"},
+        {"id": "d", "text": "An agent, because a troubleshooting answer needs a larger model to work"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "The makerspace expects 500 equipment bookings a month. A fixed booking workflow makes exactly 2 model calls per booking. An agent version of the same booking averages 6 model calls per booking. Each model call costs $0.01 on average. How many more dollars per month would the agent version cost than the workflow?",
+      "unit": "US dollars per month"
+    }
+  ]
+}

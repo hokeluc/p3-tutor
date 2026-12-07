@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>KNN: what it stores, how it measures, and what it costs</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .formula { text-align: center; font-family: var(--mono); font-size: 0.95rem; margin: 1.25rem 0; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .num { display: flex; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+    .num input { font: inherit; font-size: 0.95rem; color: inherit; background: transparent; border: 1px solid var(--rule);
+                 border-radius: 6px; padding: 0.4rem 0.6rem; width: 10rem; }
+    .num button { font-family: var(--sans); font-size: 0.85rem; color: var(--accent); background: transparent;
+                  border: 1px solid var(--accent); border-radius: 6px; padding: 0.4rem 0.8rem; cursor: pointer; }
+    .num button:focus-visible, .num input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>KNN: what it stores, how it measures, and what it costs</h1>
+    <p class="lead">By the end of this lesson you can say what KNN does at <code>fit()</code> and at <code>predict()</code>, explain how the distance metric, feature scaling and k change its answers, and work out what a KNN model costs in time and memory.</p>
+    <div class="meta">
+      <span>Objective O2: fix the common wrong ideas about lazy learning, distance, k and cost</span>
+      <span>About 30 minutes</span>
+      <span>Builds on your first session: how a KNN prediction is made</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your quiz next week asks you to explain KNN, fit one well, and give its time and space cost. This lesson covers all three. It also goes straight at the two wrong ideas from your last quiz: that KNN builds a boundary when it trains, and that KNN regression takes the median.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up and the map</a></li>
+      <li><a href="#s1">What <code>fit()</code> actually does</a></li>
+      <li><a href="#s2">Predicting a number: KNN regression</a></li>
+      <li><a href="#s3">Choosing how to measure distance</a></li>
+      <li><a href="#s4">Why features need the same scale</a></li>
+      <li><a href="#s5">How k moves you between overfitting and underfitting</a></li>
+      <li><a href="#s6">What KNN costs in time and memory</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up and the map <span class="section-time">3 min</span></h2>
+    <p>One example runs through the whole lesson: your music library. Every song is a point with two features, <strong>tempo</strong> (beats per minute, about 60 to 180) and <strong>energy</strong> (a score from 0 to 1).</p>
+    <p>Every song also has two labels. Its <strong>genre</strong> (house or lo-fi) is the classification target, and its <strong>play count</strong> is the regression target. When you add a new song, KNN guesses both labels from the songs nearest to it.</p>
+
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>A new song lands in your library. From memory, list the steps KNN takes to guess its genre.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Measure its distance to every song in the library, keep the k closest, and take the majority genre among them. You had this right last time. Today is about what sits around those steps: what training does, how "distance" is decided, how to pick k, and what it all costs.</p>
+      </details>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 470" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">The KNN pipeline from fit to prediction, with the section that covers each step</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="10" width="360" height="60" rx="8" style="stroke: var(--accent)"/>
+          <rect x="20" y="100" width="360" height="60" rx="8"/>
+          <rect x="20" y="190" width="360" height="60" rx="8"/>
+          <rect x="20" y="280" width="360" height="60" rx="8"/>
+          <rect x="20" y="370" width="360" height="60" rx="8"/>
+          <line x1="200" y1="70" x2="200" y2="96" marker-end="url(#arrow1)"/>
+          <line x1="200" y1="160" x2="200" y2="186" marker-end="url(#arrow1)"/>
+          <line x1="200" y1="250" x2="200" y2="276" marker-end="url(#arrow1)"/>
+          <line x1="200" y1="340" x2="200" y2="366" marker-end="url(#arrow1)"/>
+          <line x1="384" y1="220" x2="410" y2="220" stroke-dasharray="4 4"/>
+          <line x1="384" y1="310" x2="410" y2="310" stroke-dasharray="4 4"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="200" y="46" style="fill: var(--accent)">fit(): store the songs (§1)</text>
+          <text x="200" y="136">A new song arrives</text>
+          <text x="200" y="216">Measure distances</text>
+          <text x="200" y="238" font-size="15">metric (§3) and scaling (§4)</text>
+          <text x="200" y="316">Keep the k nearest (§5)</text>
+          <text x="200" y="396">Vote for genre, or</text>
+          <text x="200" y="418" font-size="15">average the play counts (§2)</text>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="16" text-anchor="start">
+          <text x="416" y="214">N songs × D features</text>
+          <text x="416" y="236">sets the cost (§6)</text>
+          <text x="416" y="304">k sets over- and</text>
+          <text x="416" y="326">underfitting (§5)</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The whole lesson on one line. Notice that <code>fit()</code> is the first box and does the least; all the other boxes run every time you ask for a prediction.</figcaption>
+    </figure>
+  </section>
+
+  <section id="s1">
+    <h2>1. What <code>fit()</code> actually does <span class="section-time">4 min</span></h2>
+    <p>Training a KNN model on your library means saving the list of songs: tempo, energy, genre and play count. Nothing else happens. No rule, line or weight gets worked out, and all the real work waits until a new song shows up.</p>
+    <p><dfn>Lazy learning</dfn> is the name for this: a method that puts off all computation until a prediction is asked for. scikit-learn calls neighbour methods "non-generalizing" because they "simply 'remember' all of its training data", and says KNN classification "does not attempt to construct a general internal model, but simply stores instances of the training data" (<a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn User Guide, 1.6</a>).</p>
+    <p>Compare that with the linear regression you built. Its <code>fit()</code> does real work to find weights, and after that the model only needs the weights. KNN's <code>fit()</code> does almost nothing, and it has to keep the data, because the data <em>is</em> the model.</p>
+
+    <table>
+      <thead>
+        <tr><th></th><th>Linear regression</th><th>KNN</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Work done in <code>fit()</code></td><td>Solves for one weight per feature, plus an intercept</td><td>Copies the training data (nothing computed)</td></tr>
+        <tr><td>Kept in memory</td><td>The weights only</td><td>Every training point and its label</td></tr>
+        <tr><td>Work done in <code>predict()</code></td><td>One weighted sum</td><td>Distances to every stored point, then a vote or average</td></tr>
+      </tbody>
+    </table>
+    <p class="formula" style="font-family: var(--sans); font-size: 0.85rem; color: var(--muted);">Table 1. Notice where each model does its work: linear regression up front, KNN at prediction time.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up: "KNN builds a decision boundary when it trains"</span>
+      <p>This is tempting. Your SVM did learn a boundary, and every KNN tutorial shows a plot with neatly coloured regions.</p>
+      <p>Those regions are drawn <em>after</em> training, by calling <code>predict()</code> at every pixel of the plot and colouring the pixel by the answer. The model never stores a boundary. Add one new house song to the library and the "boundary" near it shifts at once, without retraining anything, because the next prediction simply sees one more stored song.</p>
+    </div>
+
+    <aside class="note">scikit-learn can arrange the stored points in a KD tree or ball tree to speed up searching (<a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn User Guide</a>). That is still storing the data, only in a tidier order. Section 6 comes back to it.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You run <code>knn.fit(X_songs, y_genre)</code>. What does the model hold afterwards?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is the boundary mix-up. No boundary is computed or stored; the coloured regions in plots come from calling predict() on a grid after training.">A boundary splitting house songs from lo-fi songs</button></li>
+        <li><button type="button" data-correct="false" data-why="That describes linear or logistic regression. KNN has no weights at all; its fit() learns no parameters.">One learned weight for tempo, one for energy</button></li>
+        <li><button type="button" data-correct="true" data-why="KNN is lazy: fit() stores the training points and their labels, and every later prediction searches through them.">Every song's tempo, energy and genre label</button></li>
+        <li><button type="button" data-correct="false" data-why="Tempting, but these pairwise distances are never precomputed. Distances are only measured from a new query point to the stored songs, at prediction time.">The distance between each pair of library songs</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option: every song's features and genre. KNN stores the training data and nothing else. There is no boundary, no weights and no precomputed distance table.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>2. Predicting a number: KNN regression <span class="section-time">3 min</span></h2>
+    <p>To guess how often you'll play a new song, find the most similar songs in your library and average their play counts. That's the whole idea.</p>
+    <p><dfn>KNN regression</dfn> predicts a number as the <strong>mean</strong> of the k nearest neighbours' labels. In scikit-learn's words, the label assigned to a query point "is computed based on the mean of the labels of its nearest neighbors" (<a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn User Guide, 1.6.3</a>). The neighbour search is the same as in classification; only the last step changes, from a vote to an average.</p>
+
+    <table>
+      <thead>
+        <tr><th>5 nearest songs' play counts</th><th>Mean (what KNN predicts)</th><th>Median (not used)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>12, 15, 18, 20, 85</td><td><strong>30</strong></td><td>18</td></tr>
+      </tbody>
+    </table>
+    <p class="formula" style="font-family: var(--sans); font-size: 0.85rem; color: var(--muted);">Table 2. The one heavily played song pulls the prediction up to 30. A median would ignore it, and standard KNN regression does not.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up: "KNN regression takes the median"</span>
+      <p>The median feels natural because it resists outliers, and you know it well from statistics. But the standard algorithm, and scikit-learn's <code>KNeighborsRegressor</code>, use the mean. You could write a median version by hand, but if your quiz asks how KNN regression predicts, the answer is the average of the neighbours' values.</p>
+    </div>
+
+    <p>One setting changes how the average is taken. With <code>weights='uniform'</code>, the default, every neighbour counts equally. With <code>weights='distance'</code>, each neighbour is weighted by the inverse of its distance, so closer songs count for more (<a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn User Guide</a>). That is the first place the distance itself, and not just the ranking, shapes the answer.</p>
+
+    <div class="check" data-num data-answer="18" data-tol="0.01"
+         data-hint-14="14 is the median, the middle value. KNN regression takes the mean: (10 + 14 + 30) / 3 = 18."
+         data-right="Right: (10 + 14 + 30) / 3 = 18. The 30 pulls the answer above the middle value of 14."
+         data-wrong="Not quite. Add the three counts and divide by k: (10 + 14 + 30) / 3 = 18.">
+      <span class="label">Check yourself</span>
+      <p>k = 3, uniform weights. The three nearest songs have play counts 10, 14 and 30. What play count does KNN regression predict?</p>
+      <div class="num">
+        <input type="text" inputmode="decimal" aria-label="Your answer">
+        <button type="button">Check</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>18, the mean: (10 + 14 + 30) / 3. If you wrote 14, that's the median.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>3. Choosing how to measure distance <span class="section-time">4 min</span></h2>
+    <p>"Nearest" only means something once you choose how to measure distance, and a different choice can pick different neighbours.</p>
+    <p>The most common family is the <dfn>Minkowski distance</dfn> (<a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html">Cornell CS 4780 notes</a>). For two songs x and z with d features:</p>
+    <p class="formula">dist(x, z) = ( Σ<sub>r=1..d</sub> |x<sub>r</sub> − z<sub>r</sub>|<sup>p</sup> )<sup>1/p</sup></p>
+    <p>In words: take the gap on each feature, raise each gap to the power p, add them up, then take the p-th root. The two values of p you'll meet most:</p>
+    <ul>
+      <li><strong>p = 1, Manhattan distance:</strong> just add the gaps. It is the distance walked along a grid.</li>
+      <li><strong>p = 2, Euclidean distance:</strong> square the gaps, add, take the square root. It is the straight line, and the default in scikit-learn.</li>
+    </ul>
+
+    <figure>
+      <svg viewBox="0 0 640 340" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Query Q at the origin, song X at (3, 3) and song Y at (5, 0), with straight-line and grid paths</title>
+        <g stroke="currentColor" stroke-width="0.5" opacity="0.3">
+          <line x1="80" y1="290" x2="80" y2="40"/><line x1="130" y1="290" x2="130" y2="40"/>
+          <line x1="180" y1="290" x2="180" y2="40"/><line x1="230" y1="290" x2="230" y2="40"/>
+          <line x1="280" y1="290" x2="280" y2="40"/><line x1="330" y1="290" x2="330" y2="40"/>
+          <line x1="380" y1="290" x2="380" y2="40"/>
+          <line x1="80" y1="290" x2="380" y2="290"/><line x1="80" y1="240" x2="380" y2="240"/>
+          <line x1="80" y1="190" x2="380" y2="190"/><line x1="80" y1="140" x2="380" y2="140"/>
+          <line x1="80" y1="90" x2="380" y2="90"/><line x1="80" y1="40" x2="380" y2="40"/>
+        </g>
+        <g fill="none" stroke-width="3">
+          <path d="M80,290 H230 V140" stroke-dasharray="8 6" style="stroke: var(--warn)"/>
+          <line x1="80" y1="290" x2="230" y2="140" style="stroke: var(--accent)"/>
+          <line x1="80" y1="296" x2="330" y2="296" style="stroke: var(--accent)"/>
+        </g>
+        <g fill="currentColor">
+          <circle cx="80" cy="290" r="7"/>
+          <circle cx="230" cy="140" r="7"/>
+          <circle cx="330" cy="290" r="7"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18">
+          <text x="40" y="320">Q (0, 0)</text>
+          <text x="242" y="134">X (3, 3)</text>
+          <text x="310" y="324">Y (5, 0)</text>
+          <text x="20" y="25" font-size="16">energy (units)</text>
+          <text x="390" y="295" font-size="16">tempo</text>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="17">
+          <line x1="430" y1="70" x2="470" y2="70" stroke-width="3" style="stroke: var(--accent)"/>
+          <text x="478" y="76" fill="currentColor">Euclidean (p = 2)</text>
+          <line x1="430" y1="105" x2="470" y2="105" stroke-width="3" stroke-dasharray="8 6" style="stroke: var(--warn)"/>
+          <text x="478" y="111" fill="currentColor">Manhattan (p = 1)</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. To Y, both measures give 5, since the path is one straight run. To X, Euclidean gives √(9 + 9) ≈ 4.24 but Manhattan gives 3 + 3 = 6. So X is nearer under p = 2, and Y is nearer under p = 1. Changing p changed the nearest neighbour.</figcaption>
+    </figure>
+
+    <h3>What changing p does</h3>
+    <ul>
+      <li><strong>Big single gaps:</strong> Euclidean squares each gap before adding, so one large gap on a single feature counts for more than it does under Manhattan. Manhattan is gentler on a song that differs a lot on only one feature.</li>
+      <li><strong>Neighbourhood shape:</strong> the set of points within distance r of a song is a circle under p = 2 and a diamond under p = 1. Different shapes mean different songs fall inside the neighbourhood, so the class regions take a different shape too.</li>
+      <li><strong>Cost:</strong> every Minkowski metric still loops over all d features for each pair of points. Switching p changes the answer, not the price. Keep that in mind for Section 6.</li>
+    </ul>
+    <p>Cornell's notes put the stakes plainly: the classifier "fundamentally relies on a distance metric", and the better the metric reflects label similarity, the better it works (<a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html">Cornell CS 4780 notes</a>).</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Query Q = (0, 0). Song A = (2, 2), song B = (3.5, 0). Using Manhattan distance, which song is Q's nearest neighbour?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is the straight-line habit. A is nearer under Euclidean (about 2.83 vs 3.5), but Manhattan adds the gaps: A = 2 + 2 = 4, B = 3.5.">Song A, at (2, 2)</button></li>
+        <li><button type="button" data-correct="false" data-why="Work both out: A = 2 + 2 = 4 and B = 3.5 + 0 = 3.5. They differ, so there is no tie.">They tie exactly</button></li>
+        <li><button type="button" data-correct="true" data-why="Manhattan adds the gaps: A = 2 + 2 = 4, B = 3.5. Under Euclidean A would win (about 2.83), so the choice of p flips the answer.">Song B, at (3.5, 0)</button></li>
+        <li><button type="button" data-correct="false" data-why="k decides how many neighbours you keep, not which point is nearest. The nearest one is fixed once the metric is chosen.">It depends on k</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Song B. Manhattan: A = 4, B = 3.5. Under Euclidean, A (≈ 2.83) would be nearer.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>4. Why features need the same scale <span class="section-time">4 min</span></h2>
+    <p>Tempo moves in tens of beats per minute, while energy moves in tenths. In raw units, a 10 BPM gap swamps an energy gap of 0.6, even though 0.6 is a huge difference in how a song feels.</p>
+    <p><dfn>Standardization</dfn> fixes this: for each feature, subtract its mean and divide by its standard deviation. Every feature is then measured in "standard deviations from typical", the same z-score idea you know from statistics. scikit-learn's wine example shows the effect: unscaled, the KNN neighbours are decided mostly by the feature with the wider range, and scaling gives a very different model (<a href="https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html">scikit-learn: Importance of Feature Scaling</a>).</p>
+
+    <p>Take a new song with tempo 120 and energy 0.30. Song P sounds very different (tempo 122, energy 0.90). Song R sounds alike (tempo 130, energy 0.32). For the scaled rows, suppose the library's standard deviations are 20 BPM for tempo and 0.2 for energy (made-up values for this example).</p>
+
+    <table>
+      <thead>
+        <tr><th></th><th>Gaps to P</th><th>Distance to P</th><th>Gaps to R</th><th>Distance to R</th><th>Nearest</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Raw units</td><td>2, 0.6</td><td>√(4 + 0.36) ≈ 2.09</td><td>10, 0.02</td><td>≈ 10.0</td><td>P</td></tr>
+        <tr><td>Standardized</td><td>0.1, 3.0</td><td>√(0.01 + 9) ≈ 3.00</td><td>0.5, 0.1</td><td>√(0.25 + 0.01) ≈ 0.51</td><td><strong>R</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="formula" style="font-family: var(--sans); font-size: 0.85rem; color: var(--muted);">Table 3. Before scaling, tempo alone picks the neighbour. After scaling, both features count, and the song that actually sounds similar wins.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up: "the distance treats every feature fairly"</span>
+      <p>The formula does weigh every feature the same, but it weighs the <em>raw numbers</em> the same. A feature measured in big units gets more say just from its units. Scale first, usually with a <code>StandardScaler</code> in a pipeline, so that the data decides what matters.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>You add a third feature: song length in seconds, which runs from about 120 to 400. With no scaling, which feature mostly decides the Euclidean distances?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Tempo's range (about 120 BPM) is big, but length's range (about 280 seconds) is bigger, so length gaps dominate.">Tempo, in beats per minute</button></li>
+        <li><button type="button" data-correct="false" data-why="The metric adds raw gaps, so the feature with the widest range dominates. Equal treatment only happens after scaling.">All three features equally</button></li>
+        <li><button type="button" data-correct="false" data-why="Energy has the smallest range (0 to 1), so it has the least say of all without scaling.">Energy, on a 0 to 1 scale</button></li>
+        <li><button type="button" data-correct="true" data-why="Length has the widest range, so its gaps are the biggest numbers in the sum. Standardize first to stop this.">Length, measured in seconds</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Length. Its range in raw units is the widest, so its gaps dominate the sum until you standardize.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>5. How k moves you between overfitting and underfitting <span class="section-time">5 min</span></h2>
+    <p>You've met overfitting (following the noise) and underfitting (too simple to follow the pattern) before. In KNN, a single number controls where you land: k. Small k chases noise, large k blurs everything into one answer.</p>
+    <p>Picture one lo-fi track mistakenly tagged "house". With k = 1, every new song that lands next to it gets called house. With k equal to the whole library size n, every new song gets whichever genre you own more of, wherever it lands. Cornell's notes make the same point: k = n gives the most common training label for every query (<a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html">Cornell CS 4780 notes</a>). scikit-learn sums it up: "a larger k suppresses the effects of noise, but makes the classification boundaries less distinct" (<a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn User Guide</a>).</p>
+
+    <table>
+      <thead>
+        <tr><th>k</th><th>Classification (genre)</th><th>Regression (plays)</th><th>Fit</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>k = 1</td><td>Copies the single nearest song</td><td>Copies one song's play count</td><td>Overfits</td></tr>
+        <tr><td>Middle k</td><td>Local majority vote</td><td>Local average</td><td>Balanced</td></tr>
+        <tr><td>k = n</td><td>Always the library's majority genre</td><td>Always the library's mean play count</td><td>Underfits</td></tr>
+      </tbody>
+    </table>
+
+    <figure>
+      <svg viewBox="0 0 640 340" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Illustrative sketch: play count against tempo for twelve songs, with predictions for k equals 1, a middle k, and k equals n</title>
+        <g stroke="currentColor" stroke-width="1.5" fill="none">
+          <line x1="60" y1="280" x2="610" y2="280"/>
+          <line x1="60" y1="280" x2="60" y2="30"/>
+        </g>
+        <path d="M60,230 H127.5 V190 H172.5 V240 H217.5 V170 H262.5 V205 H307.5 V130 H352.5 V180 H397.5 V90 H442.5 V140 H487.5 V55 H532.5 V105 H566 V70 H600"
+              fill="none" stroke-width="2" style="stroke: var(--warn)"/>
+        <path d="M60,222 C 250,195 400,125 600,72" fill="none" stroke-width="3" style="stroke: var(--accent)"/>
+        <line x1="60" y1="150" x2="600" y2="150" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+        <g fill="currentColor">
+          <circle cx="105" cy="230" r="5"/><circle cx="150" cy="190" r="5"/><circle cx="195" cy="240" r="5"/>
+          <circle cx="240" cy="170" r="5"/><circle cx="285" cy="205" r="5"/><circle cx="330" cy="130" r="5"/>
+          <circle cx="375" cy="180" r="5"/><circle cx="420" cy="90" r="5"/><circle cx="465" cy="140" r="5"/>
+          <circle cx="510" cy="55" r="5"/><circle cx="555" cy="105" r="5"/><circle cx="577" cy="70" r="5"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="18" fill="currentColor">
+          <text x="300" y="315" text-anchor="middle">tempo →</text>
+          <text x="20" y="22">plays</text>
+          <text x="80" y="50" style="fill: var(--warn)">k = 1: jagged</text>
+          <text x="80" y="75" style="fill: var(--accent)">middle k: smooth trend</text>
+          <text x="80" y="100" opacity="0.8">k = n: flat at the mean</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. An illustrative sketch, not real data. The k = 1 line jumps through every training song (overfit). The flat k = n line ignores tempo entirely (underfit). The middle line follows the trend and not the noise. Course notes show the same pattern on real data: K = 1 fits are much rougher than K = 9 (<a href="https://web.stanford.edu/class/stats202/notes/Linear-regression/K-nearest-neighbors.html">Stanford STATS 202 notes</a>).</figcaption>
+    </figure>
+
+    <p>In your statistics terms, small k means <strong>low bias, high variance</strong>: the prediction tracks the data closely, but swap a few training songs and it jumps around. Large k means <strong>high bias, low variance</strong>: stable, but systematically off wherever the local pattern differs from the overall one.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up: "k = 1 is best, it gets 100% on the training data"</span>
+      <p>With k = 1, every training song is its own nearest neighbour (distance 0), so it always predicts its own label. Training error is zero by construction, assuming no duplicate songs with different labels. That says nothing about new songs. It's the clearest sign of overfitting, which is why you judge k on data the model hasn't stored.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Your library has 300 house and 200 lo-fi songs. You set k = 500. A new song sits right in the middle of a cluster of lo-fi tracks. What genre does KNN predict?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Nearness stops mattering when k = n: all 500 songs vote, wherever the new song lands.">Lo-fi, like its close neighbours</button></li>
+        <li><button type="button" data-correct="true" data-why="With k = n, every song votes, so the answer is always the majority genre: 300 house beats 200 lo-fi. That is underfitting.">House, the library majority</button></li>
+        <li><button type="button" data-correct="false" data-why="That would be k = 1. Here all 500 songs vote.">Whatever its single nearest song is</button></li>
+        <li><button type="button" data-correct="false" data-why="Standard KNN takes the majority deterministically; it does not sample in proportion to the vote.">A random pick weighted 60 to 40</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>House. With k = n every song votes, so the prediction is the majority genre no matter where the new song sits.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself: the regression side</span>
+      <p>Same library of 500 songs, now with KNN regression and k = 500. What play count does it predict for any new song?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is k = 1. With k = n every song is a neighbour.">The single nearest song's play count</button></li>
+        <li><button type="button" data-correct="false" data-why="KNN regression uses the mean, not the median, and with k = n the mean covers every song.">The median play count of the library</button></li>
+        <li><button type="button" data-correct="true" data-why="All 500 songs are neighbours, so the average is the library's overall mean, the same for every query. A flat line: underfitting.">The mean play count of the whole library</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The overall mean play count, the same number for every new song. That's the flat line in Figure 3.</p>
+      </details>
+    </div>
+    <p>How to <em>pick</em> the middle k (cross-validation) is the next lesson.</p>
+  </section>
+
+  <section id="s6">
+    <h2>6. What KNN costs in time and memory <span class="section-time">5 min</span></h2>
+    <p>Because KNN is lazy, the cost moves from training to prediction. Guessing one new song's genre means measuring its distance to every one of the N songs in the library, and each of those measurements loops over all D features. Twice the songs means twice the work for every single guess.</p>
+    <p><dfn>Brute-force search</dfn> means computing the distance from the query to every training point. scikit-learn states that brute-force query time "grows as O[DN]" (<a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn User Guide, 1.6.4</a>).</p>
+
+    <table>
+      <thead>
+        <tr><th>Step</th><th>What happens</th><th>Cost</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>fit()</code></td><td>Store N songs × D features, plus labels</td><td>Almost no compute. Memory: N·D numbers, growing with every song you add</td></tr>
+        <tr><td>1. Distances</td><td>One distance per stored song, each over D features</td><td><strong>O(DN)</strong> per query</td></tr>
+        <tr><td>2. Pick the k nearest</td><td>Find the k smallest of the N distances</td><td>At least one pass over all N</td></tr>
+        <tr><td>3. Vote or average</td><td>Over k labels</td><td>O(k), small</td></tr>
+        <tr><td>Q new songs</td><td>Repeat steps 1 to 3 for each</td><td>About Q·D·N</td></tr>
+      </tbody>
+    </table>
+    <p class="formula" style="font-family: var(--sans); font-size: 0.85rem; color: var(--muted);">Table 4. The expensive line is a prediction line. Nothing was computed in advance, so step 1 can never be skipped.</p>
+
+    <p>Compare your linear regression: a prediction is one weighted sum over D features, and memory holds D + 1 numbers no matter how big N gets. KNN's prediction cost and memory both grow with N.</p>
+    <p>Cornell's notes sum up the trade-off in one line: as n grows, k-NN "becomes provably very accurate, but also very slow" (<a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html">Cornell CS 4780 notes</a>). More data helps accuracy and hurts speed.</p>
+
+    <h3>Do trees fix it?</h3>
+    <p>Partly. A KD tree, built once at <code>fit()</code> time, can bring a query down to about O[D log N] when D is small (under about 20). For larger D, its cost rises to nearly O[DN], back to brute force. scikit-learn's <code>algorithm='auto'</code> even picks brute force when D &gt; 15 (<a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn User Guide</a>). Building the tree is real training-time work, the one exception to "<code>fit()</code> does nothing", and it pays off only over many queries.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up: "KNN is cheap because training is instant"</span>
+      <p>Instant training is real, but the bill arrives at prediction. Put the two halves of the objective together: the <strong>distance metric</strong> costs D operations per pair of points, and <strong>lazy learning</strong> means N pairs per query, every query. That product, D × N, is why KNN gets expensive on large training sets.</p>
+    </div>
+
+    <div class="check" data-num data-answer="500000" data-tol="0.5"
+         data-hint-10000="That counts one query. Each of the 50 new songs needs its own 10,000 distances: 50 × 10,000."
+         data-hint-0="Nothing was computed at fit(); KNN is lazy. Every query computes its distances fresh."
+         data-right="Right: 50 queries × 10,000 stored songs = 500,000 distances, each over 2 features."
+         data-wrong="Not quite. Each new song is compared with every stored song: 50 × 10,000.">
+      <span class="label">Check yourself</span>
+      <p>The library has 10,000 songs with 2 features. You ask for genres for 50 new songs, using brute force. How many song-to-song distances are computed in total?</p>
+      <div class="num">
+        <input type="text" inputmode="numeric" aria-label="Your answer">
+        <button type="button">Check</button>
+      </div>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>500,000: 50 queries × 10,000 stored songs. If you got 10,000, you counted one query. If you got 0, you assumed the distances were computed during <code>fit()</code>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">5 min</span></h2>
+    <p>Now put it together on a tiny library of six songs, already standardized, using Euclidean distance.</p>
+
+    <table>
+      <thead>
+        <tr><th>Song</th><th>tempo (z)</th><th>energy (z)</th><th>Genre</th><th>Plays</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>S1</td><td>0</td><td>0</td><td>house</td><td>40</td></tr>
+        <tr><td>S2</td><td>1</td><td>0</td><td>house</td><td>22</td></tr>
+        <tr><td>S3</td><td>0</td><td>2</td><td>lo-fi</td><td>10</td></tr>
+        <tr><td>S4</td><td>−1</td><td>−1</td><td>lo-fi</td><td>16</td></tr>
+        <tr><td>S5</td><td>2</td><td>2</td><td>house</td><td>30</td></tr>
+        <tr><td>S6</td><td>3</td><td>0</td><td>lo-fi</td><td>5</td></tr>
+      </tbody>
+    </table>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>New song Q = (0.5, 0.5), k = 3. Predict its genre and play count, and count the work.</p>
+      <ol>
+        <li><strong>Fit:</strong> nothing to do; the six songs are already stored.</li>
+        <li><strong>Distances</strong> from Q to every song: S1 √(0.25 + 0.25) ≈ 0.71, S2 ≈ 0.71, S3 √(0.25 + 2.25) ≈ 1.58, S4 √(2.25 + 2.25) ≈ 2.12, S5 ≈ 2.12, S6 √(6.25 + 0.25) ≈ 2.55.</li>
+        <li><strong>Keep the 3 nearest:</strong> S1, S2, S3.</li>
+        <li><strong>Classify:</strong> house, house, lo-fi, so the vote is 2 to 1 for <strong>house</strong>.</li>
+        <li><strong>Regress:</strong> (40 + 22 + 10) / 3 = <strong>24 plays</strong>, the mean.</li>
+        <li><strong>Cost:</strong> 6 distances × 2 features = 12 squared gaps, for one query. A second query pays it all again.</li>
+      </ol>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Same library. New song Q = (2.5, 0.5). Step 2 is started for you: the distance to S6 is √(0.25 + 0.25) ≈ 0.71.</p>
+      <p>Finish the distances, then give the genre and play count <strong>twice</strong>: once with k = 1 and once with k = 3. Then say which setting rests on a single song and is more likely to overfit.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Distances: S6 ≈ 0.71, S2 √(2.25 + 0.25) ≈ 1.58, S5 √(0.25 + 2.25) ≈ 1.58, S1 ≈ 2.55, S3 ≈ 2.92, S4 ≈ 3.81.</p>
+        <p><strong>k = 1:</strong> only S6 counts, so the prediction is lo-fi with 5 plays.</p>
+        <p><strong>k = 3:</strong> S6, S2 and S5 count. The vote is lo-fi, house, house, so the prediction is house, and plays = (5 + 22 + 30) / 3 = 19.</p>
+        <p>k = 1 hangs everything on one song. If S6 were mislabelled or an odd outlier, both answers would be wrong. That's the overfitting risk. The S2/S5 tie doesn't matter here, because both are inside the top 3.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Explain it</span>
+      <p>A classmate fits a KNN classifier on 1,000,000 songs with 40 features each. <code>fit()</code> returns almost at once, but predicting genres for 10,000 new songs takes ages. In two sentences, say why <code>fit()</code> was fast and why prediction is slow.</p>
+      <details>
+        <summary>Show a model answer</summary>
+        <p><code>fit()</code> was fast because KNN is lazy: it only stored the million songs and computed nothing. Each prediction computes the distance to all 1,000,000 stored songs over 40 features, about 40 million operations per song, repeated 10,000 times, and at 40 features a KD tree won't help much.</p>
+        <p>A good answer has: training only stores the data; each prediction compares against every training point (N); each comparison touches every feature (D), so the cost is O(DN) per query.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li><code>fit()</code> only stores the data (lazy learning). No boundary and no weights; boundary plots come from calling <code>predict()</code> on a grid.</li>
+        <li>Classification takes a majority vote; regression takes the <strong>mean</strong> of the k neighbours' values.</li>
+        <li>"Nearest" depends on the metric (Minkowski p: 1 is Manhattan, 2 is Euclidean) and on feature scale, so standardize first.</li>
+        <li>Small k overfits (k = 1 has zero training error); k = n predicts the majority label or the overall mean for everything.</li>
+        <li>Brute-force prediction costs O(DN) per query, and memory holds all N·D values. Trees help only when D is small.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking back, explain to a classmate in three or four sentences why KNN is called lazy and what that laziness costs at prediction time.</p>
+    </div>
+    <p>Next: choosing k with cross-validation, and the curse of dimensionality.</p>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://courses.cs.cornell.edu/cs4780/2024sp/lectures/lecturenote02_kNN.html">Cornell CS 4/5780 lecture notes: k-nearest neighbors</a>. It's short, precise university course material, and it previews the curse of dimensionality, which is coming up next.</p>
+    <ul>
+      <li><a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn User Guide 1.6: Nearest Neighbors</a>: regression, weights, and the brute-force vs tree cost figures.</li>
+      <li><a href="https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html">scikit-learn: Importance of Feature Scaling</a>: KNN boundaries on the wine data, before and after scaling.</li>
+      <li><a href="https://web.stanford.edu/class/stats202/notes/Linear-regression/K-nearest-neighbors.html">Stanford STATS 202 notes: K-nearest neighbors</a>: KNN regression and the bias-variance trade-off as k changes.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> Cross Validated, the statistics and machine-learning Q&amp;A site on Stack Exchange, is well moderated. Search there for "choosing k in kNN" and compare the answers with this lesson.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Multiple-choice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+  // Numeric checks: compare with the answer, and name common wrong answers.
+  document.querySelectorAll("[data-num]").forEach(function (box) {
+    var input = box.querySelector("input");
+    var button = box.querySelector(".num button");
+    var out = box.querySelector(".feedback");
+    function check() {
+      var raw = input.value.replace(/[,\s]/g, "");
+      var val = parseFloat(raw);
+      if (isNaN(val)) { out.textContent = "Type a number first."; return; }
+      var answer = parseFloat(box.getAttribute("data-answer"));
+      var tol = parseFloat(box.getAttribute("data-tol") || "0");
+      if (Math.abs(val - answer) <= tol) { out.textContent = box.getAttribute("data-right"); return; }
+      var hint = box.getAttribute("data-hint-" + String(val));
+      out.textContent = "Not quite. " + (hint || box.getAttribute("data-wrong").replace(/^Not quite\. /, ""));
+    }
+    button.addEventListener("click", check);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { check(); } });
+  });
+</script>
+</body>
+</html>

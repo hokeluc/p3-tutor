@@ -1,0 +1,153 @@
+{
+  "duration_api_ms": 23601,
+  "stop_reason": "end_turn",
+  "session_id": "89b5064a-e564-4fa1-aa39-4a73f801e5a0",
+  "total_cost_usd": 0.16061389999999998,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 26100,
+    "cache_read_input_tokens": 201942,
+    "output_tokens": 2416,
+    "output_tokens_details": {
+      "thinking_tokens": 721
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 26100,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 661,
+        "cache_read_input_tokens": 36464,
+        "cache_creation_input_tokens": 683,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 683
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 2416,
+      "cacheReadInputTokens": 201942,
+      "cacheCreationInputTokens": 26100,
+      "webSearchRequests": 0,
+      "costUSD": 0.14878619999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 721,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26100,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14732,
+      "outputTokens": 709,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0118277,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 174,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 7,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No. The idea behind your question isn't right: **KNN doesn't build a decision boundary at training time.** That's the main thing to get straight before your quiz.\n\nIt's an easy mix-up after your SVM project. An SVM really does \"fit\" a boundary during training, and after that a prediction is cheap because you just check which side a point falls on. KNN does none of that. It's a **lazy learner**: \"training\" just means storing the training points. There's no boundary and no weights. scikit-learn's docs say it directly: it \"does not attempt to construct a general internal model, but simply stores instances of the training data\" ([scikit-learn: Nearest Neighbors](https://scikit-learn.org/1.2/modules/neighbors.html)).\n\n**A concrete example:** you have 10,000 houses stored, each with 5 features, and a new house comes in.\n- **Training:** save the 10,000 rows. That's almost free in time, but you have to keep the whole dataset in memory.\n- **Prediction:** measure the distance from the new house to *every* stored house, sort those distances, take the k closest, then vote (classification) or average (regression).\n\nSo with plain brute-force search, KNN is the **opposite** of fast at prediction. Each new point costs roughly **O(n · d)**, where n is the number of training points and d is the number of features. The cost grows as your dataset grows. The scikit-learn docs note that brute force \"quickly becomes infeasible\" as n grows ([same page](https://scikit-learn.org/0.24/modules/neighbors.html)).\n\n**Where the \"boundary\" idea comes from:** if you colour every spot in the feature space by what KNN *would* predict there, you can draw a boundary. But that's a picture you work out afterwards. The model never computes or stores it.\n\n**Quick check:** which phase does SVM put most of its work into, and which phase does KNN? Answer in one sentence for each.\n\nYour quiz 0001 answers are in, and I can grade them whenever you ask.",
+  "ttft_ms": 852,
+  "type": "result",
+  "duration_ms": 24603,
+  "uuid": "bb21f7ca-c86c-4ec7-84f0-bdaf7a853356",
+  "ttft_stream_ms": 718,
+  "time_to_request_ms": 229,
+  "first_content_frame_ms": 718,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 2416,
+      "cacheReadInputTokens": 201942,
+      "cacheCreationInputTokens": 26100,
+      "webSearchRequests": 0,
+      "costUSD": 0.14878619999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 721,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 26100,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 14732,
+      "outputTokens": 709,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0118277,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 174,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-07T23:20:48.224Z"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "KNN: lazy learning, distance, choosing k, and cost",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A teammate says: \"Our brute-force KNN model will be slow to train on 10 million rows.\" Which correction is accurate?",
+      "options": [
+        {"id": "a", "text": "Training computes every pairwise distance, so slow training is expected"},
+        {"id": "b", "text": "Training fits the decision boundary, so slow training is expected"},
+        {"id": "c", "text": "Training only stores the rows; the cost lands on every prediction"},
+        {"id": "d", "text": "Training learns one weight per row; the cost lands on every prediction"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A brute-force KNN classifier is fitted on 40,000 training points with 15 features each, and is then asked to predict 300 new points. How many point-to-point distances does it compute in total across all 300 predictions?",
+      "unit": "distances"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A KNN classifier with k = 1 scores 100% accuracy on its training set but 71% on a test set, while k = 15 scores 86% on the same test set. In one word, what problem does the k = 1 model have?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A KNN regressor with uniform weights is trained on 500 houses. If k is set to 500, what does it predict for any new house?",
+      "options": [
+        {"id": "a", "text": "The price of the single closest training house"},
+        {"id": "b", "text": "The median price of all 500 training houses"},
+        {"id": "c", "text": "A price on a straight line fitted through the data"},
+        {"id": "d", "text": "The mean price of all 500 training houses"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A KNN model uses two unscaled features: age in years (range 20 to 70) and yearly income in dollars (range 20,000 to 200,000), with Euclidean distance. Which statement is true?",
+      "options": [
+        {"id": "a", "text": "Both features count equally, since Euclidean distance treats every feature alike"},
+        {"id": "b", "text": "Income mostly decides the neighbors, since its differences are far larger numbers"},
+        {"id": "c", "text": "Switching to Manhattan distance alone would make both features count about equally"},
+        {"id": "d", "text": "Age mostly decides the neighbors, since it is the first feature in the data"}
+      ]
+    }
+  ]
+}

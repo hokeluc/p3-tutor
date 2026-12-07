@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "KNN: laziness, distance, k and cost",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A KNN classifier uses brute-force search. Its training set grows from 50,000 points with 10 features to 100,000 points with 20 features. Roughly what happens to the time needed to predict the label of one new point?",
+      "options": [
+        {"id": "a", "text": "It stays about the same"},
+        {"id": "b", "text": "It grows about two times"},
+        {"id": "c", "text": "It grows about four times"},
+        {"id": "d", "text": "It grows about eight times"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Query Q = (0, 0, 0). Point A = (4, 0, 0) and point B = (2, 2, 2). Which point is Q's nearest neighbour under Manhattan distance (p = 1), and which under Euclidean distance (p = 2)?",
+      "options": [
+        {"id": "a", "text": "A under both metrics"},
+        {"id": "b", "text": "A under Manhattan, B under Euclidean"},
+        {"id": "c", "text": "B under Manhattan, A under Euclidean"},
+        {"id": "d", "text": "B under both metrics"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A KNN model uses two unscaled features, annual income in dollars and age in years, with Euclidean distance. The query is income $50,000, age 30. Point A is income $51,000, age 70. Point B is income $55,000, age 31. Which point is the query's nearest neighbour?",
+      "options": [
+        {"id": "a", "text": "B, because it is far closer in age"},
+        {"id": "b", "text": "They are about equally close overall"},
+        {"id": "c", "text": "B, because both of its gaps are small"},
+        {"id": "d", "text": "A, because the income gap swamps age"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A KNN regressor is tried with three values of k. With k = 1: training error 0, validation error 40. With k = 10: training error 12, validation error 15. With k = n (the whole training set): training error 55, validation error 57. Which statement about k = 1 and k = n is correct?",
+      "options": [
+        {"id": "a", "text": "k = 1 overfits, and k = n underfits"},
+        {"id": "b", "text": "k = 1 underfits, and k = n overfits"},
+        {"id": "c", "text": "k = 1 fits best, and k = n underfits"},
+        {"id": "d", "text": "k = 1 overfits, and k = n fits best"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A tutorial shows a fitted KNN classifier's 2-D plot with neatly coloured class regions. Where did those coloured regions come from?",
+      "options": [
+        {"id": "a", "text": "fit() computed a boundary and saved it in the model"},
+        {"id": "b", "text": "predict() was run on a grid and each point was coloured"},
+        {"id": "c", "text": "fit() learned one weight for each of the two features"},
+        {"id": "d", "text": "The k nearest training points were joined with lines"}
+      ]
+    }
+  ]
+}
