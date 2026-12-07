@@ -18,8 +18,8 @@ Put any question you have for the learner at the end of your final message.
 
 ## Read first
 
-Read `FORMATS.md`, `MISSION.md`, `PREFERENCES.md`, `NOTES.md`, every file in `learning-records/` and `.claude/skills/teach/references/GRADING.md`.
-Then read the quiz, its key, the submission, and every lesson on the quiz's objective.
+Read `FORMATS.md`, `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/`.
+Never read anything in `keys/`: the answer key is for the `grader` subagent alone, and a key in this conversation can leak into the feedback.
 Any of the learner's files may be missing.
 Work only inside this workspace, never write anything under `.claude/`, and never edit `PREFERENCES.md` or `FORMATS.md`.
 
@@ -27,18 +27,17 @@ If the learner gave answers in the chat, first record them as a submission, as `
 
 ## Grade
 
-1. Grade every item: a verdict, the misconception if the response shows one, and feedback written for this learner, as `GRADING.md` describes.
-2. For every item that is `wrong` or `partial`, find a reference, as "References" below describes.
-3. Write `grades/NNNN-sN.json` exactly as `FORMATS.md` shows.
-4. Have the grades reviewed: start the `grade-reviewer` subagent with the Agent tool.
-   Its task message names the grades file, the quiz, its key, the submission, the objective and the lessons on it, since the reviewer does not see this conversation.
-   Wait for its report before you go on.
-   Fix every finding you agree with in the grades file, and ignore a finding that is wrong. Do not review a second time.
-5. Write a learning record for what the grades show, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
-6. Finish with the message described under "The final message".
+1. Start the `grader` subagent with the Agent tool.
+   Its task message names the submission file, since the grader does not see this conversation, and nothing else about the quiz: leave out your own guesses about the answers.
+   Wait for its report.
+   It grades every item, finds a reference for each one that is wrong or partial, and writes `grades/NNNN-sN.json`, as "References" below describes.
+2. Read the grades file it wrote.
+3. Write a learning record for what the grades show, in the format in `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`, and update `NOTES.md`.
+4. Finish with the message described under "The final message".
 
 ## References
 
+The grader follows this section; it is kept here so the final message stays consistent with it.
 The learner should know what to reread without having to ask.
 End the `feedback` text of each `wrong` or `partial` item with one reference, starting with "Reread:" or "Read:".
 

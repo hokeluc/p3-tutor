@@ -17,17 +17,17 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1 (optional)
 
-**Run:** TODO
+**Run:** /Users/hokeluc/Documents/Mines/Fall2026/CSCI498E/p3-tutor/bench/runs/_live/20261206-205449-agent-architecture-m30-r1/grade-s1
 
 **My thoughts:**
 
-TODO
+The guard works well, but I still want to abstract the grading skill from the main tutor conversation in fresh context so that the main tutor conversation does not leak any information that should stay unseen into the quiz grading feedback.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/grader.md, tutor/.claude/skills/grade/SKILL.md, tutor/.claude/hooks/keys_guard.py, tests/test_guard.py
+- Why: Grading now happens in a fresh-context `grader` subagent that alone reads the key, and the grade skill no longer reads `keys/` in the main conversation, so no key can leak into the feedback; the guard also lets `grade-reviewer` read keys, which it needs to check verdicts.
 
 ## Major review
 

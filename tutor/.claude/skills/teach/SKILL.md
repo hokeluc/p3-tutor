@@ -123,13 +123,9 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
    Do not run a second pass.
 4. **Write the lesson** to `lessons/NNNN-<slug>.html` by following the plan section by section, to its word budgets, and `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
    Write the file once, with the file-writing tool.
-5. **Have the lesson reviewed:** start the `lesson-reviewer` subagent with the Agent tool.
-   Its task message names the lesson file, the objective and the requested minutes, since the reviewer does not see this conversation.
-   Wait for its report before you go on.
-   Fix every finding you agree with in the lesson, keeping its length inside the budget, and ignore a finding that is wrong. Do not review a second time.
-6. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions, and have it reviewed as `.claude/skills/quiz/SKILL.md` describes.
-7. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-8. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
+5. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions, and have it reviewed as `.claude/skills/quiz/SKILL.md` describes.
+6. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+7. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
 
 ## Quiz
