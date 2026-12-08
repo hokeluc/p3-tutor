@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --muted:#6b665e; --rule:#e4dfd4; --accent:#9a4517; --accent-soft:#f7ede4;
+            --serif: Charter, "Iowan Old Style", Cambria, Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --accent:#eaa77a; --accent-soft:#2c231d; } }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--serif); line-height:1.5; }
+    main { max-width:44rem; margin:0 auto; padding:2rem 1.25rem; }
+    h1 { font-size:1.6rem; margin:0 0 0.5rem; } h2 { font-size:1.1rem; margin:1.6rem 0 0.4rem; color:var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+    th, td { text-align:left; vertical-align:top; padding:0.35rem 0.5rem; border-bottom:1px solid var(--rule); }
+    th { font-family:var(--sans); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    .box { background:var(--accent-soft); border-radius:6px; padding:0.75rem 1rem; }
+    a { color:var(--accent); }
+    @media print { :root { --bg:#fff; --text:#000; --accent:#000; --accent-soft:#f2f2f2; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>.</p>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>Token</td><td>The small piece of text the model reads and writes; limits and billing are counted in tokens, input and output separately.</td></tr>
+    <tr><td>Context window</td><td>Everything the model can see on one call, including its own reply: instructions, tool definitions, messages, tool results.</td></tr>
+    <tr><td>Stateless</td><td>The model keeps nothing between calls. The program keeps the history, runs the tools and resends everything each call.</td></tr>
+    <tr><td>Context rot</td><td>Recall of details gets worse as the context gets bigger.</td></tr>
+    <tr><td>Tool result clearing</td><td>Dropping old raw tool results the run no longer needs.</td></tr>
+    <tr><td>Persistent memory</td><td>Storage outside the context that survives between sessions; the program saves it and loads it back.</td></tr>
+    <tr><td>Retrieval (RAG)</td><td>Search a knowledge base (chunks, meaning-based + exact-word search) and add only the matching passages to the context.</td></tr>
+  </table>
+
+  <h2>Cost of one run</h2>
+  <p class="box">Input of call <em>k</em> = fixed part (instructions + tools) + user message + every request and result added before call <em>k</em>.<br>
+  Total input = sum over all calls. The fixed part is paid once per call.</p>
+
+  <h2>Where should a fact live?</h2>
+  <table>
+    <tr><th>Kind of fact</th><th>Where</th></tr>
+    <tr><td>Needed on every call (tool definitions, rules)</td><td>In context every call; keep it lean</td></tr>
+    <tr><td>Only useful during this run (today's calendar result)</td><td>Run history; clear when done</td></tr>
+    <tr><td>Owned by another system (training records)</td><td>Look it up with a tool from the source of truth</td></tr>
+    <tr><td>Nothing else records it (preferences, unfinished requests)</td><td>Agent notes / memory store</td></tr>
+    <tr><td>Big reference text (manuals)</td><td>Retrieve the matching passages when needed</td></tr>
+  </table>
+
+  <h2>Sources</h2>
+  <p><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> &middot;
+  <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> &middot;
+  <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a> &middot;
+  <a href="https://www.anthropic.com/engineering/contextual-retrieval?utm_source=tldrai">Contextual Retrieval</a></p>
+</main>
+</body>
+</html>

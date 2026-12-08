@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is what makes it an agent: the model picks an action, the program runs it, and the result comes back. A better prompt or a bigger model only changes what one call can do, not how the system is built."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. All the model writes is a structured request: which tool, with which arguments. Your program reads that request and runs check_calendar. Keep this in mind for q4, because it is the same idea."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. You picked letting it run longer, which treats the loop as something that sorts itself out given enough time. It won't. The agent has made the same edit and hit the same failing test 40 times, so step 41 gets the same input and will most likely give the same output. The program needs its own way to stop, such as a step limit that ends the loop and reports back to a person. It's tempting to think more tries means more chances, but that only holds when each try learns something new. Read: Building effective agents (Anthropic), \"Agents\" section: \"it's also common to include stopping conditions (such as a maximum number of iterations) to maintain control\", https://www.anthropic.com/engineering/building-effective-agents."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The number is right: 4 calls, one for each tool request plus one for the final answer. Your reason is off, though. You said the model 'runs' each tool itself. It doesn't. On each call the model only writes a request, and your program runs the tool and sends the result back for the next call. That's why the count is 4: three calls that each end in a request, and a fourth that writes the answer. Read: Tool use with Claude (Anthropic docs), \"How tool use works\": client tools run in your application, and your code runs the operation and sends back a tool_result, https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and you covered both halves. What happens: the result goes back in as the model's next input. Why: so the model can decide its next step with it. The group chat comparison works. The model only 'sees' what's in the chat history it gets on each call."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right. The name helps, but it isn't all the model gets, and you shouldn't count on it alone. The program also sends each tool's description (what it does, when to use it) and its parameters, and the model chooses based on that whole description. Names can mislead: does check_calendar book a slot or only look? The description answers that, and the name can't. For your assistant, this means the descriptions you write matter more than the names. Read: Define tools (Anthropic docs), \"Best practices for tool definitions\": \"Provide extremely detailed descriptions. This is by far the most important factor in tool performance\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools."
+    }
+  ],
+  "summary": "Four days later you still have the loop down: what makes something an agent, what the model actually writes when it uses a tool, and how results get fed back. Three things to fix. First, an agent needs a stopping rule built into the program (q3). Second, the model never runs a tool itself (q4). Third, the model chooses tools from their full descriptions, not just their names (q6). Next step: sketch the makerspace assistant's loop for one request, and label each box 'model' or 'program'. Then add a step limit and write a 3-4 sentence description for check_calendar. Other ways to see each one: for M6, think of a Minecraft redstone loop with no off switch. It never 'figures out' when to stop, so someone has to build the off switch in. For M4, picture the model as a Survivor host reading out instructions: it says what should happen, and someone else does it. For name-only tool picking, think of choosing an album by its title alone. The track list and liner notes tell you what's actually on it."
+}

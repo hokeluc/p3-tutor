@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent? Designing the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Two versions of the makerspace assistant's booking feature: in Version A, your Python code always calls check_training, then check_calendar, then book_slot, and calls the model only to write the reply. In Version B, the model gets those three tools in a loop and decides which to call next. What makes Version A a workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "It calls the model only once, and one model call can't be an agent"},
+        {"id": "b", "text": "Your code, not the model, fixes which step runs next"},
+        {"id": "c", "text": "It uses a smaller model that is unable to choose tools"},
+        {"id": "d", "text": "Its prompt tells the model the order to call the tools"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The makerspace assistant first sends every student message to the model with one instruction: label it booking, manual_question or other. Your code then reads the label and runs the fixed sequence of steps you wrote for that label. Is this system a workflow or an agent? Answer with one word."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Another version of the makerspace assistant gives the model the tools search_manuals, check_calendar and book_slot. On each turn the model chooses which tool to call next, or writes its final answer. Your code adds one rule: stop after 8 model calls. Which describes this system?",
+      "options": [
+        {"id": "a", "text": "A workflow, because your code sets the limit on the number of steps"},
+        {"id": "b", "text": "A workflow, because your team wrote every tool the model can call"},
+        {"id": "c", "text": "An agent, because it can call more than one tool for a single request"},
+        {"id": "d", "text": "An agent, because the model decides which step comes next each turn"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The makerspace sponsor requires every booking to follow the same rules: check the student's training record, check the calendar, book the slot, then email a confirmation, in that order, every time. The model budget is small. Which design fits the booking feature best?",
+      "options": [
+        {"id": "a", "text": "A workflow, since the order of steps is a rule your code can enforce"},
+        {"id": "b", "text": "An agent, since students phrase booking requests in many different ways"},
+        {"id": "c", "text": "An agent, since only an agent can call more than one tool for a request"},
+        {"id": "d", "text": "A workflow, since a workflow never needs to call a language model at all"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student writes to the makerspace assistant: \"My prints on the 3D printer keep peeling off the bed, and the fix in the manual didn't help.\" Sometimes the first manual page the assistant finds solves a problem like this. Other times it has to search again based on what it read, then check the printer's maintenance log. Should this part of the assistant be a workflow or an agent? Answer with one word."
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "The makerspace assistant sends a nightly reminder to each student who has a booking the next day. A fixed workflow version uses exactly 1 model call per reminder. An agent version averaged 4 model calls per reminder in testing. Assume every model call costs $0.01 and the makerspace sends 900 reminders a month. How many dollars more per month would the agent version cost than the workflow version?",
+      "unit": "dollars per month"
+    }
+  ]
+}

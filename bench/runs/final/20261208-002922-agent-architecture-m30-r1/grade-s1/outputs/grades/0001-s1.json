@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is what makes it an agent: the model picks an action, the program runs it, the result comes back, repeat. A longer prompt or a bigger model only changes what one call can do."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. You picked the model reading the calendar by opening the booking system on its own. It can't. The model only writes text, so all it outputs is a request: 'call check_calendar with laser cutter and tomorrow's date.' Your program runs that call and hands the result back. It's tempting because the reply sounds like the model checked, but your code did the checking. Read: Claude Platform Docs, \"How tool use works\", section \"The tool-use contract\" (\"The model never runs anything on its own\"), https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Same edit, same failing test, 40 times: more steps won't help. A step limit stops the loop and hands the problem back to a person. It also caps cost, which matters for your sponsor's budget."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong: it's 4 calls, not 1. The model doesn't run the tools inside one call. Each call ends with one tool request or the final answer, so it's call 1 -> check_calendar, call 2 -> search_manuals, call 3 -> check_training_record, call 4 -> final answer. Your program runs the three tools between those calls. This is also why each extra tool step costs you another model call. Read: Claude Platform Docs, \"How tool use works\", section \"The agentic loop (client tools)\" (the 5-step list: run the tool, send a new request with the result, repeat), https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right. Yes, the program sends the result back to the model, as part of the next call. You left out why: so the model can use it to pick its next step or write the final answer. Without that result in its next input, the model has no idea what the tool found. Read: Claude Platform Docs, \"How tool use works\", section \"The agentic loop (client tools)\", step 4 (\"Send a new request containing the original messages, the assistant's response, and ... the tool_result blocks\"), https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "First sentence is right: the model gets each tool's name and description and picks the one that fits. The second part is wrong. The model doesn't remember anything from earlier sessions on its own. Each call starts blank and only knows what your program sends it that time. If you want the assistant to remember past choices, your code has to save them and send them back in. Read: Claude Platform Docs, \"Using the Messages API\", section \"Multiple conversational turns\" (\"the Messages API is stateless, so you send the full conversation history with each request\"), https://platform.claude.com/docs/en/build-with-claude/working-with-messages."
+    }
+  ],
+  "summary": "Got right: what makes something an agent (q1), stopping a stuck loop with a step limit (q3), and that the model picks tools from their descriptions (q6, first part). To work on: who does what. The model only writes requests; your program runs every tool (M4), and each tool step is a separate model call. Another way to see it: the model is a coach yelling plays from the sideline. It never touches the ball, and it only knows the score when someone tells it. Also, the model doesn't remember past sessions on its own (M3). Think of it like a Minecraft world you never saved: close it and it's gone. Your program has to save things and load them back in. Next step: redo q4 on paper, writing 'model' or 'program' next to every step of the laser cutter request."
+}

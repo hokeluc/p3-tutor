@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The model is stateless and its weights do not change from use, so a new session's context holds only what the program puts in it; the preference survives only if the program stored it and loads it back. Options a and d show the belief that the model remembers earlier sessions on its own; b shows the belief that the API keeps context open between calls or sessions."
+    },
+    {
+      "id": "q2",
+      "answer": 7370,
+      "tolerance": 0.5,
+      "rationale": "Call 1 sends 2,000 + 50 = 2,050. Call 2 adds the 40-token request and 300-token result: 2,390. Call 3 adds 40 + 500 more: 2,930. Total 2,050 + 2,390 + 2,930 = 7,370. 2,930 counts only the last call; 7,250 leaves out the tool requests; 3,370 counts the 2,000-token instructions only once, as if history were not resent every call."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Retrieval sends only the one or two passages a question needs, so it uses the fewest input tokens. Options a and d both put all 150 pages into the context of every call (a loaded memory file is still context), multiplying the cost by the number of calls and weakening recall; c relies on training data that does not contain this makerspace's manuals."
+    },
+    {
+      "id": "q4",
+      "answer": "the program",
+      "accepted": ["program", "the program around the model", "program around the model", "the agent program", "the application", "application", "the code around the model", "the Python program", "the program that calls the model", "the harness", "the orchestrator"],
+      "rationale": "The program stores the message list, appends each tool request and result, and resends the whole list on every call, so the call 1 result is in call 3's input. Answering 'the model' or 'the model's memory' shows the belief that the model remembers earlier steps on its own."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Nothing else records the unfinished list, so it is exactly what agent notes (persistent memory the program stores and reloads) are for. Option a shows the belief that the model remembers earlier sessions on its own; the calendar (b) records bookings, not requests; the manuals (c) never contained the student's list."
+    }
+  ]
+}

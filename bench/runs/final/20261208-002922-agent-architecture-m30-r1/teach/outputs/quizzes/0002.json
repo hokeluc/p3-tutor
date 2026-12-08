@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Tuesday a student tells your makerspace assistant, \"I prefer the Prusa 3D printer.\" On Wednesday the same student starts a new session and asks, \"Which printer do I prefer?\" Under what condition can Wednesday's run answer correctly?",
+      "options": [
+        {"id": "a", "text": "Always, since the model learned it from Tuesday's chat"},
+        {"id": "b", "text": "Always, since the API keeps Tuesday's session open"},
+        {"id": "c", "text": "Only if the program saved it and loads it back in"},
+        {"id": "d", "text": "Always, since the model reads past session logs itself"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A run of the assistant makes 3 model calls. Every call sends the same 2,000 tokens of instructions and tool definitions, plus the student's 50-token message, plus everything added earlier in the run; nothing is ever removed. Call 1 writes a 40-token tool request, and that request and a 300-token tool result are added to the history. Call 2 writes a 40-token tool request, and that request and a 500-token result are added. Call 3 writes the final answer. How many input tokens are sent across all 3 calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The makerspace's machine manuals total about 150 pages, which fits in the model's context window. A typical booking run makes four model calls, and each question needs only one or two passages. Which design gives the model the passage it needs while sending the fewest input tokens per run?",
+      "options": [
+        {"id": "a", "text": "Save all the manuals in a memory file loaded at every session start"},
+        {"id": "b", "text": "Search the manuals and add only the matching passages to the context"},
+        {"id": "c", "text": "Rely on what the model already learned about these machines in training"},
+        {"id": "d", "text": "Paste all the manuals into the system prompt sent with every call"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "On call 3 of an agent run, the model uses a tool result that came back after call 1, even though the model keeps nothing between calls. Name the part of the agent system that made that result available on call 3. Answer in a few words."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday a student gives the assistant a list of five parts to laser-cut, then leaves before finishing. No other makerspace system records unfinished requests. On Thursday the student starts a new session and says, \"Let's finish my list.\" Which design lets the assistant continue?",
+      "options": [
+        {"id": "a", "text": "The model recalls Monday's list from the earlier session"},
+        {"id": "b", "text": "The booking calendar holds the list until they come back"},
+        {"id": "c", "text": "The assistant searches the machine manuals for the list"},
+        {"id": "d", "text": "The program saved a note of the list and loads it back"}
+      ]
+    }
+  ]
+}

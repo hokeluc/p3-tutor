@@ -1,0 +1,203 @@
+{
+  "duration_api_ms": 139915,
+  "stop_reason": "end_turn",
+  "session_id": "8b5ae16d-2b85-4576-bd73-8978e69b6ab6",
+  "total_cost_usd": 0.4228914299999999,
+  "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 43161,
+    "cache_read_input_tokens": 459939,
+    "output_tokens": 13413,
+    "output_tokens_details": {
+      "thinking_tokens": 4668
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 43161,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 482,
+        "cache_read_input_tokens": 53996,
+        "cache_creation_input_tokens": 212,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 212
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 18255,
+      "cacheReadInputTokens": 479634,
+      "cacheCreationInputTokens": 49747,
+      "webSearchRequests": 0,
+      "costUSD": 0.4196823999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7234,
+      "cacheCreationEphemeral5mInputTokens": 6586,
+      "cacheCreationEphemeral1hInputTokens": 43161,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 3379,
+      "cacheReadInputTokens": 3263,
+      "cacheCreationInputTokens": 11892,
+      "webSearchRequests": 0,
+      "costUSD": 0.00320903,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1645,
+      "cacheCreationEphemeral5mInputTokens": 11892,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_018VjoJYNCWCpUEYgdgMxXAz",
+      "tool_input": {
+        "command": "ls -R | head -100 && cat FORMATS.md MISSION.md PREFERENCES.md NOTES.md 2>&1; for f in learning-records/*; do echo \"== $f\"; cat \"$f\"; done",
+        "description": "List workspace and read learner files"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01CxtpCFKB9qDJJmN6BNfUhy",
+      "tool_input": {
+        "file_path": "/private/var/folders/f8/g82qkh6j4hz6ktdt3_b7jcr00000gn/T/p3-vy8_5wid/keys/0001.json"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_013KTBRe4NKVm3iHqtJkR62z",
+      "tool_input": {
+        "file_path": "/private/var/folders/f8/g82qkh6j4hz6ktdt3_b7jcr00000gn/T/p3-vy8_5wid/keys/0002.json"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01QZCgkJVwsZV2RnrMrGMxUg",
+      "tool_input": {
+        "command": "python3 - <<'EOF'\nimport json\np='quizzes/0002.json'; q=json.load(open(p))\nit={i['id']:i for i in q['items']}\nit['q1']['stem']=\"Two versions of the makerspace assistant's booking feature: in Version A, your Python code always calls check_training, then check_calendar, then book_slot, and calls the model only to write the reply. In Version B, the model gets those three tools in a loop and decides which to call next. What makes Version A a workflow rather than an agent?\"\nit['q1']['options']=[\n {\"id\":\"a\",\"text\":\"It calls the model only once, and one model call can't be an agent\"},\n {\"id\":\"b\",\"text\":\"Your code, not the model, fixes which step runs next\"},\n {\"id\":\"c\",\"text\":\"It uses a smaller model that is unable to choose tools\"},\n {\"id\":\"d\",\"text\":\"Its prompt tells the model the order to call the tools\"}]\nit['q2']['stem']=\"The makerspace assistant first sends every student message to the model with one instruction: label it booking, manual_question or other. Your code then reads the label and runs the fixed sequence of steps you wrote for that label. Is this system a workflow or an agent? Answer with one word.\"\nit['q3']['options'][2]={\"id\":\"c\",\"text\":\"An agent, because it can call more than one tool for a single request\"}\nit['q4']['options'][0]={\"id\":\"a\",\"text\":\"A workflow, since the order of steps is a rule your code can enforce\"}\nit['q4']['options'][1]={\"id\":\"b\",\"text\":\"An agent, since students phrase booking requests in many different ways\"}\nit['q5']['stem']=\"A student writes to the makerspace assistant: \\\"My prints on the 3D printer keep peeling off the bed, and the fix in the manual didn't help.\\\" Sometimes the first manual page the assistant finds solves a problem like this. Other times it has to search again based on what it read, then check the printer's maintenance log. Should this part of the assistant be a workflow or an agent? Answer with one word.\"\njson.dump(q,open(p,'w'),indent=2,ensure_ascii=False); open(p,'a').write('\\n')\nEOF",
+        "description": "Apply reviewer fixes to quiz 0002"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01DbRXFopTk82s6fWKWgjoaB",
+      "tool_input": {
+        "command": "python3 -m json.tool quizzes/0002.json >/dev/null && python3 -m json.tool keys/0002.json >/dev/null && echo ok",
+        "description": "Check that both files are valid JSON"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01XnNMX6eBmWZdf2QtY95Cuk",
+      "tool_input": {
+        "command": "python3 -m json.tool quizzes/0002.json >/dev/null && echo ok",
+        "description": "Check that the quiz file is valid JSON"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 29,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is ready: **\"Workflow or agent? Designing the makerspace assistant\"**. It has six questions on O4, all set in your makerspace assistant:\n\n- **Questions 1–3:** tell a workflow from an agent by asking who decides the next step, your code or the model. Includes a routing setup and an agent with a step limit.\n- **Questions 4–5:** choose a workflow or an agent for two parts of the assistant: booking, and troubleshooting from the manuals.\n- **Question 6:** work out what choosing an agent costs per month when a workflow would do the job.\n\nThere are four multiple-choice questions, two one-word answers and one number. The answer key is in `keys/0002.json`.\n\n**You haven't had a lesson on this yet.** I based the quiz on Anthropic's \"Building effective agents\" guide, so treat it as a check of what you can already reason out.\n\nA reviewer checked the draft, and I fixed the questions that gave away their own answers or had a second answer you could defend. Two of its suggestions I didn't take: question 6 is still a cost calculation rather than a judgement call, and nothing on the quiz tests latency.\n\nI couldn't run a format check on the two files, because the permission settings blocked it. The edits were small, so any error is unlikely, but it hasn't been checked.\n\nDo you want to take it here in the chat, or on your own and send me your answers to grade?",
+  "ttft_ms": 880,
+  "type": "result",
+  "duration_ms": 140874,
+  "uuid": "2b67984f-5eff-4455-aca4-a9ef62f1ffd6",
+  "ttft_stream_ms": 641,
+  "time_to_request_ms": 235,
+  "first_content_frame_ms": 641,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 30,
+      "outputTokens": 18255,
+      "cacheReadInputTokens": 479634,
+      "cacheCreationInputTokens": 49747,
+      "webSearchRequests": 0,
+      "costUSD": 0.4196823999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7234,
+      "cacheCreationEphemeral5mInputTokens": 6586,
+      "cacheCreationEphemeral1hInputTokens": 43161,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 3379,
+      "cacheReadInputTokens": 3263,
+      "cacheCreationInputTokens": 11892,
+      "webSearchRequests": 0,
+      "costUSD": 0.00320903,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1645,
+      "cacheCreationEphemeral5mInputTokens": 11892,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-08T00:40:09.417Z"
+}

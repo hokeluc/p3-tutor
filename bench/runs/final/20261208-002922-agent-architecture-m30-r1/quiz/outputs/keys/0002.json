@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A workflow runs LLMs and tools through code paths you wrote in advance; an agent lets the model direct its own process. The difference is who owns the control flow. The number of model calls (a) does not decide it, since an agent's loop can end after one call. Model size (c) is irrelevant, and in Version A the order lives in your code, not in a prompt (d); a prompt that suggests an order still leaves the model choosing."
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "it is a workflow", "routing workflow", "a routing workflow"],
+      "rationale": "This is the routing pattern: the model classifies the input, but your code picks the path and every step on it, so the code owns the control flow. Answering agent mistakes using a model for a decision for letting the model direct the process."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "The model chooses each next step, so it owns the control flow and the system is an agent. A step limit is a stopping condition, a guardrail agents commonly have; it does not hand the steps back to your code (a). Who wrote the tools (b) does not matter. Option c gives the wrong reason: a workflow can call several tools for one request too."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The steps are known in advance and must run the same way every time, which is exactly where a workflow's predictability and consistency win, and it avoids paying for the model to rediscover a fixed path. Option b confuses varied input with varied steps: however a student phrases it, the booking steps are the same. Option c is false (a workflow can call many tools), and d is false (a workflow can still call the model, for example to write the confirmation)."
+    },
+    {
+      "id": "q5",
+      "answer": "agent",
+      "accepted": ["an agent", "it should be an agent"],
+      "rationale": "The next step depends on what the last search returned, so the number and order of steps can't be known in advance. Agents fit open-ended problems like this, where no fixed path can be hardcoded. Answering workflow ignores that you cannot write the sequence of steps in advance."
+    },
+    {
+      "id": "q6",
+      "answer": 27,
+      "tolerance": 0.01,
+      "rationale": "The agent uses 4 - 1 = 3 extra calls per reminder; 3 x 900 = 2,700 extra calls, and 2,700 x $0.01 = $27 a month. This is the cost and latency an agent trades away when a fixed workflow would do. An answer of 36 counts all 4 calls rather than the extra 3."
+    }
+  ]
+}
