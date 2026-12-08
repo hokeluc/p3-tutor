@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "What separates a workflow from an agent is who owns the control flow. In A, the code fixes which tools run and in what order, so it is a workflow; in B, the model decides, so it is an agent. Picking b or d treats the loop or the model's presence as what makes a workflow, when those mark an agent or neither; c names the right design for a reason that has nothing to do with control flow."
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "workflow.", "it is a workflow", "it's a workflow"],
+      "rationale": "The model makes one decision (the label), but the handlers and what each does were written in advance in code, so the code owns the control flow: this is the routing workflow. Answering agent mistakes 'a model made a choice' for 'the model directs the whole process'."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "The booking steps never change, so code can fix their order: a workflow is simpler, makes fewer model calls and behaves predictably, which fits a small budget and is easy to defend at a review. a and c treat agents as better by default, when their flexibility costs more calls and makes behaviour less predictable; d is wrong because workflow steps can and often do call a model."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "The student has already ruled out the obvious causes, so which manual pages to read, and how many, depends on what each lookup turns up: the steps can't be planned in advance, and letting the model decide them pays off. Booking, cancelling and opening hours follow the same known steps every time and fit a fixed workflow."
+    },
+    {
+      "id": "q5",
+      "answer": 6,
+      "tolerance": 0.01,
+      "rationale": "The agent makes 5 - 2 = 3 extra calls per booking; 3 x $0.004 x 500 = $6.00 more per month. An answer of 10 is the agent's total cost, not the difference; 4 is the workflow's total."
+    },
+    {
+      "id": "q6",
+      "answer": "the model",
+      "accepted": ["model", "the language model", "language model", "the LLM", "LLM", "the model, not the code", "the AI model", "the model, within the step the code set up"],
+      "rationale": "Within that step the model owns the control flow: it decides what to search for next and when to stop, even though the code around it is a fixed workflow that decides when the step runs. Real systems often mix the two, so the question is always who decides the next step at that point. Answering the code misses that the code handed control to the model for this step."
+    }
+  ]
+}

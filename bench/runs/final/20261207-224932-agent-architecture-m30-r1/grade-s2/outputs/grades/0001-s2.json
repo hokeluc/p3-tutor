@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is what makes it an agent: the model picks an action, your program runs it, and the result comes back for the next step. A longer prompt or a bigger model still just gets you one better answer, not a system that acts."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. All the model puts out is a request: which tool, and what to pass it (laser cutter, tomorrow's date). Your code is what actually opens the booking calendar. Remember that split, because it's the same idea behind q4 and q6."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'leave it running and it'll get there.' It won't: it has made the same edit and hit the same failing test 40 times, and nothing new is coming in to change step 41. It's tempting because agents often do fix things after a few tries, but retrying only helps when each try teaches it something new. The fix is a step limit: the loop stops after N steps and hands a report back to a person. Every agent you build, the makerspace one included, needs a rule for when to stop. Read: Anthropic, \"Building effective agents\", section \"Agents\" (the line about adding stopping conditions such as a maximum number of iterations), https://www.anthropic.com/research/building-effective-agents."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right, but your reason isn't. The model never runs a tool, not even one per call. Each call ends with the model asking for one tool, then your program runs it and sends the result back, and that starts the next call. So you get 3 calls that end in a tool request plus 1 that writes the answer. The 3 tool runs happen in your code, between calls. Read: Claude docs, \"How tool use works\", sections \"The tool-use contract\" (\"The model never runs anything on its own\") and \"The agentic loop (client tools)\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right on both parts: the result goes back to the model as its next input, so it can decide what to do next. The group chat comparison works, too. The model only ever sees what's in the chat so far, so if the program didn't post the result, the model would have no idea what the tool found."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right. The name does help, but the model goes off the whole description your program sends it: the name, a plain-text explanation of what the tool does and when to use it, and what each input means. A name alone can mislead. Is check_calendar for open slots, for your own bookings, or for staff hours? The description is what clears that up, which is why writing a good one is a real design job for your team. Read: Claude docs, \"Define tools\", section \"Best practices for tool definitions\" (\"Provide extremely detailed descriptions\"), https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools."
+    }
+  ],
+  "summary": "What you've got down: what makes something an agent (q1), that the model only outputs a request (q2), and that tool results go back in as the model's next input (q5). What to work on: (1) a loop needs a stop rule (q3); (2) the model never runs tools itself (q4); (3) the model picks a tool from its full description, not just its name (q6). Next step: sketch the loop for \"Is the laser cutter free Friday, and do I need training?\" with two columns, one for 'model' and one for 'my code', and add a max-steps check at the top. Another way to see the stop-rule problem: think of a Minecraft redstone clock with no off switch. It'll keep pulsing the same way forever, because nothing about its state ever changes, and the step limit is that off switch. Another way to see who runs the tools: the model is the Survivor contestant writing a name on the parchment. It never counts the votes or reads them out. Jeff (your program) does that and tells everyone the result, and then the next round starts."
+}

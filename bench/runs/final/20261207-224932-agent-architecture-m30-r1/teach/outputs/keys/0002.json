@@ -1,0 +1,31 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The model is stateless and sees only what the program sends. Keeping just the two most recent messages dropped the calendar result from call 3's input. Context rot and a full window do not apply to a two-message history, and the API keeps no history to delete."
+    },
+    {
+      "id": "q2",
+      "answer": 13500,
+      "tolerance": 0,
+      "rationale": "The fixed 1,500 tokens are sent on all 5 calls (7,500), and the excerpt rides along on calls 3, 4 and 5 (3 x 2,000 = 6,000): 13,500 in total. An answer of 9,500 counts the excerpt once; 15,500 or 11,500 counts it on the wrong number of calls."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "The chunk lost its surroundings: on its own it does not say which machine it describes. Prepending a short line naming the source manual and section before indexing (contextual retrieval) lets the search tell the router's depth from the engraver's. A bigger window, a note, or more chunks leaves the mislabeled chunk looking like the right answer."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Compaction replaces the history with a summary, and details the summary leaves out are gone from the fresh window. The model knowing it looked the speed up shows the result was in context once, so b is wrong; context rot and window size do not explain a value that is simply absent."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Context does not survive between sessions, so the fact has to be written to storage and loaded into the context in the next session. A bigger window or a system-prompt instruction cannot make a stateless model remember, and the manuals do not hold student preferences."
+    }
+  ]
+}

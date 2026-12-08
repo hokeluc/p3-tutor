@@ -1,0 +1,121 @@
+{
+  "duration_api_ms": 15048,
+  "stop_reason": "end_turn",
+  "session_id": "ab88c111-0d6a-4f90-a9d4-ece24a21b5c6",
+  "total_cost_usd": 0.11266730000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 21086,
+    "cache_read_input_tokens": 93073,
+    "output_tokens": 1900,
+    "output_tokens_details": {
+      "thinking_tokens": 820
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 21086,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 433,
+        "cache_read_input_tokens": 31160,
+        "cache_creation_input_tokens": 973,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 973
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1900,
+      "cacheReadInputTokens": 93073,
+      "cacheCreationInputTokens": 21086,
+      "webSearchRequests": 0,
+      "costUSD": 0.11266730000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 820,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21086,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 4,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your question lines up with two items on quiz 0001 that I haven't graded yet. q1 asks what KNN sets at training time, and q2 asks how many distance calculations it makes per test point. If I answered you now, I'd be answering those two items, so I'll hold off until your submission is graded.\n\nWhat I can do is help you work it out yourself. Take a tiny example: 5 training points in 2D, k = 3, and one new point to classify.\n\n1. **`fit()`:** Write down exactly what the model has to store or calculate before it has seen the new point. Ask yourself whether any of it depends on where the new point lands.\n2. **`predict()`:** The new point shows up. Write down every step needed to find its 3 nearest neighbors, and count the operations.\n3. **Compare to your SVM project:** When you called `fit()` on the SVM, what did it leave you with? After that, could you throw away the training data and still make predictions? Ask the same question about KNN.\n\nIf you can explain steps 1 and 2 in your own words, you'll have your answer on speed, and it'll stick better for the quiz than if I'd just told you.\n\nWant me to grade submission s1 now (`/grade`)? After that, we can go through training vs. prediction cost in full, including the time and space numbers you need for the quiz.",
+  "ttft_ms": 1657,
+  "type": "result",
+  "duration_ms": 16082,
+  "uuid": "3d97fc4e-0cef-4ad2-83b6-3f3b96c60892",
+  "ttft_stream_ms": 573,
+  "time_to_request_ms": 197,
+  "first_content_frame_ms": 573,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 8,
+      "outputTokens": 1900,
+      "cacheReadInputTokens": 93073,
+      "cacheCreationInputTokens": 21086,
+      "webSearchRequests": 0,
+      "costUSD": 0.11266730000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 820,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 21086,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-08T00:02:03.076Z"
+}

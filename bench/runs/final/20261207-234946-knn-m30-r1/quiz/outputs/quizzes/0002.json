@@ -1,0 +1,79 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Spotting KNN mistakes in Riley's song-genre project",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your classmate Riley is building a KNN classifier that predicts a song's genre from its audio features, using 1,000,000 training songs. Riley's notes say: \"Fitting the model took 0.01 seconds, so predicting the genre of new songs will be just as fast.\" What is wrong with this claim?",
+      "options": [
+        {"id": "a", "text": "Nothing: fitting built the decision boundary, so a prediction only checks which side of it the new song falls on."},
+        {"id": "b", "text": "Nothing: fitting computed every pairwise distance, so a prediction only looks up the stored distances for the new song."},
+        {"id": "c", "text": "Fitting only stored the songs, so with brute-force search each prediction must compute the distance to all 1,000,000 songs."},
+        {"id": "d", "text": "Fitting was fast only because k was small, so raising k would make fitting slow while every prediction stayed just as fast."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Riley's KNN genre classifier feeds two features straight into Euclidean distance: tempo (60 to 200 beats per minute) and danceability (0 to 1). Riley's notes say: \"Euclidean distance treats both features equally, so both matter the same amount.\" What is wrong with this claim?",
+      "options": [
+        {"id": "a", "text": "Tempo's much larger range dominates the distance, so danceability barely affects which songs end up as nearest."},
+        {"id": "b", "text": "Danceability dominates the distance, because its small values change by tiny amounts that the distance treats as precise."},
+        {"id": "c", "text": "Nothing is wrong for classification; the feature ranges only distort the distances when KNN is used for regression."},
+        {"id": "d", "text": "Nothing is wrong, because KNN learns a weight for each feature at training time that cancels out the range difference."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Riley fits a KNN genre classifier with k = 1 on 5,000 songs, where no two songs have identical features, then scores it on those same 5,000 songs and gets 100% accuracy. Riley's notes say: \"100% accuracy proves the model is excellent.\" What is wrong with this claim?",
+      "options": [
+        {"id": "a", "text": "Nothing: 100% accuracy shows the audio features predict genre perfectly, so new songs will be classified just as well."},
+        {"id": "b", "text": "Each training song is its own nearest neighbour, so the score shows memorization; accuracy must be measured on held-out songs."},
+        {"id": "c", "text": "Nothing: the score is trustworthy as long as the 5,000 songs were a random sample of all the songs Riley cares about."},
+        {"id": "d", "text": "k = 1 underfits the training songs, so the model's true accuracy on new songs will be even higher than this 100% score."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Riley's notes on the KNN genre classifier say: \"Using more neighbors means using more information, so a larger k always gives higher accuracy on new songs.\" What is wrong with this claim?",
+      "options": [
+        {"id": "a", "text": "Nothing: a larger k is always more accurate on new songs; the only cost of a larger k is a slower prediction."},
+        {"id": "b", "text": "A larger k overfits, because each prediction memorizes more of the training songs and picks up more of their noise."},
+        {"id": "c", "text": "Nothing: k only changes how fast predictions run, and it has no effect at all on accuracy on new songs."},
+        {"id": "d", "text": "A large k smooths too much; at k equal to the training size, every new song gets the most common genre."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Riley builds a second model, a KNN regressor that predicts a song's popularity score from its audio features. Every training song has a popularity score between 0 and 100. Riley's notes say: \"For a new song with more extreme features than any training song, the model could predict a popularity of 120.\" Is this claim right?",
+      "options": [
+        {"id": "a", "text": "Yes: KNN regression extends the trend in the neighbors' scores past the training data, much like linear regression does."},
+        {"id": "b", "text": "No: the prediction is the average of the k nearest songs' scores, so it can never go above the highest training score."},
+        {"id": "c", "text": "Yes: KNN regression adds up the scores of the k nearest songs, so the prediction can easily go higher than 100."},
+        {"id": "d", "text": "No: the prediction is the score of the single nearest song, so it is always exactly one of the training scores."}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Riley adds 500 extra audio features to the KNN genre classifier, most of them unrelated to genre. Riley's notes say: \"KNN uses all the information it gets, so more features can only make it more accurate.\" What is wrong with this claim?",
+      "options": [
+        {"id": "a", "text": "Nothing about accuracy is wrong; the only real downside is that the fitting step now takes much longer to complete."},
+        {"id": "b", "text": "Nothing is wrong, because the unrelated features add the same amount to every distance, so they cancel out in the ranking."},
+        {"id": "c", "text": "The unrelated features add noise to every distance, so the nearest songs are no longer the most similar in genre."},
+        {"id": "d", "text": "Nothing is wrong as long as k is raised to match the number of features, which keeps the vote reliable again."}
+      ]
+    }
+  ]
+}

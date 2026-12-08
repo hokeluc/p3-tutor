@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "KNN is a lazy learner: fitting just stores the training data, with no decision boundary and no precomputed distances. The work happens at prediction time, about n x d operations per query with brute-force search (here 1,000,000 distances per song). Option a shows the belief that KNN builds a decision boundary at training time; option b confuses storing data with precomputing distances, which cannot include a song not yet seen; option d puts the cost of k in fitting, where k plays no part."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Euclidean distance adds squared differences, so a tempo gap of tens of BPM swamps a danceability gap of at most 1. Standardizing or min-max scaling the features fixes this. Option d shows the belief that KNN learns weights at training time; option c wrongly limits the scaling problem to regression; option b reverses which feature dominates."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "With k = 1, each training song's nearest neighbour is itself at distance 0, so training accuracy is always 100% and says nothing about new songs. k = 1 overfits; accuracy must come from held-out data or cross-validation. Option c assumes a random sample fixes the problem, but the issue is testing on the training data; option d reverses k = 1 (it overfits, not underfits)."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "k trades variance for bias: a small k overfits to noise, a large k underfits by averaging over songs that are not really similar, and at k = n every prediction is the majority genre. k is tuned with validation data. Option b reverses the direction (small k overfits, not large k); options a and c deny that k affects accuracy in both directions."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "KNN regression predicts the mean (or a distance-weighted mean) of the k nearest training targets, and an average can never exceed the largest value averaged, so it cannot go above 100 or extrapolate. A median of neighbours would stay in range too, but the standard rule is the mean. Option a imports linear regression's behaviour; option c confuses averaging with summing; option d holds only for k = 1, since in general the prediction is an average and need not equal any training score."
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "Standard KNN weighs every feature equally in the distance, so hundreds of irrelevant features add noise that drowns out the useful ones, and in high dimensions distances between points become similar (the curse of dimensionality). Feature selection or dimensionality reduction helps. Option a wrongly puts the cost in fitting, which only stores data; option b is false because the noise added differs from song to song, so it reshuffles the ranking."
+    }
+  ]
+}

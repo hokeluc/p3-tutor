@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "KNN: lazy learning, distance, k and cost",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "You train a brute-force KNN classifier and a logistic regression model on the same dataset of 1 million rows. Which statement about where each model's computation happens is correct?",
+      "options": [
+        {"id": "a", "text": "KNN: slow fit, fast predict; LogReg: fast fit, slow predict"},
+        {"id": "b", "text": "Both models: slow fit, fast predict"},
+        {"id": "c", "text": "KNN: fast fit, slow predict; LogReg: slow fit, fast predict"},
+        {"id": "d", "text": "Both models: fast fit, slow predict"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A scikit-learn KNeighborsRegressor with k = 4 and the default uniform weights finds a new point's four nearest neighbors. Their target values are 2, 3, 3 and 10. What exact value does it predict?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A query point differs from stored point X by feature gaps of (5, 0) and from stored point Y by feature gaps of (3, 3). Which point is nearer under Manhattan distance (p = 1), and which under Euclidean distance (p = 2)?",
+      "options": [
+        {"id": "a", "text": "Y is nearer under p = 1; X is nearer under p = 2"},
+        {"id": "b", "text": "X is nearer under p = 1; Y is nearer under p = 2"},
+        {"id": "c", "text": "X is nearer under both p = 1 and p = 2"},
+        {"id": "d", "text": "Y is nearer under both p = 1 and p = 2"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A ski resort has 500 days of training data. With uniform weights and k = 500 (every training day), a KNN classifier predicts 'powder day or not' and a KNN regressor predicts snowfall. What do the two models predict for any new day?",
+      "options": [
+        {"id": "a", "text": "The single nearest day's label and the nearest day's snowfall"},
+        {"id": "b", "text": "A local vote of similar days and their local average snowfall"},
+        {"id": "c", "text": "The majority label of all days and the median snowfall of all days"},
+        {"id": "d", "text": "The majority label of all days and the mean snowfall of all days"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A brute-force KNN model is fit on N = 10,000 training points with D = 50 numeric features each. Not counting the labels, how many feature values must the fitted model keep in memory?",
+      "unit": "values"
+    }
+  ]
+}

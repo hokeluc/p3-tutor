@@ -1,0 +1,155 @@
+{
+  "duration_api_ms": 50300,
+  "stop_reason": "end_turn",
+  "session_id": "e1e69465-e52e-4f73-b050-937edd071dd1",
+  "total_cost_usd": 0.23602420000000002,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 22127,
+    "cache_read_input_tokens": 123396,
+    "output_tokens": 2473,
+    "output_tokens_details": {
+      "thinking_tokens": 56
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 22127,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 898,
+        "cache_read_input_tokens": 32117,
+        "cache_creation_input_tokens": 1057,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1057
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 5789,
+      "cacheReadInputTokens": 196204,
+      "cacheCreationInputTokens": 44156,
+      "webSearchRequests": 0,
+      "costUSD": 0.22113490000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 338,
+      "cacheCreationEphemeral5mInputTokens": 22029,
+      "cacheCreationEphemeral1hInputTokens": 22127,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 38628,
+      "outputTokens": 2053,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0148893,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 977,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 6,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your quiz 0001 results: **1 correct, 1 partial, 1 wrong.** The full grades are in `grades/0001-s1.json`.\n\n**What you got right**\n- **q2 (correct):** 100 distance calculations per test point. Every query gets compared to every stored training point. With d features, each distance costs O(d), so one prediction costs O(n·d).\n- **q3, first half:** For classification, each neighbor votes for its label and the majority wins.\n\n**What you need to work on**\n- **q1 (wrong):** You picked \"decision boundary.\" KNN doesn't build one at training time. Fitting just stores the training points in the feature space, which is option b. Nothing gets computed until a query arrives. That's what \"lazy learning\" means. The boundary you see in plots is only where predictions would flip, and it's worked out at prediction time. It's an easy trap because SVM and linear regression, which you've built, do learn their parameters when they're fit.\n- **q3, second half (partial):** Standard KNN regression takes the **mean** of the k neighbors' target values, not the median. If the neighbors' targets are 2, 3 and 10, KNN predicts 5, not 3.\n\n**Another way to see each mistake**\n- **Fit = save, predict = compute.** Fitting KNN is like saving a Minecraft world file. Nothing gets calculated until you load the world and walk somewhere. Only then does KNN look around for neighbors.\n- **Mean is to regression what the vote is to classification.** Classification asks \"which label shows up most among my k neighbors?\" Regression asks \"what's the average value of my k neighbors?\"\n\n**What to brush up on**\n- **q1:** Training only stores the data, with no boundary and no precomputed distances. Read: scikit-learn User Guide, \"1.6 Nearest Neighbors\", the intro and \"1.6.2. Nearest Neighbors Classification\", https://scikit-learn.org/stable/modules/neighbors.html\n- **q3:** KNN regression averages the neighbors' targets. Read: scikit-learn User Guide, \"1.6.3. Nearest Neighbors Regression\", https://scikit-learn.org/stable/modules/neighbors.html\n\n**Next step:** Read sections 1.6.2 and 1.6.3. Then work out one regression prediction by hand with k = 3: pick 5 points, find the 3 nearest to a query and average their targets.\n\nI've also logged these results in `learning-records/0002-quiz-0001-fit-and-regression.md` and updated `NOTES.md`.\n\nWant a short lesson on lazy learning and KNN's time and space cost next? Space cost is on your class quiz, and we haven't covered it yet.",
+  "ttft_ms": 1824,
+  "type": "result",
+  "duration_ms": 51702,
+  "uuid": "98bbd098-b45d-43e7-af24-bd432b93baf2",
+  "ttft_stream_ms": 800,
+  "time_to_request_ms": 232,
+  "first_content_frame_ms": 800,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 22,
+      "outputTokens": 5789,
+      "cacheReadInputTokens": 196204,
+      "cacheCreationInputTokens": 44156,
+      "webSearchRequests": 0,
+      "costUSD": 0.22113490000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 338,
+      "cacheCreationEphemeral5mInputTokens": 22029,
+      "cacheCreationEphemeral1hInputTokens": 22127,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 38628,
+      "outputTokens": 2053,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.0148893,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 977,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-08T00:01:10.866Z"
+}

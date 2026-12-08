@@ -1,0 +1,182 @@
+{
+  "duration_api_ms": 509847,
+  "stop_reason": "end_turn",
+  "session_id": "d24201c7-7a34-4637-b987-cb0fb8d7716d",
+  "total_cost_usd": 1.526435004999999,
+  "usage": {
+    "input_tokens": 46,
+    "cache_creation_input_tokens": 102148,
+    "cache_read_input_tokens": 1439828,
+    "output_tokens": 34159,
+    "output_tokens_details": {
+      "thinking_tokens": 3205
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 102148,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 690,
+        "cache_read_input_tokens": 110353,
+        "cache_creation_input_tokens": 2842,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2842
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 78,
+      "outputTokens": 63947,
+      "cacheReadInputTokens": 1684143,
+      "cacheCreationInputTokens": 188314,
+      "webSearchRequests": 0,
+      "costUSD": 1.4320472999999991,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9517,
+      "cacheCreationEphemeral5mInputTokens": 86166,
+      "cacheCreationEphemeral1hInputTokens": 102148,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 106845,
+      "outputTokens": 17004,
+      "cacheReadInputTokens": 3533,
+      "cacheCreationInputTokens": 41327,
+      "webSearchRequests": 7,
+      "costUSD": 0.094387705,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7345,
+      "cacheCreationEphemeral5mInputTokens": 41327,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01SgbWzxqvFCgmDqsvBaYqyr",
+      "tool_input": {
+        "command": "cd /private/var/folders/f8/g82qkh6j4hz6ktdt3_b7jcr00000gn/T/p3-whua_ni1; ls -R | grep -v '^$' | head -80; for f in FORMATS.md MISSION.md PREFERENCES.md NOTES.md learning-records/* RESOURCES.md GLOSSARY.md; do echo \"=== $f\"; cat \"$f\"; done",
+        "description": "List workspace and read learner files"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01MjZ7g6tmqruwHfwyhYRmom",
+      "tool_input": {
+        "command": "python3 -I -c \"\nimport re,sys\nh=open(sys.argv[1]).read()\nh=re.sub(r'(?s)<(script|style)[^>]*>.*?</\\1>','',h)\nt=re.sub(r'<[^>]+>',' ',h)\nprint(len(t.split()))\" lessons/0001-context-and-memory.html",
+        "description": "Count visible words in the lesson"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01F6SMrnuKaAf6CW9kqM8dH4",
+      "tool_input": {
+        "file_path": "/private/var/folders/f8/g82qkh6j4hz6ktdt3_b7jcr00000gn/T/p3-whua_ni1/keys/0002.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 1
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "lesson-planner": 1,
+      "focus-reviewer": 1,
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 39,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your 30-minute lesson on context and memory (O3) is ready: **`lessons/0001-context-and-memory.html`**.\n\nIt follows one example the whole way through. A student, Sam, books the laser cutter and asks about power settings for plywood, then comes back the next week.\n\n**What it covers:**\n- **Stateless model:** the model keeps nothing between calls. Your program rebuilds and resends the whole context every time.\n- **The context window:** what fills it (instructions, tool descriptions, tool results and the model's own reply) and its hard size limit.\n- **Why input tokens grow with every step:** a worked token table shows it, plus two ways to keep the history down during a run (clearing old tool results, and compaction).\n- **Context rot:** stuffing in a whole manual makes answers worse as well as more expensive.\n- **Where information lives:** in the context, in a document store you search, or in saved notes. One diagram connects all of these terms.\n- **Retrieval:** the steps for searching a manual, why exact error codes need keyword search, and the fix for chunks that lose their surroundings.\n- **Notes between sessions:** includes a design call for your team. Keep training status in the official database, and use notes for softer facts.\n- **Practice:** a worked example deciding where each piece of information should live, a version for you with the steps removed, and a two-sentence \"critique this design\" question.\n\nEvery section has a quick check with instant feedback. Sources are linked in the lesson and listed in `RESOURCES.md`. The main one is Anthropic's [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents).\n\nI also made a one-page cheat sheet you can print and bring to design reviews: `cheatsheets/context-and-memory.html`.\n\n**Quiz 0002** (5 questions) is ready whenever you want to check what stuck. It's best after a short break rather than straight after reading. You can also ask me anything about the lesson here.",
+  "ttft_ms": 921,
+  "type": "result",
+  "duration_ms": 497023,
+  "uuid": "93e781bb-62c5-429d-a63e-ce3871bef6bc",
+  "ttft_stream_ms": 700,
+  "time_to_request_ms": 135,
+  "first_content_frame_ms": 701,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 78,
+      "outputTokens": 63947,
+      "cacheReadInputTokens": 1684143,
+      "cacheCreationInputTokens": 188314,
+      "webSearchRequests": 0,
+      "costUSD": 1.4320472999999991,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9517,
+      "cacheCreationEphemeral5mInputTokens": 86166,
+      "cacheCreationEphemeral1hInputTokens": 102148,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 106845,
+      "outputTokens": 17004,
+      "cacheReadInputTokens": 3533,
+      "cacheCreationInputTokens": 41327,
+      "webSearchRequests": 7,
+      "costUSD": 0.094387705,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7345,
+      "cacheCreationEphemeral5mInputTokens": 41327,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-07T22:57:49.793Z"
+}

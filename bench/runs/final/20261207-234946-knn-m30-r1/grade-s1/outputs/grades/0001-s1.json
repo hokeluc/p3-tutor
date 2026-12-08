@@ -1,0 +1,25 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Wrong. You picked the decision boundary, but KNN never builds one at training time. Training just stores the points in the feature space (option b), and nothing else happens until a query shows up. The boundary you see in plots is only implied by where predictions would flip, and it's worked out point by point at prediction time. That's what 'lazy learning' means. It's a tempting pick because SVM and logistic regression, which you've built, do learn a boundary when they're fit. Read: scikit-learn User Guide, \"1.6 Nearest Neighbors\", the intro and \"1.6.2. Nearest Neighbors Classification\" (neighbor methods are 'non-generalizing' and 'simply store instances of the training data'), https://scikit-learn.org/stable/modules/neighbors.html"
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: 100. Each test point gets compared to every one of the 100 stored training points. Next, scale it up: 10 test points means 1,000 distance calculations, and with d features each one costs O(d). So brute-force prediction is O(n*d) per query. That's the time cost your quiz will ask about."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right. Classification is spot on: each neighbor gets one vote and the majority label wins. Regression is off, though. Standard KNN regression takes the mean of the k neighbors' target values, not the median (a median version exists, but it's not the default you'll be tested on). Quick check: if the neighbors' targets are 2, 3 and 10, KNN regression predicts 5, not 3. Read: scikit-learn User Guide, \"1.6.3. Nearest Neighbors Regression\" ('The label assigned to a query point is computed based on the mean of the labels of its nearest neighbors'), https://scikit-learn.org/stable/modules/neighbors.html"
+    }
+  ],
+  "summary": "What you've got: the cost of a prediction (one distance per stored point) and majority vote for classification. What you need to work on: (1) Training stores data and does nothing else. There's no boundary, no weights and no precomputed distances. Another way to see it: KNN 'fit' is like saving a Minecraft world file. Nothing gets calculated until you load it and walk somewhere, and that's when KNN looks around for neighbors. (2) Regression averages the neighbors' targets. Another way to see it: classification asks 'which label shows up most among my k neighbors?' and regression asks 'what's the average value of my k neighbors?' Mean is to regression what majority vote is to classification. Next step: read sections 1.6.2 and 1.6.3 of the scikit-learn Nearest Neighbors guide, then work out one regression prediction by hand with k = 3."
+}

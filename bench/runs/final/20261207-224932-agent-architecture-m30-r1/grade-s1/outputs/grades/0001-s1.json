@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop is what makes it an agent: the model picks an action, the program runs it, and the result comes back for the next step. A longer prompt or a bigger model only changes what one call can do. They don't change how the system is built."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong. The model can't open the booking system or run anything. All it can do is output text. When it decides to use a tool, it outputs a structured request: the tool's name (check_calendar) plus the arguments (laser cutter, tomorrow's date). Your program reads that request, runs the real function and hands back the calendar entries. It's easy to picture the model doing the lookup because that's how a chatbot feels from the outside, but the program does the work. Read: Tool use with Claude, \"How tool use works\" (the model returns a tool_use block, and your code runs the operation and sends back a tool_result), https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. All 40 steps already fit in context, so a bigger window or a sterner prompt won't help. The loop needs a hard stop. A step limit ends the run and hands the problem back to a person instead of burning budget on the same failing edit, and with your small model budget that matters."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Wrong: the answer is 4, not 1. The model doesn't run tools, so it can't do all three inside one call. Each call ends with exactly one tool request or the final answer. Call 1 asks for check_calendar, call 2 (now with the calendar result) asks for search_manuals, call 3 asks for check_training_record, and call 4 writes the answer. The program runs the three tools between those calls. Another way to count: one model call for each input it receives (the question plus three tool results). This also matters for cost, because every call is billed. Read: Tool use with Claude, \"How tool use works\" (the round trip: one request ends with a tool_use block, your code runs the tool, and a second request sends the tool_result back so Claude can reply), https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right. Yes, the program sends the result back to the model, adding it to the model's next input and calling the model again. You left out the why, and the question asked for it: the model can't see the result any other way, and it needs the result to decide its next step (another tool, or the final answer). Next time, give both what happens and why it happens. Read: Tool use with Claude, \"How tool use works\" (a second request sends the result back in a tool_result block so Claude can use it to answer), https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is right: the program sends the model a list of tools, each with a name and a description, and the model picks the one that matches the request. The second claim is wrong. The model doesn't remember on its own what it picked in earlier sessions. Each call starts fresh, and the model sees only what the program sends in that request. If you want the makerspace assistant to remember anything between sessions, your program has to store it and send it back in. The idea is tempting because chat apps seem to remember you, but the app is doing that by resending history. Read: Using the Messages API, \"Multiple conversational turns\" (the API is stateless, so you send the full conversation history with each request), https://platform.claude.com/docs/en/build-with-claude/working-with-messages."
+    }
+  ],
+  "summary": "What you have down: what makes something an agent (the loop) and why it needs a stopping condition. You also know the model picks tools from their names and descriptions. What to fix is one idea that cost you q2 and q4: you treat the model as if it can do things. It can't. It only reads text and writes text. Your program runs every tool, and every step of the loop is a fresh model call. On q5 you named what happens but not why, and on q6 you added a claim about memory that isn't true. Another way to see M4 (the model runs the tools itself): think of the model as a coach calling plays from the sideline. It says \"run check_calendar with these arguments,\" and your program is the player who actually runs the play and reports back. Another way to see M3 (the model remembers on its own): every model call is like a contestant entering the house with no memory. It knows only what the program hands it in that call, so anything you want remembered between sessions has to be saved and sent back by your code. Next step: take the makerspace question from q4 and write out the loop as a list of model calls. For each call, write what the model receives and what it outputs, and between calls, write what the program runs."
+}

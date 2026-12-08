@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: KNN fit and cost</title>
+  <style>
+    :root { --bg:#fffdf8; --text:#1f1d1a; --muted:#6b665e; --rule:#e4dfd4; --accent:#9a4517; --code-bg:#f3efe6;
+            --serif: Charter, "Iowan Old Style", Cambria, Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --accent:#eaa77a; --code-bg:#23211e; } }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--serif); line-height:1.5; }
+    main { max-width:44rem; margin:0 auto; padding:2rem 1.25rem; }
+    h1 { font-size:1.6rem; margin:0 0 1rem; } h2 { font-size:1.1rem; margin:1.5rem 0 0.4rem; color:var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:0.92rem; } th, td { text-align:left; padding:0.35rem 0.5rem; border-bottom:1px solid var(--rule); vertical-align:top; }
+    th { font-family:var(--sans); font-size:0.75rem; text-transform:uppercase; color:var(--muted); }
+    code { font-family:var(--mono); background:var(--code-bg); padding:0.05em 0.3em; border-radius:3px; font-size:0.88em; }
+    ul { padding-left:1.2rem; margin:0.3rem 0; }
+    @media print { :root { --bg:#fff; --text:#000; --muted:#444; --accent:#000; } main { max-width:none; padding:0; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>KNN: fit and cost on one page</h1>
+
+  <h2>Lazy learning</h2>
+  <ul>
+    <li><code>fit</code> stores X and y (maybe in a KD tree or ball tree). No boundary, no weights.</li>
+    <li><code>predict</code> does everything: distances to stored points, take k smallest, vote or average.</li>
+    <li>Boundaries in plots = <code>predict</code> run on a grid.</li>
+  </ul>
+
+  <h2>Distance</h2>
+  <ul>
+    <li>Minkowski: <code>(Σ |x_r − z_r|^p)^(1/p)</code>. p = 1 Manhattan (add gaps), p = 2 Euclidean, large p max gap.</li>
+    <li>Changing p can change who the neighbors are. Compare on validation data.</li>
+    <li>Scale features first (min-max or <code>StandardScaler</code>): big-range features otherwise dominate.</li>
+  </ul>
+
+  <h2>Prediction</h2>
+  <table>
+    <tr><th>Task</th><th>Rule</th><th>Weights</th></tr>
+    <tr><td>Classification</td><td>majority vote of k neighbors</td><td rowspan="2"><code>'uniform'</code> (default) or <code>'distance'</code> = 1/d</td></tr>
+    <tr><td>Regression</td><td><strong>mean</strong> of k neighbors' targets (not median)</td></tr>
+  </table>
+
+  <h2>Choosing k</h2>
+  <table>
+    <tr><th>k</th><th>Classification</th><th>Regression</th><th>Fit</th></tr>
+    <tr><td>1</td><td>jagged boundary, islands, 100% train accuracy</td><td>copies nearest target</td><td>overfit</td></tr>
+    <tr><td>medium</td><td>smooth boundary</td><td>local average</td><td>pick by cross-validation</td></tr>
+    <tr><td>n</td><td>majority class everywhere</td><td>overall mean everywhere</td><td>underfit</td></tr>
+  </table>
+
+  <h2>Cost (N points, D features, M queries)</h2>
+  <table>
+    <tr><th></th><th>KNN brute force</th><th>Linear model</th></tr>
+    <tr><td>Fit</td><td>~free (store)</td><td>learn D + 1 weights</td></tr>
+    <tr><td>Memory</td><td>O(DN)</td><td>O(D)</td></tr>
+    <tr><td>Per query</td><td>O(DN), any Minkowski p</td><td>O(D)</td></tr>
+    <tr><td>M queries</td><td>O(MDN)</td><td>O(MD)</td></tr>
+  </table>
+  <ul>
+    <li>KD tree: about O(D log N) per query for small D; near O(DN) once D is past ~15 to 20. Still stores all N points.</li>
+  </ul>
+  <p>Source: <a href="https://scikit-learn.org/stable/modules/neighbors.html">scikit-learn User Guide 1.6</a>. Lesson: <a href="../lessons/0001-knn-lazy-learning-distance-and-k.html">KNN under the hood</a>.</p>
+</main>
+</body>
+</html>

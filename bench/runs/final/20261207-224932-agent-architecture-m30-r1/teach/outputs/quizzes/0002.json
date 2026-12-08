@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "To save tokens, your makerspace assistant's program sends only the two most recent messages of the history on each call to a stateless model. The model asks for check_calendar at call 1 and search_manuals at call 2, and at call 3 it says it does not know whether Friday is free. What is the most likely reason?",
+      "options": [
+        {"id": "a", "text": "The calendar result was not in the messages sent at call 3"},
+        {"id": "b", "text": "Context rot made the model lose track of the calendar result"},
+        {"id": "c", "text": "The API deleted the calendar result as soon as call 1 ended"},
+        {"id": "d", "text": "The context window was full, so the model skipped the result"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's system prompt and tool descriptions take 1,500 tokens and are sent on every model call. A 2,000-token manual excerpt comes back after call 2 and stays in the history from then on. One student request takes 5 model calls. Counting only those two things, how many input tokens does the request use in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant retrieves chunks from all the machine manuals. A student asks about the maximum cutting depth of the CNC router, and the assistant answers with a chunk that reads only \"Maximum depth per pass: 12 mm\", which actually comes from the laser engraver manual. Which change most directly fixes this kind of mistake?",
+      "options": [
+        {"id": "a", "text": "Before indexing, add a line naming each chunk's manual and section"},
+        {"id": "b", "text": "Switch to a model whose context window holds a million tokens"},
+        {"id": "c", "text": "Save the chunk as a note so the next session can read it first"},
+        {"id": "d", "text": "Retrieve more chunks per question so the CNC answer is included"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Forty steps into a long run, your assistant's history is compacted: the model summarizes it and the run continues in a fresh context window that starts from the summary. Later, the model cannot recall the exact spindle speed a tool returned at step 5, though it knows it looked the speed up. What is the most likely reason?",
+      "options": [
+        {"id": "a", "text": "Context rot hid the value somewhere in the long history"},
+        {"id": "b", "text": "The tool result never entered the context in the first place"},
+        {"id": "c", "text": "The summary kept that the lookup happened but dropped the value"},
+        {"id": "d", "text": "The fresh context window is smaller than the one it replaced"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Last week a student told the makerspace assistant that they can only book morning slots. This week, in a new session, the assistant offers them an afternoon slot. Which change fixes this?",
+      "options": [
+        {"id": "a", "text": "Switch to a model with a larger context window"},
+        {"id": "b", "text": "Write a note for the student and load it each session"},
+        {"id": "c", "text": "Tell the model in the system prompt to remember students"},
+        {"id": "d", "text": "Search the machine manuals for the student's preference"}
+      ]
+    }
+  ]
+}

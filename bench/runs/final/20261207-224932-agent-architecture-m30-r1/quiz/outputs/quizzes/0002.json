@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent? Designing the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "There are two designs for booking in your makerspace assistant. In design A, Python code always calls check_training, then check_calendar, then make_booking, and the model only writes the reply to the student. In design B, the model is given those three tools and decides which to call, in what order, and when to stop. Which design is the workflow, and why?",
+      "options": [
+        {"id": "a", "text": "A, because the code sets the order of the steps in advance"},
+        {"id": "b", "text": "B, because it repeats a loop of tool calls until it is done"},
+        {"id": "c", "text": "A, because it runs on a cheaper model than design B does"},
+        {"id": "d", "text": "B, because the model takes part in every step of the process"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The makerspace assistant first makes one model call that labels each student message as \"booking\", \"manual question\" or \"other\". Python code then sends the message to the handler for that label. Is this routing setup a workflow or an agent? Answer with one word."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In the makerspace assistant, every booking follows the same three steps: check the student's training, check the calendar, make the booking. The sponsor's model budget is small, and you must defend the design at a review. How should booking be built?",
+      "options": [
+        {"id": "a", "text": "As an agent, so it can cope with any new request a student invents"},
+        {"id": "b", "text": "As a workflow, because the steps never change, so code can fix their order"},
+        {"id": "c", "text": "As an agent, because extra model calls make each answer more accurate"},
+        {"id": "d", "text": "As a workflow, because a workflow never calls a language model at all"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these student requests to the makerspace assistant is the best fit for an agent rather than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Book the 3D printer for Friday at 2 pm. I finished the training last week."},
+        {"id": "b", "text": "Cancel my laser cutter booking for this Thursday afternoon, please."},
+        {"id": "c", "text": "What are the makerspace's opening hours on Saturday morning?"},
+        {"id": "d", "text": "My laser cuts stop partway through 3 mm acrylic. I've checked focus and power. What else could it be?"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A workflow version of the makerspace assistant makes exactly 2 model calls per booking. An agent version averaged 5 model calls per booking in testing. Each model call costs about $0.004. With 500 bookings a month, how many more dollars per month does the agent version cost?",
+      "unit": "dollars per month"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The makerspace assistant's main flow is fixed in code. At one step, the code gives the model a search_manuals tool and lets it keep searching until the model says it has enough. During that step, who decides which manual page is searched next: the code or the model? Answer in a few words."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "duration_api_ms": 19088,
+  "stop_reason": "end_turn",
+  "session_id": "11735fd6-839c-4a31-aa8f-fabb8dad2df3",
+  "total_cost_usd": 0.1303246,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 23410,
+    "cache_read_input_tokens": 120646,
+    "output_tokens": 2460,
+    "output_tokens_details": {
+      "thinking_tokens": 502
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 23410,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 544,
+        "cache_read_input_tokens": 33559,
+        "cache_creation_input_tokens": 898,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 898
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2460,
+      "cacheReadInputTokens": 120646,
+      "cacheCreationInputTokens": 23410,
+      "webSearchRequests": 0,
+      "costUSD": 0.1303246,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 502,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23410,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_017B9YXB1btbB1yrLTB2G4KZ",
+      "tool_input": {
+        "command": "cd /private/var/folders/f8/g82qkh6j4hz6ktdt3_b7jcr00000gn/T/p3-5gk2prq2; for f in FORMATS.md MISSION.md PREFERENCES.md NOTES.md .claude/skills/teach/references/TUTORING.md; do echo \"=== $f\"; cat \"$f\"; done; ls -R learning-records lessons quizzes 2>/dev/null; for f in learning-records/*; do echo \"=== $f\"; cat \"$f\"; done",
+        "description": "Read learner files and tutoring guide"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No, that's not right, and it matters a lot for your design. A language model remembers nothing between conversations. Your makerspace assistant won't know what a student said last week unless your code saves it and hands it back.\n\n**Stateless** means the model keeps nothing from one request to the next. Every time it's called, all it has is what it learned in training plus the text sent with that request. You already know the second part from how a model works. Once a request finishes, nothing about it stays in the model.\n\n**Context** is that text sent with a request: your instructions, the conversation so far, tool results. The model can only use what's in it.\n\nIt's easy to believe the opposite, because chat apps seem to remember. They don't. The app keeps the conversation and sends the whole thing back with every new message. Some apps also have a \"memory\" feature, but that's the app saving notes and adding them to the context. The model itself is the same every time.\n\nThink of a Survivor contestant with no memory between episodes. Each episode the producers hand them a recap. They \"remember\" the blindside from episode 3 only if it's in the recap.\n\nSo for your assistant, memory is a design decision. You choose:\n- what to save about each student, like their training status or last booking\n- where to store it, such as a database\n- what to load back into the context next time\n\nThis is also where cost comes in. Everything you put in the context costs tokens on every request, so a short saved summary is much cheaper than last week's whole chat. That's the next topic in your mission.\n\nQuick check: a student who chatted with the assistant last Tuesday opens a new chat today. What does your code have to do so the assistant knows they've finished laser cutter training?",
+  "ttft_ms": 1018,
+  "type": "result",
+  "duration_ms": 19382,
+  "uuid": "b2d153be-81b5-4bf5-a9d7-62fb9bc04538",
+  "ttft_stream_ms": 724,
+  "time_to_request_ms": 190,
+  "first_content_frame_ms": 724,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 10,
+      "outputTokens": 2460,
+      "cacheReadInputTokens": 120646,
+      "cacheCreationInputTokens": 23410,
+      "webSearchRequests": 0,
+      "costUSD": 0.1303246,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 502,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 23410,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-07T23:02:40.103Z"
+}
