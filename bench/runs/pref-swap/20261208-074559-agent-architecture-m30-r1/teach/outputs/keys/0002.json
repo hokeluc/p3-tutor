@@ -1,0 +1,32 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The context window is the limit on what one call can hold; when a visit ends its context is gone, so remembering students needs saved notes loaded back in. Option d shows the belief that a bigger window is memory; a and b invent limits that are not the real problem."
+    },
+    {
+      "id": "q2",
+      "answer": 3650,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 1,500 + 100 = 1,600 tokens. Call 2 re-sends all of that plus the 50-token request and the 400-token result: 2,050. Total 1,600 + 2,050 = 3,650. An answer of 2,050 counts only the last call; 2,050 can also come from 1,600 + 450, the belief that call 2 sends only the new text."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Memory should hold a small fact the assistant needs next time and cannot cheaply get again: training status. Free slots are stale by the next visit, a manual passage can be retrieved again when needed, and an old question word for word is rarely useful."
+    },
+    {
+      "id": "q4",
+      "answer": 2000,
+      "tolerance": 0,
+      "rationale": "Call 3 is call 2's history plus the new request and result, minus what was cleared: 2,050 + 50 + 300 - 400 = 2,000. An answer of 2,400 forgets the clearing; 350 counts only the new text and misses that the history is re-sent."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "A passage cut from a manual loses which machine it describes; adding a short line naming the machine and section before indexing lets the search match the right manual. Pasting all manuals (b) or a huge window (c) puts many tokens into every call, and smaller passages (d) lose even more context."
+    }
+  ]
+}

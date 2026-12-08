@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes, nailed it! The loop is the whole trick: the model picks an action, the program runs it, the result comes back, repeat. A longer prompt or a bigger model just makes one call fancier, but it's still one call."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "So close in spirit, but the model can't open the booking system itself. It only writes text, so what it outputs is a request: \"please run check_calendar with the laser cutter and tomorrow's date.\" Your program reads that, runs the tool, and hands the calendar entries back. Think of the model as a player shouting \"open the chest!\" and the game engine doing the actual opening. It's an easy belief to pick up, because chat apps hide that middle step. Read: Tool use with Claude (Claude Platform Docs), \"How tool use works\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right! Forty laps of the same failing test means more laps won't help, so a step limit stops the loop and hands the problem back to a person. Bonus: it also caps how much a stuck run can burn from your small model budget."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. The model never runs the tools itself: each call ends with one tool request, the program runs that tool, then calls the model again with the result. So it goes: call 1 asks for check_calendar, call 2 asks for search_manuals, call 3 asks for check_training_record, call 4 writes the answer (3 requests + 1 final answer). It's like texting a friend one question at a time: each reply is a new message. This matters for cost, since every call is billed. Read: Tool use with Claude (Claude Platform Docs), \"How tool use works\", https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Good start: yes, the program sends the result back to the model, into its next input. The missing half is the why: the program calls the model again so it can use that result to choose its next step or write the final answer. Without the result in its input, the model would be guessing blind. Read: Tool use with Claude (Claude Platform Docs), \"How tool use works\" (the get_weather round trip, where the result goes back in a tool_result \"so Claude can reply with the answer\"), https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is spot on: the model gets each tool's name and description and picks the one that fits. The extra claim is the slip: the model doesn't remember anything between sessions on its own. Each call starts fresh, and it only \"remembers\" if your program saves notes and feeds them back in. That's on your team to build for the makerspace assistant (like a student's training status), and it's our next topic. Read: Memory tool (Claude Platform Docs), \"How it works\" (\"Memory lives entirely in your application\"), https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool."
+    }
+  ],
+  "summary": "Nice work, Riley! You've got the big picture: what makes something an agent, and why it needs a step limit. The one idea to fix is who does what. The model only writes text, so it can't run tools or remember past sessions by itself. Your program does all of that. Next step: redraw your laser-cutter trace with two columns, \"model writes\" and \"program does\", and count the model calls. Another way to see the tool mix-up (M4): the model is a chess player calling out moves, and your program is the hand that moves the pieces and reports the new board, so each called-out move is one model call. Another way to see the memory mix-up (M3): the chess player forgets every game once it ends, unless your program keeps a scorebook and hands it over at the start of the next one."
+}

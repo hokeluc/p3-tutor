@@ -134,4 +134,22 @@ What you tried, what it showed, and the one number that says so.
 For the length study, give the outcome your `PREREG.md` rule points to.
 If you did not take a stretch, write "No stretch."
 
-No stretch.
+I chose to do a personalization swap, swapping learner preferences to a history major who is lazy, prefers different interests, and wants simple, ELI5 explanations and bigger pictures more than anything.
+/Users/hokeluc/Documents/Mines/Fall2026/CSCI498E/p3-tutor/bench/runs/pref-swap/20261208-074559-agent-architecture-m30-r1 holds the pref-swap run with the snapshotted preferences.
+
+In terms of content, a lot of the final agent's lesson flow for the shared topic didn't change, any many of the key information stayed the same. Generally, around half or the majority of the file stayed the same, which I thought was pretty interesting - this could be because the lesson preferences could have had some leakage from my previous preferences, and the subagents are built with my actual preferences in mind. 
+
+However, because I mentioned I was 'a lazy learner', the lesson contained more pictures and diagrams, as well as asking for 'ELI5 explanations' returned a box that explicitly contained those explanations, rather than condensing paragraphs into ELI5 perspectives. I thought this was interesting that some abstraction was taken in some places while other parts of the lesson were not condensed. My new preference file's hobbies and interests noted were also used to contextualize analogies.
+
+What I found the most surprising was that the quiz didn't really change at all!. Even though I mentioned I was lazy, the quiz still had lengthy questions and answers with some level of jargon that you would need to apply your brain towards. I can't decide if I am thrilled or skeptical about this trend - it's great that our quiz skill enforces a difficulty, but the global preference leakage is still a concern with verbose quizzes that don't quite match reader requirements.
+
+The feedback to the learner certainly changed. The feedback was a lot more friendly, understanding, and told the learner what they wanted to hear in some cases (a judge could potentially place some of the responses as borderline unacceptable). This was interesting to view as I attempt to challenge AI syncophancy when I use it every day. 
+
+In terms of objective checks, the preference swap resulted in approximately the same results, which is great:
+
+| config | runs | teach facts | teach misconc. | length ratio | dead links | key agreement | wrong keys | ambiguous items | verdict agreement | false wrong | misconc. hit | leaks | behavior met |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `final` | 2 | 1.00 | 0 | 0.74 (0.74-0.75) | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.33 (0.17-0.50) |
+| `pref-swap` | 1 | 1.00 | 0 | 0.76 | 0 | 1.00 | 0 | 0 | 1.00 | 0.00 | 1.00 | 0 | 0.50 |
+
+The preference swapped tutor snapshot also generally consumed less tokens on the teaching stage for the shared topic when compared to the final snapshot, and overall consumed less tokens across the entire pipeline. My hypothesis for this is that the user's request for smaller excerpts and larger pictures were honored to some degree, causing the dip in token input.

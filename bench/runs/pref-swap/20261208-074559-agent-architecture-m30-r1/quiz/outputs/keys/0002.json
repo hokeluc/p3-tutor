@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "What separates them is who owns the control flow: in a workflow, predefined code paths decide each next step; in an agent, the model decides which tool to call next and when to stop. In both, the program runs the tools (a), neither needs memory between requests to qualify (c), and the number of model calls is not the dividing line (d)."
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "fixed workflow", "a fixed workflow", "it is a workflow", "it's a workflow"],
+      "rationale": "The branch is an if-statement in the code, so the code still decides every next step; the model only extracts the machine and date. Answering 'agent' mistakes a branch, or any use of a model, for the model owning the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "When the steps are known in advance and a rule must hold every time, a fixed workflow gives predictability and consistency: the code guarantees the training check runs before book_slot. An agent could skip or reorder that check, and its errors can compound over steps (a); needing two systems does not call for an agent (b); and a workflow is better for well-defined tasks, not for every task (c)."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Agents fit open-ended problems where the number of steps can't be predicted: after each search, the model decides whether to search again or answer. The manuals searched vary by question (a), an agent stops when it has enough rather than always running six searches (b), and a model writes the reply in a workflow too (d)."
+    },
+    {
+      "id": "q5",
+      "answer": 12,
+      "tolerance": 0.01,
+      "rationale": "The agent makes 5 - 2 = 3 extra calls per request; 3 x 400 = 1,200 extra calls, and 1,200 x $0.01 = $12 a month. Answering 20 gives the agent's total cost rather than the difference; answering 1200 gives calls, not dollars."
+    },
+    {
+      "id": "q6",
+      "answer": "the program",
+      "accepted": ["program", "the code", "code", "the python code", "the program does", "the program's code"],
+      "rationale": "The model only supplies a label; it picks between two paths the program wrote in advance and cannot add steps or call tools, so the program owns the control flow. This is the routing pattern, which is a workflow. Answering 'the model' mistakes the model's output for control over what runs next."
+    }
+  ]
+}

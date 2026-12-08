@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Yes, nice one! The loop is the thing that makes it an agent: the model picks an action, the program runs it, and the result comes back. A bigger model or a longer prompt still gives you one call, not a loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Spot on. The model only writes a request that names check_calendar and fills in the machine and the date. Your program reads that request and does the actual work."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Totally fair to hope it gets there with more time, but this agent is stuck: same edit, same failing test, 40 times. More steps just repeat the same thing (and burn your budget). The fix is a stopping condition, like a step limit that ends the loop and reports back so a person can step in. Think of a Survivor challenge with a time cap: when it runs out, the round ends no matter what. Read: Anthropic, \"Building effective agents\", the \"Agents\" section (it is common to include stopping conditions such as a maximum number of iterations), https://www.anthropic.com/engineering/building-effective-agents."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right, so well done there! The reason is a little off, though: the model never runs a tool itself. Each call, it just writes a request, your program runs the tool, and the result comes back for the next call. So it is 3 calls that each ask for a tool, plus 1 that writes the answer. Read: Claude docs, \"Tool use with Claude\", section \"How tool use works\" (client tools run in your application, which sends back a tool_result), https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Love the group chat picture, and it is right: the result goes back in as the model's next input, and the model takes its next turn with it, so it can decide what to do next. That is the whole loop in one sentence."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You're on the right track: the model does not see the code, and the name helps. But it uses the whole tool description your program gives it: the name, what the tool does, and what inputs it takes. A name alone can mislead (does check_calendar book a slot or just look?), which is why a clear description matters. Read: Claude docs, \"Tool use with Claude\", the opening paragraph and \"When Claude uses tools\" (Claude calls a tool when the request maps to that tool's described capability), https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview."
+    }
+  ],
+  "summary": "Great work doing this from memory, Riley! You've got the loop itself down: what an agent is, what the model outputs when it wants a tool, and what happens to the result. Two ideas to firm up: an agent needs a way to stop, and the model only asks for tools while your program runs them and hands over their descriptions. Next step: write one short description for check_calendar (what it does, what inputs it takes) and pick a step limit for your makerspace assistant. Another way to see the stopping idea (M6): an agent without a step limit is like a Minecraft redstone loop with no off switch, it just keeps clicking. Another way to see who runs the tools (M4): the model is the customer ordering at a restaurant, and your program is the kitchen that cooks the food. And for picking tools: the model chooses from the menu descriptions, not from the dish names alone and never from the recipes."
+}

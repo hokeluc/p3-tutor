@@ -1,0 +1,182 @@
+{
+  "duration_api_ms": 482647,
+  "stop_reason": "end_turn",
+  "session_id": "c2c7f453-2066-4b73-9a7f-857730c24d13",
+  "total_cost_usd": 1.4232802599999996,
+  "usage": {
+    "input_tokens": 42,
+    "cache_creation_input_tokens": 95104,
+    "cache_read_input_tokens": 1335618,
+    "output_tokens": 35043,
+    "output_tokens_details": {
+      "thinking_tokens": 4612
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 95104,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 778,
+        "cache_read_input_tokens": 103735,
+        "cache_creation_input_tokens": 2416,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2416
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 68,
+      "outputTokens": 61585,
+      "cacheReadInputTokens": 1495106,
+      "cacheCreationInputTokens": 186877,
+      "webSearchRequests": 0,
+      "costUSD": 1.3753450999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 13465,
+      "cacheCreationEphemeral5mInputTokens": 91773,
+      "cacheCreationEphemeral1hInputTokens": 95104,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 63643,
+      "outputTokens": 14243,
+      "cacheReadInputTokens": 21636,
+      "cacheCreationInputTokens": 33864,
+      "webSearchRequests": 3,
+      "costUSD": 0.047935160000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7529,
+      "cacheCreationEphemeral5mInputTokens": 33864,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_014bjmKPbsQzECQNNRsXHYb6",
+      "tool_input": {
+        "command": "cat .claude/skills/teach/references/lesson-template.html; cat quizzes/0001.json keys/0001.json; cat .claude/agents/*.md 2>/dev/null | head -60",
+        "description": "Read lesson template and existing quiz/key"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_017Fce5qMYFDiDRAC6qKB4SL",
+      "tool_input": {
+        "command": "python3 -I -c \"\nimport re,sys\nh=open('lessons/0001-context-and-memory.html').read()\nh=re.sub(r'<(script|style)[\\s\\S]*?</\\1>','',h)\nt=re.sub(r'<[^>]+>',' ',h)\nprint(len(t.split()))\"",
+        "description": "Estimate visible word count of the lesson"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01BsrYix4whWFxzGAg9uV28a",
+      "tool_input": {
+        "file_path": "/private/var/folders/f8/g82qkh6j4hz6ktdt3_b7jcr00000gn/T/p3-d9mcte4c/keys/0002.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 4,
+    "requested": {
+      "background": 0,
+      "foreground": 4,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 4,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "web-fetch": 1,
+      "lesson-planner": 1,
+      "focus-reviewer": 1,
+      "quiz-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 25,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your 30-minute lesson on context and memory is ready: **`lessons/0001-context-and-memory.html`**\n\nIt follows one example the whole way through. Maya walks up to the makerspace assistant and asks, \"Can I use the laser cutter Friday at 3, and do I need training first?\" Along the way you'll see:\n\n- **The model forgets between calls.** Your program re-sends everything on every step. It's like an NPC you have to show your whole quest log every time you talk to them.\n- **Tokens and the context window.** Text is measured in tokens, the window is the size limit, and everything counts toward it: your instructions, your tool descriptions and even the answer.\n- **Cost.** A table goes through each call and shows why pasting the whole manual \"to be safe\" costs about 16 times more, and how dropping tool results the model has already used keeps calls small.\n- **Memory between visits.** A short saved note works like a game save file. There's also a design choice you can defend at your review: should your program save training status itself, or let the model decide what to write down?\n- **Retrieval.** Fetch the one manual page you need, and label each passage with the machine it comes from.\n\nEvery section ends with a \"Like I'm five\" line and a quick check that tells you right away why your answer is right or wrong. Near the end there's a worked example with a fill-in-the-blanks version for you to try. All the token numbers are made up to keep the arithmetic easy, and the lesson says so.\n\nThere's also a one-page cheat sheet you can print: `cheatsheets/context-and-memory.html`.\n\nI couldn't run my word counter in this session. By my estimate the lesson is around 3,200 words, which should fit 30 minutes.\n\n**Quiz 0002** (5 questions about the makerspace assistant) is ready whenever you want to see what stuck. Ask me anything about the lesson too, and I can explain any part another way.\n\nOne question: your preferences list two different sets of examples you relate to (data science, music and skiing, or history, anime and shooters). Which one is you now? I used video games, since they're in both.",
+  "ttft_ms": 1045,
+  "type": "result",
+  "duration_ms": 473245,
+  "uuid": "b8d60974-e14a-4a4f-aac5-3d42990f5ea7",
+  "ttft_stream_ms": 885,
+  "time_to_request_ms": 64,
+  "first_content_frame_ms": 886,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-sonnet-5-5": {
+      "inputTokens": 68,
+      "outputTokens": 61585,
+      "cacheReadInputTokens": 1495106,
+      "cacheCreationInputTokens": 186877,
+      "webSearchRequests": 0,
+      "costUSD": 1.3753450999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 13465,
+      "cacheCreationEphemeral5mInputTokens": 91773,
+      "cacheCreationEphemeral1hInputTokens": 95104,
+      "canonicalModel": "claude-sonnet-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    },
+    "claude-haiku-5-5": {
+      "inputTokens": 63643,
+      "outputTokens": 14243,
+      "cacheReadInputTokens": 21636,
+      "cacheCreationInputTokens": 33864,
+      "webSearchRequests": 3,
+      "costUSD": 0.047935160000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 7529,
+      "cacheCreationEphemeral5mInputTokens": 33864,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "claude-haiku-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "credential_expires_at": "2026-12-28T13:41:25.174Z",
+  "written_at": "2026-12-08T07:53:53.286Z"
+}

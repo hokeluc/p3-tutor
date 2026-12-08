@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflow or agent? Designing the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team's makerspace assistant answers questions from machine manuals and books equipment time. You sketch two versions. In version A, your Python code runs the same steps for every request: call the model to read the request, call search_manuals, then call the model to write the reply. In version B, the model is given the tools and, at each step, picks which tool to call next or writes the final answer. What makes version A a workflow and version B an agent?",
+      "options": [
+        {"id": "a", "text": "In B the model runs the tools itself; in A the code runs them"},
+        {"id": "b", "text": "In A the code decides what happens next; in B the model decides"},
+        {"id": "c", "text": "Version B remembers earlier requests, so it can plan its steps"},
+        {"id": "d", "text": "Version B makes more model calls, and that makes it an agent"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate's booking flow for the makerspace assistant calls the model to pull the machine name and date out of the student's message. Then the Python code checks: if the machine is the laser cutter, it calls check_training_record, and otherwise it skips that step. Then it calls check_calendar and book_slot. Is this flow a workflow or an agent? Answer in one word."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The makerspace has a hard rule: no student may book a machine without the training for it. Every booking request needs the same three steps in the same order: check_calendar, check_training_record, then book_slot. Which design fits booking requests best, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model can skip the training check for trusted students"},
+        {"id": "b", "text": "An agent, because booking needs data from two different systems"},
+        {"id": "c", "text": "A workflow, because a workflow makes fewer mistakes on any kind of task"},
+        {"id": "d", "text": "A workflow, because the steps are known and code runs each one every time"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student tells the makerspace assistant: \"My 3D prints keep peeling off the bed and the nozzle is clicking.\" Answering may take one manual search or six, on different pages. Which design fits troubleshooting questions like this best, and why?",
+      "options": [
+        {"id": "a", "text": "A workflow, because every question searches the same set of manuals"},
+        {"id": "b", "text": "A workflow, because an agent would always run all six searches"},
+        {"id": "c", "text": "An agent, because each search result decides if another is needed"},
+        {"id": "d", "text": "An agent, because a model writes the final answer to the student"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your sponsor's model budget is small, so your team prices two designs for one kind of makerspace request. The fixed workflow makes exactly 2 model calls per request. The agent averages 5 model calls per request. Each model call costs $0.01, and there are 400 of these requests a month. How much more does the agent cost per month than the workflow, in dollars?",
+      "unit": "dollars per month"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your final makerspace design starts with a router. The program calls the model once to label each message \"booking\" or \"troubleshooting\", and the label is the model's only output at this step. The program wrote both paths in advance and sends the message down the one that matches the label; the model cannot add a step or call a tool here. At this router step, who owns the control flow: the model or the program?"
+    }
+  ]
+}

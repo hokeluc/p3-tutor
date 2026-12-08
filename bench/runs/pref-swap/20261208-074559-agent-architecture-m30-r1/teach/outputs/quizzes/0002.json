@@ -1,0 +1,57 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team's makerspace assistant saves information about each student between visits. A teammate says: \"Let's switch to a model with a 1,000,000-token context window and stop saving anything, because a window that big will remember every student.\" What is wrong with this plan?",
+      "options": [
+        {"id": "a", "text": "A larger window holds only documents, not earlier conversation"},
+        {"id": "b", "text": "A bigger window makes the model forget earlier students more quickly"},
+        {"id": "c", "text": "The window belongs to one call; nothing in it carries over to a new visit"},
+        {"id": "d", "text": "Nothing is wrong; a larger window keeps every earlier visit automatically"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In a makerspace assistant, every call to the model includes 1,500 tokens of instructions and tool descriptions. A student's question is 100 tokens. On call 1 the model writes a 50-token tool request; the tool returns a 400-token result; on call 2 the model writes the final answer. The program re-sends the full history on each call. How many input tokens are sent across both calls in total?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant can save a little information about each student at the end of a visit and load it at the start of the next one. Which of these is most worth saving, so that the next visit has what it needs while sending as few tokens as possible?",
+      "options": [
+        {"id": "a", "text": "The free laser cutter slots shown during this visit"},
+        {"id": "b", "text": "Whether the student finished the laser cutter safety training"},
+        {"id": "c", "text": "The manual passage the student found the most useful"},
+        {"id": "d", "text": "The student's last question to the assistant, word for word"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In a makerspace assistant, call 2 to the model sent 2,050 input tokens, including a 400-token calendar result that the model has already used. On call 2 the model asks for search_manual with a 50-token request, and the tool returns a 300-token passage. Before call 3, the program clears the used calendar result from the history and keeps everything else. How many input tokens does call 3 send?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant splits every machine manual into short passages and searches them. A student asks for the maximum spindle speed of the CNC router, and the search returns the passage \"Do not exceed 3,000 RPM\", which actually comes from the lathe manual. Which change fixes this kind of mistake while keeping each call small?",
+      "options": [
+        {"id": "a", "text": "Add a line to each passage naming its machine and manual section"},
+        {"id": "b", "text": "Paste all of the machine manuals into the context on every call"},
+        {"id": "c", "text": "Switch to a model whose context window holds a million tokens"},
+        {"id": "d", "text": "Split the manuals into even smaller passages, one fact each"}
+      ]
+    }
+  ]
+}
