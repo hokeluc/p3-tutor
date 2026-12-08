@@ -165,9 +165,11 @@ TODO
 
 ## Test topics
 
-### TODO: your first test topic's id
+### knn
 
-knn
+In terms of cost, the final tutor was more 'expensive' than the baseline for every skill except the overarching tutor skill, and also took more time to complete the benchmark.
+
+In terms of the outputs, I overall just really preferred the flow and design of the lesson for the final tutor over the baseline. It was lot more human, readable, and the flow of information was just pretty natural and appealing, so it gave me more determination to finish the lesson. The quiz and grading across the two comparisons were generally the same.
 
 ### TODO: your second test topic's id
 

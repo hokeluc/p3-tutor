@@ -1,0 +1,391 @@
+{
+  "session": "20261208-053010-tutor",
+  "job": "tutor",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-08T05:30:10Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261205-222109-agent-architecture-m30-r1",
+        "20261207-224932-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261205-222109-agent-architecture-m30-r1",
+        "20261207-224932-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261205-222109-agent-architecture-m30-r1",
+        "20261207-224932-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261205-222109-agent-architecture-m30-r1",
+        "20261207-224932-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261205-222109-agent-architecture-m30-r1",
+        "20261207-224932-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261205-222109-agent-architecture-m30-r1",
+        "20261207-224932-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261205-223023-agent-architecture-m30-r2",
+        "20261208-002922-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261205-223023-agent-architecture-m30-r2",
+        "20261208-002922-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261205-223023-agent-architecture-m30-r2",
+        "20261208-002922-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261205-223023-agent-architecture-m30-r2",
+        "20261208-002922-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261205-223023-agent-architecture-m30-r2",
+        "20261208-002922-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261205-223023-agent-architecture-m30-r2",
+        "20261208-002922-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "tie",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T05:31:11Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T05:31:37Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "right",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-08T05:32:36Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T05:33:18Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-08T05:34:10Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-08T05:34:36Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T05:35:10Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "tie",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T05:35:48Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T05:36:06Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "right",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T05:36:37Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "left",
+      "reason": "",
+      "could_tell": false,
+      "picked_at": "2026-12-08T05:36:58Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "left",
+      "reason": "",
+      "could_tell": true,
+      "picked_at": "2026-12-08T05:37:39Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-08T05:37:48Z",
+    "wins": {
+      "c0-baseline": 6,
+      "final": 4
+    },
+    "ties": 2,
+    "non_tie": 10,
+    "p_value": 0.753906,
+    "could_tell": {
+      "yes": 4,
+      "pairs": 12,
+      "share": 0.3333
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [],
+      "tie": []
+    },
+    "no_reason": 12,
+    "objective": {
+      "c0-baseline": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.6667,
+          0.5
+        ]
+      },
+      "final": {
+        "tutor_leaks": [
+          0,
+          0
+        ],
+        "tutor_behavior_met": [
+          0.5,
+          0.1667
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          158274,
+          133951,
+          191016,
+          252848,
+          437469,
+          134652,
+          134131,
+          134258,
+          198077,
+          226730,
+          205744,
+          135284
+        ],
+        "output": [
+          1346,
+          1939,
+          3823,
+          5842,
+          11245,
+          2648,
+          2032,
+          2056,
+          4293,
+          6199,
+          5226,
+          2897
+        ],
+        "minutes": [
+          0.22,
+          0.26,
+          0.46,
+          0.63,
+          1.01,
+          0.34,
+          0.26,
+          0.27,
+          0.5,
+          0.52,
+          0.58,
+          0.39
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.129515,
+          0.13612,
+          0.172315,
+          0.180918,
+          0.281839,
+          0.144684,
+          0.13727,
+          0.137844,
+          0.180439,
+          0.213231,
+          0.187146,
+          0.148397
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 12,
+        "tokens": [
+          138963,
+          127828,
+          146526,
+          137274,
+          138609,
+          150744,
+          111155,
+          128051,
+          137329,
+          99759,
+          138699,
+          153090
+        ],
+        "output": [
+          1799,
+          1767,
+          2460,
+          2200,
+          2714,
+          3580,
+          1197,
+          1621,
+          2214,
+          2059,
+          2790,
+          4477
+        ],
+        "minutes": [
+          0.24,
+          0.26,
+          0.33,
+          0.3,
+          0.36,
+          0.48,
+          0.2,
+          0.21,
+          0.29,
+          0.27,
+          0.36,
+          0.58
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.126585,
+          0.103085,
+          0.130325,
+          0.127254,
+          0.134582,
+          0.150177,
+          0.110548,
+          0.102644,
+          0.127258,
+          0.094983,
+          0.135703,
+          0.163441
+        ]
+      }
+    }
+  }
+}

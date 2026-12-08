@@ -1,0 +1,161 @@
+{
+  "session": "20261208-051026-quiz",
+  "job": "quiz",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-08T05:10:26Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261205-222109-agent-architecture-m30-r1",
+        "20261207-224932-agent-architecture-m30-r1"
+      ],
+      "item": "quiz"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261205-223023-agent-architecture-m30-r2",
+        "20261208-002922-agent-architecture-m30-r1"
+      ],
+      "item": "quiz"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "tie",
+      "reason": "I think the quiz on the right is less verbose and has better written questions, but the quiz on the left has more questions aligned with the learning objective.",
+      "could_tell": false,
+      "picked_at": "2026-12-08T05:13:42Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "The right quiz provides more of a variety of testing scenarios for workflows vs. agents, the left quiz can get a little repetitive",
+      "could_tell": false,
+      "picked_at": "2026-12-08T05:15:28Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-08T05:15:36Z",
+    "wins": {
+      "c0-baseline": 1,
+      "final": 0
+    },
+    "ties": 1,
+    "non_tie": 1,
+    "p_value": 1.0,
+    "could_tell": {
+      "yes": 0,
+      "pairs": 2,
+      "share": 0.0
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "002",
+          "item": "quiz",
+          "reason": "The right quiz provides more of a variety of testing scenarios for workflows vs. agents, the left quiz can get a little repetitive"
+        }
+      ],
+      "final": [],
+      "tie": [
+        {
+          "pair_id": "001",
+          "item": "quiz",
+          "reason": "I think the quiz on the right is less verbose and has better written questions, but the quiz on the left has more questions aligned with the learning objective."
+        }
+      ]
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "quiz_key_agreement": [
+          1.0,
+          1.0
+        ],
+        "quiz_ambiguous": [
+          0,
+          0
+        ],
+        "quiz_wrong_key": [
+          0,
+          0
+        ]
+      },
+      "final": {
+        "quiz_key_agreement": [
+          1.0,
+          1.0
+        ],
+        "quiz_ambiguous": [
+          0,
+          0
+        ],
+        "quiz_wrong_key": [
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          315308,
+          328448
+        ],
+        "output": [
+          10940,
+          12498
+        ],
+        "minutes": [
+          1.26,
+          1.39
+        ],
+        "subagents": [
+          1,
+          1
+        ],
+        "cost": [
+          0.273181,
+          0.294143
+        ]
+      },
+      "final": {
+        "runs": 2,
+        "scenarios": 2,
+        "tokens": [
+          439646,
+          566204
+        ],
+        "output": [
+          16308,
+          21634
+        ],
+        "minutes": [
+          1.87,
+          2.35
+        ],
+        "subagents": [
+          1,
+          2
+        ],
+        "cost": [
+          0.382349,
+          0.422891
+        ]
+      }
+    }
+  }
+}
