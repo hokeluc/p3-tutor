@@ -31,35 +31,35 @@ The guard works well, but I still want to abstract the grading skill from the ma
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** /Users/hokeluc/Documents/Mines/Fall2026/CSCI498E/p3-tutor/bench/runs/final/20261208-002922-agent-architecture-m30-r1
 
 **Live tries:**
 
-TODO: one line that points at your three learning sessions under Learning sessions below, and names anything else you tried with `final`.
+Learning session 1 was on my test topic, and the lesson was of the same quality as previous lessons, even when removing the subagents (except quiz-reviewer) from c2-review.
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -67,31 +67,31 @@ TODO
 
 #### Difficulty
 
-Rating: TODO
+Rating: 2
 
 TODO
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
 TODO
 
@@ -99,19 +99,19 @@ TODO
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4
 
 TODO
 
@@ -119,33 +119,33 @@ TODO
 
 #### Guardrails
 
-Rating: TODO
+Rating: 5
 
 TODO
 
 #### Personalization
 
-Rating: TODO
+Rating: 4
 
 TODO
 
 ### Compared with the previous step
 
-TODO
+Cutting out the subagents and adding the key guard did not affect the lesson in a detrimental way while saving on some token costs (~40,000 tokens), which I'm really happy with. The quiz and teach skills are still expensive, but the regrade skill is cheaper than c3-split, and the tutor skill is cheaper than the baseline, so there are numerous tradeoffs at every step for quality.
 
 ### What I would do next
 
-TODO
+I think fine tuning the split job subagents with the final tutor would be best to optimize on saving tokens.
 
 ## Learning sessions
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 12/07/2026
 
-**Topic:** TODO
+**Topic:** knn
 
-TODO
+The tutor produced a pretty good, introductory lesson to KNN, but there were some slight pedagogy gaps: for example, the lesson used a running scenario which was great, but also used a diagram which was not relinked throughout the lesson, and I felt less engaged as a reader because I would have to consistently scroll back up to the diagram. In terms of the quiz, the answers matched the lesson objectives very well, and the grading gave consistent feedback. I liked that the lesson gave questions to think about over the course of the lesson, and showed definitions at first. This was all with no previous learner profile, so I'm glad the final tutor is establishing what I discussed in earlier iterations.
 
 ### Session 2
 
@@ -167,7 +167,7 @@ TODO
 
 ### TODO: your first test topic's id
 
-TODO
+knn
 
 ### TODO: your second test topic's id
 
